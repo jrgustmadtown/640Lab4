@@ -1,0 +1,336 @@
+ *  Executing task: C:\Users\David\.platformio\penv\Scripts\platformio.exe device monitor 
+
+--- Terminal on COM5 | 115200 8-N-1
+--- Available filters and text transformations: debug, default, direct, esp32_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[762 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[2361 ms] [G13-Q1-01] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[2681 ms] [G13-Q1-01] [Client] READY_RECEIVED first_send_delay_ms=2000
+|��ՁMeditation Error: Core  1 panic'ed (Interrupt wdt timeout on CPU1). 
+
+Guru Meditation Error: Core  1 panic'ed (Unhandled debug exception). 
+Debug exception reason: Stack canary watchpoint triggered (IDLE1) 
+Core  1 register dump:
+PC      : 0x40056f60  PS      : 0x00060036  A0      : 0x8200fee2  A1      : 0x3fcf4a40  
+A2      : 0x3fcf4a50  A3      : 0x3c08546c  A4      : 0x00000060  A5      : 0x3fcf4a60  
+A6      : 0x3c0853a7  A7      : 0x3c0853b0  A8      : 0x00000000  A9      : 0x00000000  
+A10     : 0x3fcf48ec  A11     : 0x80000001  A12     : 0x00040025  A13     : 0x3fcf4bf0  
+A14     : 0x00060734  A15     : 0x00040024  SAR     : 0x0000000a  EXCCAUSE: 0x00000001  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000004  
+
+
+Backtrace: 0x40056f5d:0x3fcf4a40 0x4200fedf:0x3fcf4a50 0x4200fca1:0x3fcf4ad0 0x4200fcd1:0x3fcf4af0 0x4200f8f6:0x3fcf4b10 0x4200fc52:0x3fcf4b80 0x40377259:0x3fcf4bd0 0x40376be8:0x3fcf4bf0 0x00040022:0x3fcf4cb0 |<-CORRUPTED
+
+
+Core  0 register dump:
+PC      : 0x42076bba  PS      : 0x00060334  A0      : 0x8200f4a1  A1      : 0x3fcf4730  
+A2      : 0x00000000  A3      : 0x42067c24  A4      : 0x00060120  A5      : 0x80000000  
+A6      : 0x02c95270  A7      : 0x00ffffff  A8      : 0x8200efde  A9      : 0x3fcf4700  
+A10     : 0x00000000  A11     : 0x80000001  A12     : 0x8037f31d  A13     : 0x3fca0540  
+A14     : 0x00060023  A15     : 0x00000003  SAR     : 0x0000001d  EXCCAUSE: 0x00000006  
+EXCVADDR: 0x00000000  LBEG    : 0x00000000  LEND    : 0x00000000  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x42076bb7:0x3fcf4730 0x4200f49e:0x3fcf4750 0x4037d4c4:0x3fcf4770
+
+
+
+
+ELF file SHA256: ec4ed026d9f0a271
+
+Guru Meditation Error: Core  1 panic'ed (Interrupt wdt timeout on CPU1). 
+
+Core  1 register dump:
+PC      : 0x403837bb  PS      : 0x00020d34  A0      : 0x8202f35a  A1      : 0x3fcf4850  
+A2      : 0x00020d23  A3      : 0xa5a5a5a5  A4      : 0x8202f35a  A5      : 0x00060d24  
+A6      : 0xfffbfff0  A7      : 0x00000046  A8      : 0x3fc9683c  A9      : 0x00000001  
+A10     : 0x60000000  A11     : 0x00000001  A12     : 0x0000000a  A13     : 0x3fcf483c  
+A14     : 0x00000001  A15     : 0x3fcf4770  SAR     : 0x0000001e  EXCCAUSE: 0x00000006  
+EXCVADDR: 0x00000000  LBEG    : 0x400570e8  LEND    : 0x400570f3  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x403837b8:0x3fcf4850 0x4202f357:0x3fcf4860 0x4202f959:0x3fcf4880 0x4200f976:0x3fcf48a0 0x4200fc52:0x3fcf4910 0x40377259:0x3fcf4960 0x40379015:0x3fcf4980 0x00040021:0x3fcf4a40 |<-CORRUPTED
+
+
+Core  0 register dump:
+PC      : 0x42076bba  PS      : 0x00060334  A0      : 0x8200f4a1  A1      : 0x8200fc55  
+A2      : 0x3fcf46b0  A3      : 0x3fcf472c  A4      : 0x3fc939b8  A5      : 0x00000001  
+A6      : 0x00000001  A7      : 0x00000000  A8      : 0x3fcf4670  A9      : 0x8037725c  
+A10     : 0x3fcf4720  A11     : 0x3fcf4790  A12     : 0x4200fcb8  A13     : 0x3fca0540  
+A14     : 0x00060023  A15     : 0x00000003  SAR     : 0x0000001d  EXCCAUSE: 0x00000006  
+EXCVADDR: 0x00000000  LBEG    : 0x00000000  LEND    : 0x9c400000  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x42076bb7:0x8200fc55 |<-CORRUPTED
+
+
+
+
+ELF file SHA256: ec4ed026d9f0a271
+
+Re-entered core dump! Exception happened during core dump!
+Rebooting...
+��xESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x28 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200fb63
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[682 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[692 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[763 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[2353 ms] [G13-Q1-01] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[2664 ms] [G13-Q1-01] [Client] READY_RECEIVED first_send_delay_ms=2000
+[4666 ms] [G13-Q1-01] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[4765 ms] [G13-Q1-01] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[4866 ms] [G13-Q1-01] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[4965 ms] [G13-Q1-01] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[5066 ms] [G13-Q1-01] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[5166 ms] [G13-Q1-01] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[5266 ms] [G13-Q1-01] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[5366 ms] [G13-Q1-01] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[5466 ms] [G13-Q1-01] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[5566 ms] [G13-Q1-01] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[5666 ms] [G13-Q1-01] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[5766 ms] [G13-Q1-01] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[5866 ms] [G13-Q1-01] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[5966 ms] [G13-Q1-01] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[6065 ms] [G13-Q1-01] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[6166 ms] [G13-Q1-01] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[6266 ms] [G13-Q1-01] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[6366 ms] [G13-Q1-01] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[6466 ms] [G13-Q1-01] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[6565 ms] [G13-Q1-01] [Client] DATA_TX seq=20 len=17 attempt=first result=sent crc=908243EE
+[6565 ms] [G13-Q1-01] [Client] TX_RESULT PASS attempted=20 sent=20
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[758 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[755 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[754 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[795 ms] [G13-Q1-01] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[807 ms] [G13-Q1-01] [Client] READY_RECEIVED first_send_delay_ms=2000
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[760 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[2414 ms] [G13-Q1-01] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[2727 ms] [G13-Q1-01] [Client] READY_RECEIVED first_send_delay_ms=2000
+[4729 ms] [G13-Q1-01] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[4828 ms] [G13-Q1-01] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[4928 ms] [G13-Q1-01] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[5028 ms] [G13-Q1-01] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[5128 ms] [G13-Q1-01] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[5228 ms] [G13-Q1-01] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[5328 ms] [G13-Q1-01] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[5428 ms] [G13-Q1-01] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[5528 ms] [G13-Q1-01] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[5628 ms] [G13-Q1-01] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[5728 ms] [G13-Q1-01] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[5828 ms] [G13-Q1-01] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[5928 ms] [G13-Q1-01] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[6028 ms] [G13-Q1-01] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[6128 ms] [G13-Q1-01] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[6228 ms] [G13-Q1-01] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[6328 ms] [G13-Q1-01] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[6428 ms] [G13-Q1-01] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[6528 ms] [G13-Q1-01] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[6628 ms] [G13-Q1-01] [Client] DATA_TX seq=20 len=17 attempt=first result=sent crc=908243EE
+[6628 ms] [G13-Q1-01] [Client] TX_RESULT PASS attempted=20 sent=20
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[757 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[754 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[802 ms] [G13-Q1-01] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[1119 ms] [G13-Q1-01] [Client] READY_RECEIVED first_send_delay_ms=2000
+[3121 ms] [G13-Q1-01] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[3220 ms] [G13-Q1-01] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[3320 ms] [G13-Q1-01] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[3420 ms] [G13-Q1-01] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[3520 ms] [G13-Q1-01] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[3620 ms] [G13-Q1-01] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[3720 ms] [G13-Q1-01] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[3820 ms] [G13-Q1-01] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[3920 ms] [G13-Q1-01] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[4020 ms] [G13-Q1-01] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[4121 ms] [G13-Q1-01] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[4221 ms] [G13-Q1-01] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[4320 ms] [G13-Q1-01] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[4420 ms] [G13-Q1-01] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[4520 ms] [G13-Q1-01] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[4620 ms] [G13-Q1-01] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[4720 ms] [G13-Q1-01] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[4820 ms] [G13-Q1-01] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[4920 ms] [G13-Q1-01] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[5020 ms] [G13-Q1-01] [Client] DATA_TX seq=20 len=17 attempt=first result=sent crc=908243EE
+[5020 ms] [G13-Q1-01] [Client] TX_RESULT PASS attempted=20 sent=20
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[759 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[2372 ms] [G13-Q1-01] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[2683 ms] [G13-Q1-01] [Client] READY_RECEIVED first_send_delay_ms=2000
+[4685 ms] [G13-Q1-01] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[4784 ms] [G13-Q1-01] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[4884 ms] [G13-Q1-01] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[4984 ms] [G13-Q1-01] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[5084 ms] [G13-Q1-01] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[5184 ms] [G13-Q1-01] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[5284 ms] [G13-Q1-01] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[5384 ms] [G13-Q1-01] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[5484 ms] [G13-Q1-01] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[5584 ms] [G13-Q1-01] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[5684 ms] [G13-Q1-01] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[5785 ms] [G13-Q1-01] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[5884 ms] [G13-Q1-01] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[5984 ms] [G13-Q1-01] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[6084 ms] [G13-Q1-01] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[6184 ms] [G13-Q1-01] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[6284 ms] [G13-Q1-01] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[6384 ms] [G13-Q1-01] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[6484 ms] [G13-Q1-01] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[6584 ms] [G13-Q1-01] [Client] DATA_TX seq=20 len=17 attempt=first result=sent crc=908243EE
+[6584 ms] [G13-Q1-01] [Client] TX_RESULT PASS attempted=20 sent=20
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+ESP-ROM:esp32s3-20210327
+Build:Mar�ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[758 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[805 ms] [G13-Q1-01] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[1115 ms] [G13-Q1-01] [Client] READY_RECEIVED first_send_delay_ms=2000
+[3117 ms] [G13-Q1-01] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[3216 ms] [G13-Q1-01] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[3316 ms]�ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q1-01] [Client] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[687 ms] [G13-Q1-01] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[761 ms] [G13-Q1-01] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[808 ms] [G13-Q1-01] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[1121 ms] [G13-Q1-01] [Client] READY_RECEIVED first_send_delay_ms=2000
+[3123 ms] [G13-Q1-01] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[3222 ms] [G13-Q1-01] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[3322 ms] [G13-Q1-01] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[3422 ms] [G13-Q1-01] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[3522 ms] [G13-Q1-01] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[3622 ms] [G13-Q1-01] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[3722 ms] [G13-Q1-01] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[3822 ms] [G13-Q1-01] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[3922 ms] [G13-Q1-01] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[4022 ms] [G13-Q1-01] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[4123 ms] [G13-Q1-01] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[4223 ms] [G13-Q1-01] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[4322 ms] [G13-Q1-01] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[4422 ms] [G13-Q1-01] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[4522 ms] [G13-Q1-01] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[4622 ms] [G13-Q1-01] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[4722 ms] [G13-Q1-01] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[4822 ms] [G13-Q1-01] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[4922 ms] [G13-Q1-01] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[5022 ms] [G13-Q1-01] [Client] DATA_TX seq=20 len=17 attempt=first result=sent crc=908243EE
+[5022 ms] [G13-Q1-01] [Client] TX_RESULT PASS attempted=20 sent=20
