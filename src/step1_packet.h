@@ -13,7 +13,7 @@ constexpr uint16_t MAX_PAYLOAD_SIZE = 1460;
 constexpr uint16_t FINAL_PAYLOAD_SIZE = 17;
 constexpr uint32_t MESSAGE_COUNT = 20;
 
-struct DataHeader {
+struct PacketHeader {
   uint16_t sourcePort;
   uint16_t destinationPort;
   uint32_t sequence;
@@ -56,31 +56,44 @@ inline uint32_t crc32(const uint8_t *buffer, size_t length) {
   return crc ^ 0xFFFFFFFFu;
 }
 
-inline void encodeDataHeader(uint8_t *buffer, uint32_t sequence, uint16_t length) {
-  write16(buffer, SOURCE_PORT);
-  write16(buffer + 2, DESTINATION_PORT);
-  write32(buffer + 4, sequence);
-  write32(buffer + 8, 0);
-  write16(buffer + 12, length);
-  write16(buffer + 14, 0);
+inline void encodeHeader(uint8_t *buffer, const PacketHeader &header) {
+  write16(buffer, header.sourcePort);
+  write16(buffer + 2, header.destinationPort);
+  write32(buffer + 4, header.sequence);
+  write32(buffer + 8, header.acknowledgment);
+  write16(buffer + 12, header.length);
+  write16(buffer + 14, header.window);
   write32(buffer + CRC_OFFSET, 0);
-  write32(buffer + CRC_OFFSET, crc32(buffer, HEADER_SIZE + length));
+  write32(buffer + CRC_OFFSET, crc32(buffer, HEADER_SIZE + header.length));
 }
 
-inline DataHeader decodeDataHeader(const uint8_t *buffer) {
+inline void encodeDataHeader(uint8_t *buffer, uint32_t sequence, uint16_t length) {
+  encodeHeader(buffer, {SOURCE_PORT, DESTINATION_PORT, sequence, 0, length, 0, 0});
+}
+
+inline void encodeAckHeader(uint8_t *buffer, uint32_t acknowledgment, uint16_t window) {
+  encodeHeader(buffer, {DESTINATION_PORT, SOURCE_PORT, 0, acknowledgment, 0, window, 0});
+}
+
+inline PacketHeader decodePacketHeader(const uint8_t *buffer) {
   return {read16(buffer), read16(buffer + 2), read32(buffer + 4),
           read32(buffer + 8), read16(buffer + 12), read16(buffer + 14),
           read32(buffer + CRC_OFFSET)};
 }
 
-inline bool validDataHeader(const DataHeader &header, size_t transportLength) {
+inline bool validDataHeader(const PacketHeader &header, size_t transportLength) {
   return header.sourcePort == SOURCE_PORT && header.destinationPort == DESTINATION_PORT &&
          header.sequence > 0 && header.acknowledgment == 0 && header.window == 0 &&
          header.length > 0 && header.length <= MAX_PAYLOAD_SIZE &&
          transportLength == HEADER_SIZE + header.length;
 }
 
-inline uint32_t recalculateDataCrc(uint8_t *buffer, size_t length, uint32_t receivedCrc) {
+inline bool validAckHeader(const PacketHeader &header, size_t transportLength) {
+  return header.sourcePort == DESTINATION_PORT && header.destinationPort == SOURCE_PORT &&
+         header.sequence == 0 && header.length == 0 && transportLength == HEADER_SIZE;
+}
+
+inline uint32_t recalculateCrc(uint8_t *buffer, size_t length, uint32_t receivedCrc) {
   write32(buffer + CRC_OFFSET, 0);
   uint32_t computedCrc = crc32(buffer, length);
   write32(buffer + CRC_OFFSET, receivedCrc);
