@@ -1,0 +1,191 @@
+--- Terminal on /dev/ttyUSB0 | 115200 8-N-1
+--- Available filters and text transformations: colorize, debug, default, direct, esp32_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+E (273666) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (273667) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[262727 ms] [G13-Q1-01] [AP] READY_SENT client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (275975) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[265033 ms] [G13-Q1-01] [AP] DATA_HEADER bytes=19 00 19 01 00 00 00 01 00 00 00 00 05 B4 00 00 A9 76 95 AD src=6400 dst=6401 seq=1 ack=0 len=1460 window=0 received_crc=A97695AD computed_crc=A97695AD crc=PASS
+[265054 ms] [G13-Q1-01] [AP] DATA_RX seq=1 len=1460 crc=PASS accepted
+[265054 ms] [G13-Q1-01] [AP] APP_READ seq=1 len=1460 queue=0 order=FAIL payload=PASS
+[265064 ms] [G13-Q1-01] [AP] APP_WAIT next=22
+[265132 ms] [G13-Q1-01] [AP] DATA_RX seq=2 len=1460 crc=PASS accepted
+[265132 ms] [G13-Q1-01] [AP] APP_READ seq=2 len=1460 queue=0 order=FAIL payload=PASS
+[265142 ms] [G13-Q1-01] [AP] APP_WAIT next=23
+[265232 ms] [G13-Q1-01] [AP] DATA_RX seq=3 len=1460 crc=PASS accepted
+[265232 ms] [G13-Q1-01] [AP] APP_READ seq=3 len=1460 queue=0 order=FAIL payload=PASS
+[265242 ms] [G13-Q1-01] [AP] APP_WAIT next=24
+[265334 ms] [G13-Q1-01] [AP] DATA_RX seq=4 len=1460 crc=PASS accepted
+[265334 ms] [G13-Q1-01] [AP] APP_READ seq=4 len=1460 queue=0 order=FAIL payload=PASS
+[265344 ms] [G13-Q1-01] [AP] APP_WAIT next=25
+[265434 ms] [G13-Q1-01] [AP] DATA_RX seq=5 len=1460 crc=PASS accepted
+[265434 ms] [G13-Q1-01] [AP] APP_READ seq=5 len=1460 queue=0 order=FAIL payload=PASS
+[265444 ms] [G13-Q1-01] [AP] APP_WAIT next=26
+[265538 ms] [G13-Q1-01] [AP] DATA_RX seq=6 len=1460 crc=PASS accepted
+[265538 ms] [G13-Q1-01] [AP] APP_READ seq=6 len=1460 queue=0 order=FAIL payload=PASS
+[265548 ms] [G13-Q1-01] [AP] APP_WAIT next=27
+[265639 ms] [G13-Q1-01] [AP] DATA_RX seq=7 len=1460 crc=PASS accepted
+[265639 ms] [G13-Q1-01] [AP] APP_READ seq=7 len=1460 queue=0 order=FAIL payload=PASS
+[265649 ms] [G13-Q1-01] [AP] APP_WAIT next=28
+[265732 ms] [G13-Q1-01] [AP] DATA_RX seq=8 len=1460 crc=PASS accepted
+[265732 ms] [G13-Q1-01] [AP] APP_READ seq=8 len=1460 queue=0 order=FAIL payload=PASS
+[265743 ms] [G13-Q1-01] [AP] APP_WAIT next=29
+[265832 ms] [G13-Q1-01] [AP] DATA_RX seq=9 len=1460 crc=PASS accepted
+[265832 ms] [G13-Q1-01] [AP] APP_READ seq=9 len=1460 queue=0 order=FAIL payload=PASS
+[265842 ms] [G13-Q1-01] [AP] APP_WAIT next=30
+[265932 ms] [G13-Q1-01] [AP] DATA_RX seq=10 len=1460 crc=PASS accepted
+[265932 ms] [G13-Q1-01] [AP] APP_READ seq=10 len=1460 queue=0 order=FAIL payload=PASS
+[265942 ms] [G13-Q1-01] [AP] APP_WAIT next=31
+[266033 ms] [G13-Q1-01] [AP] DATA_RX seq=11 len=1460 crc=PASS accepted
+[266033 ms] [G13-Q1-01] [AP] APP_READ seq=11 len=1460 queue=0 order=FAIL payload=PASS
+[266043 ms] [G13-Q1-01] [AP] APP_WAIT next=32
+E (277078) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[266135 ms] [G13-Q1-01] [AP] DATA_RX seq=12 len=1460 crc=PASS accepted
+[266135 ms] [G13-Q1-01] [AP] APP_READ seq=12 len=1460 queue=0 order=FAIL payload=PASS
+[266145 ms] [G13-Q1-01] [AP] APP_WAIT next=33
+[266236 ms] [G13-Q1-01] [AP] DATA_RX seq=13 len=1460 crc=PASS accepted
+[266236 ms] [G13-Q1-01] [AP] APP_READ seq=13 len=1460 queue=0 order=FAIL payload=PASS
+[266246 ms] [G13-Q1-01] [AP] APP_WAIT next=34
+[266333 ms] [G13-Q1-01] [AP] DATA_RX seq=14 len=1460 crc=PASS accepted
+[266333 ms] [G13-Q1-01] [AP] APP_READ seq=14 len=1460 queue=0 order=FAIL payload=PASS
+[266343 ms] [G13-Q1-01] [AP] APP_WAIT next=35
+[266435 ms] [G13-Q1-01] [AP] DATA_RX seq=15 len=1460 crc=PASS accepted
+[266435 ms] [G13-Q1-01] [AP] APP_READ seq=15 len=1460 queue=0 order=FAIL payload=PASS
+[266445 ms] [G13-Q1-01] [AP] APP_WAIT next=36
+[266537 ms] [G13-Q1-01] [AP] DATA_RX seq=16 len=1460 crc=PASS accepted
+[266537 ms] [G13-Q1-01] [AP] APP_READ seq=16 len=1460 queue=0 order=FAIL payload=PASS
+[266547 ms] [G13-Q1-01] [AP] APP_WAIT next=37
+[266632 ms] [G13-Q1-01] [AP] DATA_RX seq=17 len=1460 crc=PASS accepted
+[266632 ms] [G13-Q1-01] [AP] APP_READ seq=17 len=1460 queue=0 order=FAIL payload=PASS
+[266642 ms] [G13-Q1-01] [AP] APP_WAIT next=38
+[266732 ms] [G13-Q1-01] [AP] DATA_RX seq=18 len=1460 crc=PASS accepted
+[266732 ms] [G13-Q1-01] [AP] APP_READ seq=18 len=1460 queue=0 order=FAIL payload=PASS
+[266743 ms] [G13-Q1-01] [AP] APP_WAIT next=39
+[266832 ms] [G13-Q1-01] [AP] DATA_RX seq=19 len=1460 crc=PASS accepted
+[266832 ms] [G13-Q1-01] [AP] APP_READ seq=19 len=1460 queue=0 order=FAIL payload=PASS
+[266842 ms] [G13-Q1-01] [AP] APP_WAIT next=40
+[266931 ms] [G13-Q1-01] [AP] DATA_RX seq=20 len=17 crc=PASS accepted
+[266931 ms] [G13-Q1-01] [AP] APP_READ seq=20 len=17 queue=0 order=FAIL payload=PASS
+[266941 ms] [G13-Q1-01] [AP] APP_RESULT FAIL delivered=40 verified=20 bytes=55514 order=FAIL
+[266941 ms] [G13-Q1-01] [AP] APP_WAIT next=41
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[522 ms] [G13-Q1-01] [AP] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[532 ms] [G13-Q1-01] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[593 ms] [G13-Q1-01] [AP] APP_WAIT next=1
+[593 ms] [G13-Q1-01] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[522 ms] [G13-Q1-01] [AP] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[532 ms] [G13-Q1-01] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[594 ms] [G13-Q1-01] [AP] APP_WAIT next=1
+[594 ms] [G13-Q1-01] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+E (2987) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (2988) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[1405 ms] [G13-Q1-01] [AP] READY_SENT client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (5295) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[3710 ms] [G13-Q1-01] [AP] DATA_HEADER bytes=19 00 19 01 00 00 00 01 00 00 00 00 05 B4 00 00 A9 76 95 AD src=6400 dst=6401 seq=1 ack=0 len=1460 window=0 received_crc=A97695AD computed_crc=A97695AD crc=PASS
+[3731 ms] [G13-Q1-01] [AP] DATA_RX seq=1 len=1460 crc=PASS accepted
+[3731 ms] [G13-Q1-01] [AP] APP_READ seq=1 len=1460 queue=0 order=PASS payload=PASS
+[3741 ms] [G13-Q1-01] [AP] APP_WAIT next=2
+[3812 ms] [G13-Q1-01] [AP] DATA_RX seq=2 len=1460 crc=PASS accepted
+[3812 ms] [G13-Q1-01] [AP] APP_READ seq=2 len=1460 queue=0 order=PASS payload=PASS
+[3822 ms] [G13-Q1-01] [AP] APP_WAIT next=3
+[3910 ms] [G13-Q1-01] [AP] DATA_RX seq=3 len=1460 crc=PASS accepted
+[3910 ms] [G13-Q1-01] [AP] APP_READ seq=3 len=1460 queue=0 order=PASS payload=PASS
+[3920 ms] [G13-Q1-01] [AP] APP_WAIT next=4
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[522 ms] [G13-Q1-01] [AP] RUN version=lab4-step1-v1 messages=20 receiver_queue=8 app_delay_ms=0 send_interval_ms=100 initial_send_delay_ms=2000 transport_timers=off faults=none
+[532 ms] [G13-Q1-01] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[594 ms] [G13-Q1-01] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[593 ms] [G13-Q1-01] [AP] APP_WAIT next=1
+E (12209) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (12210) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[6017 ms] [G13-Q1-01] [AP] READY_SENT client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (14518) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[8324 ms] [G13-Q1-01] [AP] DATA_HEADER bytes=19 00 19 01 00 00 00 01 00 00 00 00 05 B4 00 00 A9 76 95 AD src=6400 dst=6401 seq=1 ack=0 len=1460 window=0 received_crc=A97695AD computed_crc=A97695AD crc=PASS
+[8345 ms] [G13-Q1-01] [AP] DATA_RX seq=1 len=1460 crc=PASS accepted
+[8345 ms] [G13-Q1-01] [AP] APP_READ seq=1 len=1460 queue=0 order=PASS payload=PASS
+[8355 ms] [G13-Q1-01] [AP] APP_WAIT next=2
+[8423 ms] [G13-Q1-01] [AP] DATA_RX seq=2 len=1460 crc=PASS accepted
+[8423 ms] [G13-Q1-01] [AP] APP_READ seq=2 len=1460 queue=0 order=PASS payload=PASS
+[8433 ms] [G13-Q1-01] [AP] APP_WAIT next=3
+[8525 ms] [G13-Q1-01] [AP] DATA_RX seq=3 len=1460 crc=PASS accepted
+[8525 ms] [G13-Q1-01] [AP] APP_READ seq=3 len=1460 queue=0 order=PASS payload=PASS
+[8535 ms] [G13-Q1-01] [AP] APP_WAIT next=4
+[8628 ms] [G13-Q1-01] [AP] DATA_RX seq=4 len=1460 crc=PASS accepted
+[8628 ms] [G13-Q1-01] [AP] APP_READ seq=4 len=1460 queue=0 order=PASS payload=PASS
+[8638 ms] [G13-Q1-01] [AP] APP_WAIT next=5
+[8722 ms] [G13-Q1-01] [AP] DATA_RX seq=5 len=1460 crc=PASS accepted
+[8722 ms] [G13-Q1-01] [AP] APP_READ seq=5 len=1460 queue=0 order=PASS payload=PASS
+[8732 ms] [G13-Q1-01] [AP] APP_WAIT next=6
+[8821 ms] [G13-Q1-01] [AP] DATA_RX seq=6 len=1460 crc=PASS accepted
+[8821 ms] [G13-Q1-01] [AP] APP_READ seq=6 len=1460 queue=0 order=PASS payload=PASS
+[8832 ms] [G13-Q1-01] [AP] APP_WAIT next=7
+[8922 ms] [G13-Q1-01] [AP] DATA_RX seq=7 len=1460 crc=PASS accepted
+[8922 ms] [G13-Q1-01] [AP] APP_READ seq=7 len=1460 queue=0 order=PASS payload=PASS
+[8932 ms] [G13-Q1-01] [AP] APP_WAIT next=8
+[9022 ms] [G13-Q1-01] [AP] DATA_RX seq=8 len=1460 crc=PASS accepted
+[9022 ms] [G13-Q1-01] [AP] APP_READ seq=8 len=1460 queue=0 order=PASS payload=PASS
+[9032 ms] [G13-Q1-01] [AP] APP_WAIT next=9
+[9122 ms] [G13-Q1-01] [AP] DATA_RX seq=9 len=1460 crc=PASS accepted
+[9122 ms] [G13-Q1-01] [AP] APP_READ seq=9 len=1460 queue=0 order=PASS payload=PASS
+[9132 ms] [G13-Q1-01] [AP] APP_WAIT next=10
+[9221 ms] [G13-Q1-01] [AP] DATA_RX seq=10 len=1460 crc=PASS accepted
+[9221 ms] [G13-Q1-01] [AP] APP_READ seq=10 len=1460 queue=0 order=PASS payload=PASS
+[9231 ms] [G13-Q1-01] [AP] APP_WAIT next=11
+[9322 ms] [G13-Q1-01] [AP] DATA_RX seq=11 len=1460 crc=PASS accepted
+[9322 ms] [G13-Q1-01] [AP] APP_READ seq=11 len=1460 queue=0 order=PASS payload=PASS
+[9332 ms] [G13-Q1-01] [AP] APP_WAIT next=12
+E (15618) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[9422 ms] [G13-Q1-01] [AP] DATA_RX seq=12 len=1460 crc=PASS accepted
+[9422 ms] [G13-Q1-01] [AP] APP_READ seq=12 len=1460 queue=0 order=PASS payload=PASS
+[9432 ms] [G13-Q1-01] [AP] APP_WAIT next=13
+[9523 ms] [G13-Q1-01] [AP] DATA_RX seq=13 len=1460 crc=PASS accepted
+[9523 ms] [G13-Q1-01] [AP] APP_READ seq=13 len=1460 queue=0 order=PASS payload=PASS
+[9533 ms] [G13-Q1-01] [AP] APP_WAIT next=14
+[9621 ms] [G13-Q1-01] [AP] DATA_RX seq=14 len=1460 crc=PASS accepted
+[9621 ms] [G13-Q1-01] [AP] APP_READ seq=14 len=1460 queue=0 order=PASS payload=PASS
+[9631 ms] [G13-Q1-01] [AP] APP_WAIT next=15
+[9721 ms] [G13-Q1-01] [AP] DATA_RX seq=15 len=1460 crc=PASS accepted
+[9721 ms] [G13-Q1-01] [AP] APP_READ seq=15 len=1460 queue=0 order=PASS payload=PASS
+[9731 ms] [G13-Q1-01] [AP] APP_WAIT next=16
+[9822 ms] [G13-Q1-01] [AP] DATA_RX seq=16 len=1460 crc=PASS accepted
+[9822 ms] [G13-Q1-01] [AP] APP_READ seq=16 len=1460 queue=0 order=PASS payload=PASS
+[9832 ms] [G13-Q1-01] [AP] APP_WAIT next=17
+[9922 ms] [G13-Q1-01] [AP] DATA_RX seq=17 len=1460 crc=PASS accepted
+[9922 ms] [G13-Q1-01] [AP] APP_READ seq=17 len=1460 queue=0 order=PASS payload=PASS
+[9932 ms] [G13-Q1-01] [AP] APP_WAIT next=18
+[10022 ms] [G13-Q1-01] [AP] DATA_RX seq=18 len=1460 crc=PASS accepted
+[10022 ms] [G13-Q1-01] [AP] APP_READ seq=18 len=1460 queue=0 order=PASS payload=PASS
+[10032 ms] [G13-Q1-01] [AP] APP_WAIT next=19
+[10121 ms] [G13-Q1-01] [AP] DATA_RX seq=19 len=1460 crc=PASS accepted
+[10121 ms] [G13-Q1-01] [AP] APP_READ seq=19 len=1460 queue=0 order=PASS payload=PASS
+[10131 ms] [G13-Q1-01] [AP] APP_WAIT next=20
+[10222 ms] [G13-Q1-01] [AP] DATA_RX seq=20 len=17 crc=PASS accepted
+[10222 ms] [G13-Q1-01] [AP] APP_READ seq=20 len=17 queue=0 order=PASS payload=PASS
+[10232 ms] [G13-Q1-01] [AP] APP_RESULT PASS delivered=20 verified=20 bytes=27757 order=PASS
+[10232 ms] [G13-Q1-01] [AP] APP_WAIT next=21
