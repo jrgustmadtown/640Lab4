@@ -18,7 +18,7 @@
 #define STRINGIFY(value) STRINGIFY_IMPL(value)
 
 static const char *WIFI_SSID = "CS640-A4-" STRINGIFY(GROUP_NUMBER);
-static const char *WIFI_PASSWORD = "ChangeMe123";
+static const char *WIFI_PASSWORD = "G13";
 static const IPAddress AP_IP(192, 168, 4, 1);
 static const IPAddress AP_GATEWAY(192, 168, 4, 1);
 static const IPAddress AP_SUBNET(255, 255, 255, 0);
