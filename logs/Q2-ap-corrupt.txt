@@ -1,0 +1,105 @@
+--- Terminal on /dev/ttyUSB0 | 115200 8-N-1
+--- Available filters and text transformations: colorize, debug, default, direct, esp32_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[522 ms] [G13-Q2-corrupt-ack20] [AP] RUN version=lab4-step2-v1 messages=20 receiver_queue=8 sender_slots=8 app_delay_ms=0 send_interval_ms=0 ack_window=4 retransmit_ms=500 run_timeout_ms=180000 faults=corrupt-ack20
+[532 ms] [G13-Q2-corrupt-ack20] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[593 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=1
+[593 ms] [G13-Q2-corrupt-ack20] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+E (13603) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (13604) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[6713 ms] [G13-Q2-corrupt-ack20] [AP] READY_SENT client_ip=192.168.4.2 ap_ip=192.168.4.1
+[6724 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=1 len=1460 crc=PASS accepted
+[6724 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=1 len=1460 queue=0 order=PASS payload=PASS
+[6735 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=2
+[6735 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=1 window=4 reason=accepted result=sent errno=0
+[6757 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=2 len=1460 crc=PASS accepted
+[6757 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=2 len=1460 queue=0 order=PASS payload=PASS
+[6768 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=3
+[6758 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=2 window=4 reason=accepted result=sent errno=0
+[6779 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=3 len=1460 crc=PASS accepted
+[6779 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=3 len=1460 queue=0 order=PASS payload=PASS
+[6800 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=4
+[6790 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=3 window=4 reason=accepted result=sent errno=0
+[6812 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=4 len=1460 crc=PASS accepted
+[6812 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=4 len=1460 queue=0 order=PASS payload=PASS
+[6822 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=5
+[6813 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=4 window=4 reason=accepted result=sent errno=0
+[6834 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=5 len=1460 crc=PASS accepted
+[6834 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=5 len=1460 queue=0 order=PASS payload=PASS
+[6855 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=6
+[6845 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=5 window=4 reason=accepted result=sent errno=0
+[6866 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=6 len=1460 crc=PASS accepted
+[6866 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=6 len=1460 queue=0 order=PASS payload=PASS
+[6876 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=7
+[6877 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=6 window=4 reason=accepted result=sent errno=0
+[6898 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=7 len=1460 crc=PASS accepted
+[6898 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=7 len=1460 queue=0 order=PASS payload=PASS
+[6909 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=8
+[6899 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=7 window=4 reason=accepted result=sent errno=0
+[6921 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=8 len=1460 crc=PASS accepted
+[6921 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=8 len=1460 queue=0 order=PASS payload=PASS
+[6931 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=9
+[6932 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=8 window=4 reason=accepted result=sent errno=0
+[6954 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=9 len=1460 crc=PASS accepted
+[6954 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=9 len=1460 queue=0 order=PASS payload=PASS
+[6964 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=10
+[6955 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=9 window=4 reason=accepted result=sent errno=0
+[6976 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=10 len=1460 crc=PASS accepted
+[6976 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=10 len=1460 queue=0 order=PASS payload=PASS
+[6997 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=11
+[6987 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=10 window=4 reason=accepted result=sent errno=0
+[7009 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=11 len=1460 crc=PASS accepted
+[7009 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=11 len=1460 queue=0 order=PASS payload=PASS
+[7019 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=12
+[7010 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=11 window=4 reason=accepted result=sent errno=0
+[7031 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=12 len=1460 crc=PASS accepted
+[7031 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=12 len=1460 queue=0 order=PASS payload=PASS
+[7052 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=13
+[7042 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=12 window=4 reason=accepted result=sent errno=0
+[7064 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=13 len=1460 crc=PASS accepted
+[7064 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=13 len=1460 queue=0 order=PASS payload=PASS
+[7074 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=14
+[7064 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=13 window=4 reason=accepted result=sent errno=0
+[7097 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=14 len=1460 crc=PASS accepted
+[7097 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=14 len=1460 queue=0 order=PASS payload=PASS
+[7107 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=15
+[7097 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=14 window=4 reason=accepted result=sent errno=0
+[7119 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=15 len=1460 crc=PASS accepted
+[7119 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=15 len=1460 queue=0 order=PASS payload=PASS
+[7140 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=16
+[7130 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=15 window=4 reason=accepted result=sent errno=0
+[7152 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=16 len=1460 crc=PASS accepted
+[7152 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=16 len=1460 queue=0 order=PASS payload=PASS
+[7162 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=17
+[7153 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=16 window=4 reason=accepted result=sent errno=0
+[7174 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=17 len=1460 crc=PASS accepted
+[7174 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=17 len=1460 queue=0 order=PASS payload=PASS
+[7195 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=18
+[7185 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=17 window=4 reason=accepted result=sent errno=0
+[7207 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=18 len=1460 crc=PASS accepted
+[7207 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=18 len=1460 queue=0 order=PASS payload=PASS
+[7217 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=19
+[7208 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=18 window=4 reason=accepted result=sent errno=0
+[7229 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=19 len=1460 crc=PASS accepted
+[7229 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=19 len=1460 queue=0 order=PASS payload=PASS
+[7250 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=20
+[7240 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=19 window=4 reason=accepted result=sent errno=0
+[7260 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=20 len=17 crc=PASS accepted
+[7260 ms] [G13-Q2-corrupt-ack20] [AP] APP_READ seq=20 len=17 queue=0 order=PASS payload=PASS
+[7281 ms] [G13-Q2-corrupt-ack20] [AP] APP_RESULT PASS delivered=20 verified=20 bytes=27757 order=PASS
+[7281 ms] [G13-Q2-corrupt-ack20] [AP] APP_WAIT next=21
+[7271 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=20 window=4 reason=accepted result=sent errno=0
+E (14640) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[7748 ms] [G13-Q2-corrupt-ack20] [AP] DATA_RX seq=20 len=17 crc=PASS discard=duplicate
+[7758 ms] [G13-Q2-corrupt-ack20] [AP] ACK_TX ack=20 window=4 reason=duplicate result=sent errno=0
+E (14660) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
