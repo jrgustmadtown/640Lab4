@@ -2,7 +2,6 @@
 --- Available filters and text transformations: colorize, debug, default, direct, esp32_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
 --- More details at https://bit.ly/pio-monitor-filters
 --- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
-E (19940) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
@@ -16,6 +15,18 @@ entry 0x403c88b8
 [522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
 [582 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
 [582 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
+E (3149) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (3150) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (4642) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (6142) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[4642 ms] [G13-Q5-F1] [AP] TRIAL_SELECTED condition=F trial=1
+[4976 ms] [G13-Q5-F1] [AP] RUN version=lab4-step5-v1 condition=F trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (6646) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[4994 ms] [G13-Q5-F1] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (7145) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (7648) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[6868 ms] [G13-Q5-F1] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=1853 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
+[21438 ms] [G13-Q5-F1] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=1853 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
@@ -29,19 +40,79 @@ entry 0x403c88b8
 [522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
 [583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
 [583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (15115) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (15116) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (16612) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (18139) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (19613) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[16263 ms] [G13-Q5-F1] [AP] TRIAL_SELECTED condition=F trial=1
-[16463 ms] [G13-Q5-F1] [AP] RUN version=lab4-step5-v1 condition=F trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delayE (24118) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
-[16481 ms] [G13-Q5-F1] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (25131) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (26146) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[18794 ms] [G13-Q5-F1] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=2288 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
-[31726 ms] [G13-Q5-F1] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=2288 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
+E (2328) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (2329) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (3827) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (5329) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (6828) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[6507 ms] [G13-Q5-F2] [AP] TRIAL_SELECTED condition=F trial=2
+[6571 ms] [G13-Q5-F2] [AP] RUN version=lab4-step5-v1 condition=F trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (7831) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[6589 ms] [G13-Q5-F2] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (8832) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[8258 ms] [G13-Q5-F2] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=1647 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
+[11376 ms] [G13-Q5-F2] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=1647 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
+[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[582 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
+E (1772) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (1773) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (3269) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (4771) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[5143 ms] [G13-Q5-F3] [AP] TRIAL_SELECTED condition=F trial=3
+E (6269) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[5291 ms] [G13-Q5-F3] [AP] RUN version=lab4-step5-v1 condition=F trial=3 E (6274) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[5319 ms] [G13-Q5-F3] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (7276) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[7197 ms] [G13-Q5-F3] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=1865 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
+[11447 ms] [G13-Q5-F3] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=1865 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
+[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
+E (1783) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (1784) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (3282) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (4781) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[5255 ms] [G13-Q5-S1] [AP] TRIAL_SELECTED condition=S trial=1
+E (6282) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[5299 ms] [G13-Q5-S1] [AP] RUN version=lab4-step5-v1 condition=S trial=1 E (6286) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[5327 ms] [G13-Q5-S1] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (7409) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (8337) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (16320) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (18371) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (26353) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (28403) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (36489) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (38431) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (46630) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (48473) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (56670) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[56645 ms] [G13-Q5-S1] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=51306 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
+E (59017) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[59777 ms] [G13-Q5-S1] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=51306 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
 rst:0x1 (POWERON),boot:0x9 (SPI_FAST_FLASH_BOOT)
@@ -53,149 +124,30 @@ load:0x403cb700,len:0x3108
 entry 0x403c88b8
 [521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
 [522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
-[583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
-[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (5205) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (5206) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (6700) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[5192 ms] [G13-Q5-F2] [AP] TRIAL_SELECTED condition=F trial=2
-E (8199) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[5506 ms] [G13-Q5-F2] [AP] RUN version=lab4-step5-v1 condition=F trial=2 mesE (8208) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-sages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
-[5534 ms] [G13-Q5-F2] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (9202) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (9223) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[7291 ms] [G13-Q5-F2] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=1742 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
-[11994 ms] [G13-Q5-F2] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=1742 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
-ESP-ROM:esp32s3-20210327
-Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
-SPIWP:0xee
-mode:DIO, clock div:1
-load:0x3fce2820,len:0x116c
-load:0x403c8700,len:0xc2c
-load:0x403cb700,len:0x3108
-entry 0x403c88b8
-[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
-[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
-[583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
-[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (5773) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (5773) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[4142 ms] [G13-Q5-F3] [AP] TRIAL_SELECTED condition=F trial=3
-E (7278) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[4300 ms] [G13-Q5-F3] [AP] RUN version=lab4-step5-v1 condition=F triaE (7282) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-l=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
-[4328 ms] [G13-Q5-F3] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (8269) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (8285) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[5969 ms] [G13-Q5-F3] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=1628 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
-[8639 ms] [G13-Q5-F3] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=1628 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=1 full_queue_discards=0
-ESP-ROM:esp32s3-20210327
-Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
-SPIWP:0xee
-mode:DIO, clock div:1
-load:0x3fce2820,len:0x116c
-load:0x403c8700,len:0xc2c
-load:0x403cb700,len:0x3108
-entry 0x403c88b8
-[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
-[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
-[583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
-[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (2159) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (2159) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (3657) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[2991 ms] [G13-Q5-S1] [AP] TRIAL_SELECTED condition=S trial=1
-[3485 ms] [G13-Q5-S1] [AP] RUN version=lab4-step5-v1 condition=S trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (4664) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[582 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[582 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
+E (3894) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (3897) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (5396) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[4312 ms] [G13-Q5-S2] [AP] TRIAL_SELECTED condition=S trial=2
+[4354 ms] [G13-Q5-S2] [AP] RUN version=lab4-step5-v1 condition=S trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (6397) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
 ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
-[3503 ms] [G13-Q5-S1] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (4699) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (5754) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (5756) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (6713) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[9630 ms] [G13-Q5-S1] [AP] Q5_AP status=INCOMPLETE snapshot=final started=1 elapsed_ms=6102 accepted=69 delivered=62 verified=62 bytes=90520 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
-[13758 ms] [G13-Q5-S1] [AP] Q5_AP status=INCOMPLETE snapshot=final started=1 elapsed_ms=10230 accepted=110 delivered=103 verified=103 bytes=150380 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
-E (15791) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (16713) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-ESP-ROM:esp32s3-20210327
-Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
-SPIWP:0xee
-mode:DIO, clock div:1
-load:0x3fce2820,len:0x116c
-load:0x403c8700,len:0xc2c
-load:0x403cb700,len:0x3108
-entry 0x403c88b8
-[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
-[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
-[583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
-[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (3451) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (3465) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (4949) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (6449) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[5691 ms] [G13-Q5-S2] [AP] TRIAL_SELECTED condition=S trial=2
-E (7949) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[6134 ms] [G13-Q5-S2] [AP] RUN version=lab4-step5-v1 condition=S trial=2 messages=512 receE (7955) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-iver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
-[6162 ms] [G13-Q5-S2] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (9061) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (10091) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[12138 ms] [G13-Q5-S2] [AP] Q5_AP status=INCOMPLETE snapshot=final started=1 elapsed_ms=5966 accepted=65 delivered=58 verified=58 bytes=84680 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
-ESP-ROM:esp32s3-20210327
-Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
-SPIWP:0xee
-mode:DIO, clock div:1
-load:0x3fce2820,len:0x116c
-load:0x403c8700,len:0xc2c
-load:0x403cb700,len:0x3108
-entry 0x403c88b8
-[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
-[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
-[587 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
-[587 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (4780) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (4781) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (6279) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[5258 ms] [G13-Q5-S3] [AP] TRIAL_SELECTED condition=S trial=3
-E (7778) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[5297 ms] [G13-Q5-S3] [AP] RUN version=lab4-step5-v1 condition=S trial=3 mesE (7790) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-sages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
-[5325 ms] [G13-Q5-S3] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (8808) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (8812) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (9830) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[11553 ms] [G13-Q5-S3] [AP] Q5_AP status=INCOMPLETE snapshot=final started=1 elapsed_ms=5421 accepted=63 delivered=55 verified=55 bytes=80300 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
-E (18843) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (19824) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-ESP-ROM:esp32s3-20210327
-Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
-SPIWP:0xee
-mode:DIO, clock div:1
-load:0x3fce2820,len:0x116c
-load:0x403c8700,len:0xc2c
-load:0x403cb700,len:0x3108
-entry 0x403c88b8
-[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
-[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
-[584 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
-[584 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (25816) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (25817) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (27315) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[24426 ms] [G13-Q5-L1] [AP] TRIAL_SELECTED condition=L trial=1
-E (28815) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[24763 ms] [G13-Q5-L1] [AP] RUN version=lab4-step5-v1 condition=L trial=1E (28819) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
- messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=334869549
-[24791 ms] [G13-Q5-L1] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (29816) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (29820) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (30851) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[29591 ms] [G13-Q5-L1] [AP] Q5_AP status=INCOMPLETE snapshot=final started=1 elapsed_ms=4789 accepted=212 delivered=212 verified=212 bytes=309520 order_errors=0 payload_errors=0 deliberate_drops=16 peak_queue=1 full_queue_discards=0
+[4372 ms] [G13-Q5-S2] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (6434) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (7439) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (7443) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (8463) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (17476) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (18504) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (27629) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (28641) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (37661) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (38575) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (47686) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (48706) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[55512 ms] [G13-Q5-S2] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=51116 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
+E (58948) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[64405 ms] [G13-Q5-S2] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=51116 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
@@ -209,45 +161,112 @@ entry 0x403c88b8
 [522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
 [582 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
 [582 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (2405) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (2406) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (3903) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (5403) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[4506 ms] [G13-Q5-L2] [AP] TRIAL_SELECTED condition=L trial=2
-[4609 ms] [G13-Q5-L2] [AP] RUN version=lab4-step5-v1 condition=L trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (5908) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (4498) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (4499) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[3530 ms] [G13-Q5-S3] [AP] TRIAL_SELECTED condition=S trial=3
+E (6003) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[3662 ms] [G13-Q5-S3] [AP] RUN version=lab4-step5-v1 condition=S trial=3 E (6007) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[3690 ms] [G13-Q5-S3] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (7130) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (7133) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (8157) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (8177) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (18166) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (18299) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (28327) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (28330) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (38267) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (38571) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (48411) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (48720) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[55007 ms] [G13-Q5-S3] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=51305 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
+E (58739) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[61717 ms] [G13-Q5-S3] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=51305 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=0 peak_queue=8 full_queue_discards=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
+[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
+E (2862) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (2872) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (4357) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (5856) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[4491 ms] [G13-Q5-L1] [AP] TRIAL_SELECTED condition=L trial=1
+[4839 ms] [G13-Q5-L1] [AP] RUN version=lab4-step5-v1 condition=L trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (6366) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=334869549
+[4867 ms] [G13-Q5-L1] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (6877) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (7453) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (8805) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (17288) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (19178) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[20506 ms] [G13-Q5-L1] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=15626 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=36 peak_queue=1 full_queue_discards=0
+[26748 ms] [G13-Q5-L1] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=15626 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=36 peak_queue=1 full_queue_discards=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x29 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
+[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[635 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[635 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
+E (4913) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (4915) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (6411) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[4517 ms] [G13-Q5-L2] [AP] TRIAL_SELECTED condition=L trial=2
+[4862 ms] [G13-Q5-L2] [AP] RUN version=lab4-step5-v1 condition=L trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (7413) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
 ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=2654435769
-[4637 ms] [G13-Q5-L2] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (6763) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (7386) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (8516) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[10677 ms] [G13-Q5-L2] [AP] Q5_AP status=INCOMPLETE snapshot=final started=1 elapsed_ms=6030 accepted=144 delivered=144 verified=144 bytes=210240 order_errors=0 payload_errors=0 deliberate_drops=12 peak_queue=1 full_queue_discards=0
+[4890 ms] [G13-Q5-L2] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (7447) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (8890) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (8897) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (10342) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (19276) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (20359) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[23144 ms] [G13-Q5-L2] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=18239 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=40 peak_queue=1 full_queue_discards=0
+[26542 ms] [G13-Q5-L2] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=18239 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=40 peak_queue=1 full_queue_discards=0
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+rst:0x1 (POWERON),boot:0x29 (SPI_FAST_FLASH_BOOT)
 SPIWP:0xee
 mode:DIO, clock div:1
 load:0x3fce2820,len:0x116c
 load:0x403c8700,len:0xc2c
 load:0x403cb700,len:0x3108
 entry 0x403c88b8
-[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
-[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
-[583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
-[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
-E (1490) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (1491) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (2989) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (4488) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[3933 ms] [G13-Q5-L3] [AP] TRIAL_SELECTED condition=L trial=3
-[4151 ms] [G13-Q5-L3] [AP] RUN version=lab4-step5-v1 condition=L trial=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (4992) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[520 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
+[521 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[593 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[594 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
+E (1645) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (1645) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (3145) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[3312 ms] [G13-Q5-L3] [AP] TRIAL_SELECTED condition=L trial=3
+E (4654) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[3750 ms] [G13-Q5-L3] [AP] RUN version=lab4-step5-v1 condition=L trial=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_E (4674) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
 ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=3285377520
-[4179 ms] [G13-Q5-L3] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
-E (5919) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (5993) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (7019) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-[10276 ms] [G13-Q5-L3] [AP] Q5_AP status=INCOMPLETE snapshot=final started=1 elapsed_ms=6088 accepted=238 delivered=238 verified=238 bytes=347480 order_errors=0 payload_errors=0 deliberate_drops=12 peak_queue=1 full_queue_discards=0
-E (16397) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
-E (17025) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[3778 ms] [G13-Q5-L3] [AP] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+E (5681) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (5698) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (6859) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (15930) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (17102) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[19268 ms] [G13-Q5-L3] [AP] Q5_AP status=PASS snapshot=auto started=1 elapsed_ms=15472 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=32 peak_queue=1 full_queue_discards=0
+[23583 ms] [G13-Q5-L3] [AP] Q5_AP status=PASS snapshot=final started=1 elapsed_ms=15472 accepted=512 delivered=512 verified=512 bytes=746077 order_errors=0 payload_errors=0 deliberate_drops=32 peak_queue=1 full_queue_discards=0
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
@@ -257,7 +276,7 @@ load:0x3fce2820,len:0x116c
 load:0x403c8700,len:0xc2c
 load:0x403cb700,len:0x3108
 entry 0x403c88b8
-[521 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
-[522 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
-[583 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
-[583 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
+[520 ms] [G13-Q5-setup] [AP] BOOT version=lab4-step5-v1 waiting_for_trial
+[521 ms] [G13-Q5-setup] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[582 ms] [G13-Q5-setup] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[582 ms] [G13-Q5-setup] [AP] TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3
