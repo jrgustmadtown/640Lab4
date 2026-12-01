@@ -23,25 +23,25 @@
 
 \section*{Group Information}
 
-\textbf{Group Number:} \underline{\hspace{3cm}}
+\textbf{Group Number:} 13
 
 \textbf{Group Members:}
-\begin{enumerate}
-    \item \underline{\hspace{7cm}}
-    \item \underline{\hspace{7cm}}
-    \item \underline{\hspace{7cm}}
-    \item \underline{\hspace{7cm}}
-\end{enumerate}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Jacob Gust & David Ruffalo \\
+Elliott Sussman & Linda WEI \\
+\end{tabular}
+\end{center}
 
 \section*{Setup Photo}
 
-% Put a photo of both boards in the same folder and name it boards.jpg.
+% Put a photo of both boards in the same folder and name it boards.png.
 % It will replace the placeholder below automatically.
 % Change the filename or image dimensions here if needed.
 \begin{figure}[H]
     \centering
-    \IfFileExists{boards.jpg}{%
-        \includegraphics[width=0.9\linewidth,height=5cm,keepaspectratio]{boards.jpg}%
+    \IfFileExists{boards.png}{%
+        \includegraphics[width=0.9\linewidth,height=4.1in,keepaspectratio]{boards.png}%
     }{%
         \fbox{\parbox[c][4cm][c]{0.9\linewidth}{\centering
             Insert a photo showing both boards.}}%
@@ -52,58 +52,241 @@
 \newpage
 
 \subsection*{Q1}
-% Write your answer here.
-% Decode one actual 20-byte DATA header and show successful CRC verification.
-% Show application delivery and verification of the final 17-byte message.
-% With a two-second initial send delay, show the application waiting and waking.
-% Cite the blocking queue-receive call in your code.
-\vspace{2cm}
 
+\textbf{Run \texttt{G13-Q1-01}.} The AP logged this 20-byte DATA header at
+8,324 ms (\texttt{logs/Q1-ap.txt}, line 129).
+
+\begin{verbatim}
+19 00 19 01 00 00 00 01 00 00 00 00 05 B4 00 00 A9 76 95 AD
+\end{verbatim}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\textbf{Bytes} & \textbf{Field} & \textbf{Decoded value} \\
+0--1   & Source port & 6,400 \\
+2--3   & Destination port & 6,401 \\
+4--7   & Sequence & 1 \\
+8--11  & Acknowledgment & 0 \\
+12--13 & Payload length & 1,460 bytes (\texttt{0x05B4}) \\
+14--15 & Window & 0 \\
+16--19 & CRC-32 & \texttt{A97695AD} \\
+\end{tabular}
+\end{center}
+
+The fields are in network byte order. The AP saved the received CRC, zeroed
+bytes 16--19, and recomputed the CRC over the transport header and payload.
+It logged \texttt{received\_crc=A97695AD} and
+\texttt{computed\_crc=A97695AD}, so DATA 1 passed verification.
+
+The client received \texttt{READY} at 1,121 ms and sent DATA 1 at
+3,123 ms, a delay of \(3{,}123-1{,}121=2{,}002\) ms on the client clock
+(\texttt{logs/Q1-client.txt}, lines 315--316).
+On the AP clock, the application logged \texttt{APP\_WAIT next=1} at
+593 ms and \texttt{APP\_READ seq=1} at 8,345 ms
+(\texttt{logs/Q1-ap.txt}, lines 124 and 131). The Step 1 application
+blocks in this call (\texttt{src/main.cpp}, line 452).
+
+\begin{verbatim}
+xQueueReceive(applicationQueue, &message, portMAX_DELAY)
+\end{verbatim}
+
+When the receiver enqueues the accepted payload, that call returns
+and the application verifies the message.
+
+The AP read sequence 20 with length 17 at 10,222 ms and reported
+\texttt{order=PASS payload=PASS}. Its final result was 20 delivered,
+20 verified, and 27,757 bytes
+(\texttt{logs/Q1-ap.txt}, lines 189--190).
+
+\clearpage
 \subsection*{Q2}
-% Write your answer here.
-% Annotate the normal-delivery trace to show several outstanding DATA packets.
-% For the DATA 3 loss, show repeated ACKs, discarded out-of-order packets,
-% the timeout, and the retransmitted range.
-% For the corrupted final ACK, show received/recomputed CRCs, rejection before
-% state changes, and recovery without duplicate application delivery.
-% Compare the observed timeout with 500 ms using one board's timestamps.
-\vspace{2cm}
 
+\textbf{Normal delivery, \texttt{G13-Q2-none}.}
+At 1,204 ms, the client logged the following window state
+(\texttt{logs/Q2-client.txt}, line 25).
+
+\begin{verbatim}
+FLIGHT As=1 highest_sent=5 outstanding=4
+\end{verbatim}
+
+ACK 1 covered DATA 1, so DATA 2--5 were all outstanding. ACK 2 arrived
+at 1,205 ms and freed the DATA 2 copy, allowing DATA 6 to enter the
+window. The client finished on ACK 20 (lines 18--28 and 74--75).
+
+\textbf{DATA 3 loss, \texttt{G13-Q2-drop-data3}.}
+The AP deliberately dropped the first DATA 3 and discarded DATA 4, 5, and
+6 as out of order. After each of those discards, it sent ACK 2 because
+DATA 2 was still its highest contiguous acceptance
+(\texttt{logs/Q2-ap-loss.txt}, lines 29--37).
+
+\begin{center}
+\begin{tabular}{@{}lp{0.69\linewidth}@{}}
+\textbf{Client time (ms)} & \textbf{Event} \\
+8,447 & ACK 2 advanced the cumulative acknowledgment to 2. \\
+8,470--8,483 & Three repeated ACK 2s left the running deadline in place. \\
+8,947 & The timer expired with DATA 3--6 outstanding. \\
+8,948--8,997 & The client retried DATA 3, 4, 5, and 6. \\
+\end{tabular}
+\end{center}
+
+The interval from the advancing ACK to expiry was
+\(8{,}947-8{,}447=500\) ms on the client clock, matching the setting
+(\texttt{logs/Q2-client-loss.txt}, lines 18--30).
+The AP accepted the retransmitted DATA 3 and ultimately verified all 20
+messages (\texttt{logs/Q2-ap-loss.txt}, lines 36--38 and 106--108).
+
+\textbf{Corrupted ACK 20, \texttt{G13-Q2-corrupt-ack20}.}
+The client flipped the low bit of the Window field, changing it from 4 to
+5. It received CRC \texttt{1241AC4C} and recomputed \texttt{2F2185FC}.
+The client rejected the packet and logged \texttt{As=19}. That check occurs
+before calling \verb|sender.acknowledge| (\texttt{src/main.cpp},
+lines 995--1016). The timer expired at 66,248 ms, exactly 500 ms after the
+advancing ACK 19 at 65,748 ms. Only DATA 20 was retried. A clean ACK 20
+then completed the transfer (\texttt{logs/Q2-client-corrupt.txt},
+lines 66--72).
+
+The AP had already verified DATA 20 and completed its application delivery.
+It discarded the retransmission as a duplicate and sent ACK 20 again.
+The retry never entered the application queue
+(\texttt{logs/Q2-ap-corrupt.txt}, lines 97--104).
+
+\clearpage
 \subsection*{Q3}
-% Write your answer here and insert your queue/window plot.
-% Plot queue occupancy Q and advertised Window W using the receiver's clock.
-% Identify a packet acknowledged before the application read it; mark both events.
-% Show one sender-side ACK (a,w), the resulting limit R, and newly allowed DATA.
-% Explain overflow prevention and compare the fast and slow runs.
-% State whether you used an initial pause in application reads.
-%
-% Example for inserting your plot (uncomment after adding the image):
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=\linewidth]{queue_window.pdf}
-%     \caption{Queue occupancy and advertised window during our slow run.}
-%     \label{fig:queue-window}
-% \end{figure}
-\vspace{2cm}
 
+Figure~\ref{fig:queue-window} shows the regular 100 ms run
+\texttt{G13-Q3-slow}. The time origin is the AP's first DATA acceptance.
+The queue rises to eight slots, repeatedly frees and refills slots, then
+drains to zero. The solid window trace uses the values in successful AP
+ACK transmissions. We used no initial pause for this comparison. We also
+ran a separate \texttt{G13-Q3-slow-fill} check that paused reads until
+the queue reached eight slots
+(\texttt{logs/Q3-ap-slow-fill.txt}, lines 14--16 and 35--37).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{artifacts/Q3-queue-window.pdf}
+    \caption{Queue occupancy and advertised Window in the first completed regular slow run.
+    Dashed lines mark the ACK covering DATA 10 and its later application read.}
+    \label{fig:queue-window}
+\end{figure}
+
+The AP sent ACK \((10,0)\) at 34,267 ms and read DATA 10 at
+35,051 ms, 784 ms later on its own clock
+(\texttt{logs/Q3-ap-slow.txt}, lines 45 and 84).
+The first ACK confirmed that DATA 10 had reached the queue. The later
+application read removed its payload from the queue.
+
+At the client, ACK \((10,0)\) left \(R=10\). ACK \((10,1)\) raised
+\(R\) to 11 and allowed DATA 11 to be sent
+(\texttt{logs/Q3-client-slow.txt}, lines 38--42).
+We update the limit as \(R\gets\max(R,a+w)\). This treats \(a+w\) as
+the highest permitted sequence number, so another copy of the same
+advertisement cannot grant extra space.
+
+The fast run reached a peak of one queued payload and completed in
+1.163 s on the AP. The regular slow run reached all eight slots and
+completed in 3.450 s. Both delivered 32 messages with zero full-queue
+discards. The slow sender had to wait for slots to reopen, while the
+fast application drained the queue as DATA arrived
+(\texttt{logs/Q3-ap-fast.txt}, lines 21--181, and
+\texttt{logs/Q3-ap-slow.txt}, lines 21--184).
+
+\clearpage
 \subsection*{Q4}
-% Write your answer here.
-% Show ACK (8,0), one application read, the dropped ACK (8,1), the periodic
-% replacement, and acceptance of DATA 9. Explain why sending resumes even
-% though the ACK number stays at 8.
-% Show transfer completion and that no second application read broke the stall.
-\vspace{2cm}
 
+\textbf{Run \texttt{G13-Q4-drop-window-update}.} The times below use
+the clock of the board named in each row.
+
+\begin{center}
+\begin{tabular}{@{}llp{0.62\linewidth}@{}}
+\textbf{Board} & \textbf{Time (ms)} & \textbf{Annotated event} \\
+AP     & 7,149  & The AP sent ACK \((8,0)\) with all eight slots occupied. \\
+AP     & 7,701  & After duplicate DATA 8, the AP sent ACK \((8,0)\) again. \\
+Client & 1,556  & ACK \((8,0)\) arrived with zero outstanding DATA and \(R=8\). \\
+AP     & 16,333 & The single read removed DATA 1 and reduced the queue to seven. \\
+AP     & 16,354 & The AP sent ACK \((8,1)\) because the read opened one slot. \\
+Client & 10,215 & The fault hook dropped that update. \(A_s=8\), \(R=8\), and outstanding remained zero. \\
+AP     & 16,844 & The periodic timer sent the replacement ACK \((8,1)\). \\
+Client & 11,027--11,039 & The replacement raised \(R\) to 9 and the client sent DATA 9. \\
+AP     & 17,196 & The AP accepted DATA 9 and stopped repeats for \(Z=8\). \\
+AP     & 17,238 & The application read DATA 2 after the recovery. \\
+\end{tabular}
+\end{center}
+
+The AP trace is in \texttt{logs/Q4-ap.txt}, lines 36--57. The client
+trace is in \texttt{logs/Q4-client.txt}, lines 114--118.
+The AP started the reopen timer at 16,344 ms and logged its expiry at
+16,844 ms, exactly 500 ms later (AP lines 45 and 48).
+Its log shows one application read before DATA 9. The ACK that reopened
+the window was explicitly tagged \texttt{reason=window\_repeat}.
+
+The replacement kept the cumulative acknowledgment at 8 but increased
+\(a+w\) from 8 to 9. That is why DATA 9 became eligible. The sender had
+zero DATA outstanding before the update, so its DATA retransmission
+timer could not break the stall. Accepting DATA 9 advanced past the saved
+\(Z=8\) and let application reads resume.
+
+The client finished on valid ACK 32. The AP verified all 32 messages
+in order and delivered 45,277 bytes
+(\texttt{logs/Q4-client.txt}, lines 225--226, and
+\texttt{logs/Q4-ap.txt}, line 199).
+
+\clearpage
 \subsection*{Q5}
-% Write your answer here and include the F/S/L comparison table.
-% For each condition, report: successful trials out of three; median and
-% minimum--maximum successful goodput (bytes/s); median DATA retransmissions
-% across all three trials; and the largest queue occupancy observed.
-% Use N/A for goodput when no trial succeeded.
-% Explain performance using your measurements and earlier traces. Include
-% integrity checks and full-queue discard counts.
-% Describe one bug fixed or a specific correctness check, with evidence.
-% Submit all nine trial rows separately in the required CSV file.
-\vspace{2cm}
+
+We used the complete second series, \texttt{G13-Q5-F1} through
+\texttt{F3}, \texttt{G13-Q5-S1} through \texttt{S3}, and
+\texttt{G13-Q5-L1} through \texttt{L3}. For each run we divided
+746,077 verified application bytes by the AP elapsed time in seconds.
+The AP interval starts at its first DATA acceptance and ends after the
+application verifies the final message. We counted success only when the
+client also logged valid ACK 512. Earlier interrupted attempts are preserved in
+\texttt{logs/interrupted/Q5-ap.txt} and \texttt{logs/Q5-client.txt}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\textbf{Condition} & \textbf{Success} &
+\shortstack{\textbf{Median goodput}\\\textbf{(bytes/s)}} &
+\shortstack{\textbf{Goodput range}\\\textbf{(bytes/s)}} &
+\shortstack{\textbf{Median DATA}\\\textbf{retries}} &
+\shortstack{\textbf{Peak}\\\textbf{queue}} \\
+\hline
+F & 3/3 & 402,631.95 & 400,041.29--452,991.50 & 0   & 1 \\
+S & 3/3 &  14,541.99 &  14,541.71--14,595.76 & 0   & 8 \\
+L & 3/3 &  47,745.87 &  40,905.59--48,221.11 & 198 & 1 \\
+\end{tabular}
+\end{center}
+
+\textbf{Fast versus slow.} The fast AP finished in 1.647--1.865 s,
+kept the queue at one slot or less, and needed zero retries. The slow
+AP took 51.116--51.306 s and reached eight occupied slots. Its 100 ms
+read delay opens about ten slots per second, consistent with roughly
+14.5 kB/s of application goodput. The queue and window behavior matches
+Q3. A zero window halted new sends until an application read granted
+more space. The slow trials completed with zero retransmissions
+(\texttt{logs/Q5-ap.txt}, lines 29, 54, 79, 115, 150, and 185).
+
+\textbf{Injected loss.} L1--L3 dropped 36, 40, and 32 DATA arrivals,
+respectively. Their DATA retry counts were 198, 248, and 192. The
+retry counts include packets after a missing sequence that the AP
+discarded and the client later resent, as in the DATA 3 trace in Q2.
+These runs took 15.472--18.239 s despite a peak queue of only one.
+Loss and timeout recovery account for the lower goodput than F.
+L still finished faster than S because its application read promptly
+(\texttt{logs/Q5-ap.txt}, lines 213, 241, and 269, and
+\texttt{logs/Q5-client.txt}, lines 275, 292, and 309).
+
+\textbf{Correctness check.} In Q2, the deliberately corrupted ACK 20
+left \(A_s=19\). The client retried DATA 20, and the AP delivered that
+sequence to the application exactly once. This checked that CRC
+verification precedes sender state changes
+(\texttt{logs/Q2-client-corrupt.txt}, lines 66--72, and
+\texttt{logs/Q2-ap-corrupt.txt}, lines 97--104).
+
+All nine final AP summaries recorded 512 verified messages, 746,077
+bytes, zero order errors, zero payload errors, and zero full-queue
+discards. The per-trial settings, seeds, counts, times, and source
+lines are in \texttt{artifacts/Q5-trials.csv}.
 
 \end{document}

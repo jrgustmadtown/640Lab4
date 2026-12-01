@@ -8,6 +8,7 @@ from statistics import median
 
 LINE = re.compile(r"\[\d+ ms\] \[(G\d+-Q5-([FSL])([1-3]))\] \[(AP|Client)\] (.*)")
 FIELDS = re.compile(r"\b(\w+)=([^\s]+)")
+WIFI_DIAGNOSTIC = re.compile(r"[EWID] \(\d+\) wifi:[^\n]*$")
 MESSAGES = 512
 BYTES = 746_077
 CONFIG_FIELDS = (
@@ -22,11 +23,32 @@ AP_COUNTS = (
 CLIENT_COUNTS = ("acked", "highest_sent", "retransmissions", "local_send_errors", "sender_elapsed_ms")
 
 
-def read_sessions(log_dir):
+def serial_lines(path, first_line):
+    lines = path.read_bytes().decode("utf-8", errors="replace").split("\n")
+    index = first_line - 1
+    while index < len(lines):
+        number = index + 1
+        line = lines[index].rstrip("\r")
+        index += 1
+
+        # ESP Wi-Fi diagnostics can interrupt a firmware line mid-field.
+        warning = WIFI_DIAGNOSTIC.search(line) if LINE.search(line) else None
+        if warning and index < len(lines):
+            continuation = lines[index].rstrip("\r")
+            if re.match(r"[^\s=]+=", continuation):
+                line = line[:warning.start()] + continuation
+                index += 1
+        yield number, line
+
+
+def read_sessions(log_dir, first_lines):
     sessions = defaultdict(list)
-    for path in sorted(log_dir.glob("Q5-*.txt")):
+    paths = sorted(log_dir.glob("Q5-*.txt"))
+    if set(first_lines) - {path.name for path in paths}:
+        raise ValueError("Every --start-line name must match a Q5 log in the directory.")
+    for path in paths:
         active = {}
-        for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        for number, line in serial_lines(path, first_lines.get(path.name, 1)):
             match = LINE.search(line)
             if match is None:
                 continue
@@ -57,8 +79,8 @@ def read_sessions(log_dir):
     return sessions
 
 
-def collect_trials(log_dir):
-    sessions = read_sessions(log_dir)
+def collect_trials(log_dir, first_lines=None):
+    sessions = read_sessions(log_dir, first_lines or {})
     groups = {key[0].split("-Q5-", 1)[0] for key in sessions}
     if len(groups) != 1:
         raise ValueError("Expected final Q5 summaries from one group in Q5-*.txt files.")
@@ -145,13 +167,21 @@ def main():
     parser = argparse.ArgumentParser(description="Build the Q5 trial CSV from paired raw board logs.")
     parser.add_argument("log_dir", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--start-line", action="append", default=[], metavar="LOG=LINE",
+                        help="Start a log at this one-based line for the chosen trial series.")
     args = parser.parse_args()
     try:
-        rows = collect_trials(args.log_dir)
+        first_lines = {}
+        for item in args.start_line:
+            name, separator, line = item.partition("=")
+            if not separator or not name or name in first_lines or not line.isdecimal() or int(line) < 1:
+                raise ValueError(f"Invalid --start-line setting {item!r}. Use LOG=LINE.")
+            first_lines[name] = int(line)
+        rows = collect_trials(args.log_dir, first_lines)
     except (OSError, ValueError, KeyError) as error:
         parser.error(str(error))
     with args.output.open("w", encoding="utf-8", newline="") as report:
-        writer = csv.DictWriter(report, fieldnames=rows[0])
+        writer = csv.DictWriter(report, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print_comparison(rows)

@@ -1,0 +1,4 @@
+[676 ms] [G13-Q4-drop-window-update] [Client] RUN version=lab4-step4-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=on retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 faults=drop-ack-8-1
+[687 ms] [G13-Q4-drop-window-update] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[757 ms] [G13-Q4-drop-window-update] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[2350 ms] [G13-Q4-drop-window-update] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1

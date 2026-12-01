@@ -1,0 +1,323 @@
+ESP-ROM:esp3[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[751 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[32199 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[52069 ms] [G13-Q5-setup] [Client] WIFI_DISCONNECTED
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[746 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[796 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[9805 ms] [G13-Q5-F1] [Client] RUN version=lab4-step5-v1 condition=F trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[9815 ms] [G13-Q5-F1] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[9825 ms] [G13-Q5-F1] [Client] READY_RECEIVED first_send_delay_ms=0
+[12136 ms] [G13-Q5-F1] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=2300
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[745 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[3203 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[6214 ms] [G13-Q5-F2] [Client] RUN version=lab4-step5-v1 condition=F trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[6224 ms] [G13-Q5-F2] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[6234 ms] [G13-Q5-F2] [Client] READY_RECEIVED first_send_delay_ms=0
+[8010 ms] [G13-Q5-F2] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=1765
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[745 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[3215 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4731 ms] [G13-Q5-F3] [Client] RUN version=lab4-step5-v1 condition=F trial=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[4741 ms] [G13-Q5-F3] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4751 ms] [G13-Q5-F3] [Client] READY_RECEIVED first_send_delay_ms=0
+[6402 ms] [G13-Q5-F3] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=1640
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[745 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[790 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[3301 ms] [G13-Q5-S1] [Client] RUN version=lab4-step5-v1 condition=S trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[3311 ms] [G13-Q5-S1] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[3321 ms] [G13-Q5-S1] [Client] READY_RECEIVED first_send_delay_ms=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[745 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[798 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5307 ms] [G13-Q5-S2] [Client] RUN version=lab4-step5-v1 condition=S trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[5317 ms] [G13-Q5-S2] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5327 ms] [G13-Q5-S2] [Client] READY_RECEIVED first_send_delay_ms=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[747 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[801 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4606 ms] [G13-Q5-S3] [Client] RUN version=lab4-step5-v1 condition=S trial=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[4616 ms] [G13-Q5-S3] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4627 ms] [G13-Q5-S3] [Client] READY_RECEIVED first_send_delay_ms=0
+[20470 ms] [G13-Q5-S3] [Client] WIFI_DISCONNECTED
+[20480 ms] [G13-Q5-S3] [Client] Q5_CLIENT status=FAIL reason=wifi_disconnected acked=147 highest_sent=147 retransmissions=0 local_send_errors=0 sender_elapsed_ms=15842
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[747 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[2342 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5349 ms] [G13-Q5-L1] [Client] RUN version=lab4-step5-v1 condition=L trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=334869549
+[5369 ms] [G13-Q5-L1] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5369 ms] [G13-Q5-L1] [Client] READY_RECEIVED first_send_delay_ms=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[746 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[2361 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5868 ms] [G13-Q5-L2] [Client] RUN version=lab4-step5-v1 condition=L trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=2654435769
+[5888 ms] [G13-Q5-L2] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5889 ms] [G13-Q5-L2] [Client] READY_RECEIVED first_send_delay_ms=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[748 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[794 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4300 ms] [G13-Q5-L3] [Client] RUN version=lab4-step5-v1 condition=L trial=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=3285377520
+[4320 ms] [G13-Q5-L3] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4320 ms] [G13-Q5-L3] [Client] READY_RECEIVED first_send_delay_ms=0
+[20506 ms] [G13-Q5-L3] [Client] WIFI_DISCONNECTED
+[20516 ms] [G13-Q5-L3] [Client] Q5_CLIENT status=FAIL reason=wifi_disconnected acked=493 highest_sent=501 retransmissions=216 local_send_errors=0 sender_elapsed_ms=16185
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[745 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[3349 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[6855 ms] [G13-Q5-F1] [Client] RUN version=lab4-step5-v1 condition=F trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[6865 ms] [G13-Q5-F1] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[6875 ms] [G13-Q5-F1] [Client] READY_RECEIVED first_send_delay_ms=0
+[8748 ms] [G13-Q5-F1] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=1862
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[746 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[3342 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[8849 ms] [G13-Q5-F2] [Client] RUN version=lab4-step5-v1 condition=F trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[8859 ms] [G13-Q5-F2] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[8870 ms] [G13-Q5-F2] [Client] READY_RECEIVED first_send_delay_ms=0
+[10538 ms] [G13-Q5-F2] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=1655
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[746 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[790 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5297 ms] [G13-Q5-F3] [Client] RUN version=lab4-step5-v1 condition=F trial=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[5307 ms] [G13-Q5-F3] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5318 ms] [G13-Q5-F3] [Client] READY_RECEIVED first_send_delay_ms=0
+[7205 ms] [G13-Q5-F3] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=1874
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[748 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[791 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5299 ms] [G13-Q5-S1] [Client] RUN version=lab4-step5-v1 condition=S trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[5309 ms] [G13-Q5-S1] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5320 ms] [G13-Q5-S1] [Client] READY_RECEIVED first_send_delay_ms=0
+[55882 ms] [G13-Q5-S1] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=50552
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[677 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[746 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[840 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[3348 ms] [G13-Q5-S2] [Client] RUN version=lab4-step5-v1 condition=S trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[3358 ms] [G13-Q5-S2] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[3368 ms] [G13-Q5-S2] [Client] READY_RECEIVED first_send_delay_ms=0
+[53752 ms] [G13-Q5-S2] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=50373
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[675 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[676 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[744 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[3212 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4725 ms] [G13-Q5-S3] [Client] RUN version=lab4-step5-v1 condition=S trial=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=0 prng=none seed=0
+[4735 ms] [G13-Q5-S3] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4745 ms] [G13-Q5-S3] [Client] READY_RECEIVED first_send_delay_ms=0
+[55310 ms] [G13-Q5-S3] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=0 local_send_errors=0 sender_elapsed_ms=50554
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[675 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[676 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[745 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[790 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4302 ms] [G13-Q5-L1] [Client] RUN version=lab4-step5-v1 condition=L trial=1 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=334869549
+[4322 ms] [G13-Q5-L1] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4322 ms] [G13-Q5-L1] [Client] READY_RECEIVED first_send_delay_ms=0
+[19969 ms] [G13-Q5-L1] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=198 local_send_errors=0 sender_elapsed_ms=15636
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[675 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[676 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[743 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[3207 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5713 ms] [G13-Q5-L2] [Client] RUN version=lab4-step5-v1 condition=L trial=2 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=2654435769
+[5733 ms] [G13-Q5-L2] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[5733 ms] [G13-Q5-L2] [Client] READY_RECEIVED first_send_delay_ms=0
+[24000 ms] [G13-Q5-L2] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=248 local_send_errors=0 sender_elapsed_ms=18256
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[675 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[676 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[745 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[797 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[3831 ms] [G13-Q5-L3] [Client] RUN version=lab4-step5-v1 condition=L trial=3 messages=512 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=off retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 loss_pct=5 prng=xorshift32 seed=3285377520
+[3851 ms] [G13-Q5-L3] [Client] PEERS client_ip=192.168.4.2 ap_ip=192.168.4.1
+[3852 ms] [G13-Q5-L3] [Client] READY_RECEIVED first_send_delay_ms=0
+[19368 ms] [G13-Q5-L3] [Client] Q5_CLIENT status=PASS reason=complete acked=512 highest_sent=512 retransmissions=192 local_send_errors=0 sender_elapsed_ms=15505
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[675 ms] [G13-Q5-setup] [Client] BOOT version=lab4-step5-v1 waiting_for_trial
+[676 ms] [G13-Q5-setup] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[745 ms] [G13-Q5-setup] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[800 ms] [G13-Q5-setup] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[57657 ms] [G13-Q5-setup] [Client] WIFI_DISCONNECTED
