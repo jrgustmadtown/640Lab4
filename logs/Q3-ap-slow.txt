@@ -1,0 +1,368 @@
+--- Terminal on /dev/ttyUSB0 | 115200 8-N-1
+--- Available filters and text transformations: colorize, debug, default, direct, esp32_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[521 ms] [G13-Q3-slow] [AP] RUN version=lab4-step3-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off ack_window=available_slots retransmit_ms=500 run_timeout_ms=180000 faults=none
+[532 ms] [G13-Q3-slow] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[592 ms] [G13-Q3-slow] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[692 ms] [G13-Q3-slow] [AP] APP_WAIT next=1
+E (49744) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (49745) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[33732 ms] [G13-Q3-slow] [AP] READY_SENT client_ip=192.168.4.2 ap_ip=192.168.4.1
+[34040 ms] [G13-Q3-slow] [AP] DATA_RX seq=1 len=1460 crc=PASS accepted queue=1 window=7
+[34040 ms] [G13-Q3-slow] [AP] ACK_TX ack=1 window=7 queue=1 reason=accepted result=sent errno=0
+[34051 ms] [G13-Q3-slow] [AP] APP_READ seq=1 len=1460 queue=0 window=8 order=PASS payload=PASS
+[34052 ms] [G13-Q3-slow] [AP] ACK_TX ack=1 window=8 queue=0 reason=app_read result=sent errno=0
+[34076 ms] [G13-Q3-slow] [AP] DATA_RX seq=2 len=1460 crc=PASS accepted queue=1 window=7
+[34077 ms] [G13-Q3-slow] [AP] ACK_TX ack=2 window=7 queue=1 reason=accepted result=sent errno=0
+[34089 ms] [G13-Q3-slow] [AP] DATA_RX seq=3 len=1460 crc=PASS accepted queue=2 window=6
+[34090 ms] [G13-Q3-slow] [AP] ACK_TX ack=3 window=6 queue=2 reason=accepted result=sent errno=0
+[34101 ms] [G13-Q3-slow] [AP] DATA_RX seq=4 len=1460 crc=PASS accepted queue=3 window=5
+[34112 ms] [G13-Q3-slow] [AP] ACK_TX ack=4 window=5 queue=3 reason=accepted result=sent errno=0
+[34124 ms] [G13-Q3-slow] [AP] DATA_RX seq=5 len=1460 crc=PASS accepted queue=4 window=4
+[34124 ms] [G13-Q3-slow] [AP] ACK_TX ack=5 window=4 queue=4 reason=accepted result=sent errno=0
+[34138 ms] [G13-Q3-slow] [AP] DATA_RX seq=6 len=1460 crc=PASS accepted queue=5 window=3
+[34139 ms] [G13-Q3-slow] [AP] ACK_TX ack=6 window=3 queue=5 reason=accepted result=sent errno=0
+[34149 ms] [G13-Q3-slow] [AP] DATA_RX seq=7 len=1460 crc=PASS accepted queue=6 window=2
+[34160 ms] [G13-Q3-slow] [AP] ACK_TX ack=7 window=2 queue=6 reason=accepted result=sent errno=0
+[34161 ms] [G13-Q3-slow] [AP] APP_WAIT next=2
+[34171 ms] [G13-Q3-slow] [AP] APP_READ seq=2 len=1460 queue=5 window=3 order=PASS payload=PASS
+[34172 ms] [G13-Q3-slow] [AP] ACK_TX ack=7 window=3 queue=5 reason=app_read result=sent errno=0
+[34192 ms] [G13-Q3-slow] [AP] DATA_RX seq=8 len=1460 crc=PASS accepted queue=6 window=2
+[34193 ms] [G13-Q3-slow] [AP] ACK_TX ack=8 window=2 queue=6 reason=accepted result=sent errno=0
+[34205 ms] [G13-Q3-slow] [AP] DATA_RX seq=9 len=1460 crc=PASS accepted queue=7 window=1
+[34206 ms] [G13-Q3-slow] [AP] ACK_TX ack=9 window=1 queue=7 reason=accepted result=sent errno=0
+[34266 ms] [G13-Q3-slow] [AP] DATA_RX seq=10 len=1460 crc=PASS accepted queue=8 window=0
+[34267 ms] [G13-Q3-slow] [AP] ACK_TX ack=10 window=0 queue=8 reason=accepted result=sent errno=0
+[34281 ms] [G13-Q3-slow] [AP] APP_WAIT next=3
+[34281 ms] [G13-Q3-slow] [AP] APP_READ seq=3 len=1460 queue=7 window=1 order=PASS payload=PASS
+[34282 ms] [G13-Q3-slow] [AP] ACK_TX ack=10 window=1 queue=7 reason=app_read result=sent errno=0
+[34311 ms] [G13-Q3-slow] [AP] DATA_RX seq=11 len=1460 crc=PASS accepted queue=8 window=0
+[34312 ms] [G13-Q3-slow] [AP] ACK_TX ack=11 window=0 queue=8 reason=accepted result=sent errno=0
+[34391 ms] [G13-Q3-slow] [AP] APP_WAIT next=4
+[34391 ms] [G13-Q3-slow] [AP] APP_READ seq=4 len=1460 queue=7 window=1 order=PASS payload=PASS
+[34392 ms] [G13-Q3-slow] [AP] ACK_TX ack=11 window=1 queue=7 reason=app_read result=sent errno=0
+[34501 ms] [G13-Q3-slow] [AP] APP_WAIT next=5
+[34501 ms] [G13-Q3-slow] [AP] APP_READ seq=5 len=1460 queue=6 window=2 order=PASS payload=PASS
+[34502 ms] [G13-Q3-slow] [AP] ACK_TX ack=11 window=2 queue=6 reason=app_read result=sent errno=0
+[34512 ms] [G13-Q3-slow] [AP] DATA_RX seq=12 len=1460 crc=PASS accepted queue=7 window=1
+[34523 ms] [G13-Q3-slow] [AP] ACK_TX ack=12 window=1 queue=7 reason=accepted result=sent errno=0
+[34538 ms] [G13-Q3-slow] [AP] DATA_RX seq=13 len=1460 crc=PASS accepted queue=8 window=0
+[34538 ms] [G13-Q3-slow] [AP] ACK_TX ack=13 window=0 queue=8 reason=accepted result=sent errno=0
+[34611 ms] [G13-Q3-slow] [AP] APP_WAIT next=6
+[34611 ms] [G13-Q3-slow] [AP] APP_READ seq=6 len=1460 queue=7 window=1 order=PASS payload=PASS
+[34612 ms] [G13-Q3-slow] [AP] ACK_TX ack=13 window=1 queue=7 reason=app_read result=sent errno=0
+[34708 ms] [G13-Q3-slow] [AP] DATA_RX seq=14 len=1460 crc=PASS accepted queue=8 window=0
+[34709 ms] [G13-Q3-slow] [AP] ACK_TX ack=14 window=0 queue=8 reason=accepted result=sent errno=0
+[34721 ms] [G13-Q3-slow] [AP] APP_WAIT next=7
+[34721 ms] [G13-Q3-slow] [AP] APP_READ seq=7 len=1460 queue=7 window=1 order=PASS payload=PASS
+[34722 ms] [G13-Q3-slow] [AP] ACK_TX ack=14 window=1 queue=7 reason=app_read result=sent errno=0
+E (50769) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[34754 ms] [G13-Q3-slow] [AP] DATA_RX seq=15 len=1460 crc=PASS accepted queue=8 window=0
+[34765 ms] [G13-Q3-slow] [AP] ACK_TX ack=15 window=0 queue=8 reason=accepted result=sent errno=0
+E (50784) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[34831 ms] [G13-Q3-slow] [AP] APP_WAIT next=8
+[34831 ms] [G13-Q3-slow] [AP] APP_READ seq=8 len=1460 queue=7 window=1 order=PASS payload=PASS
+[34832 ms] [G13-Q3-slow] [AP] ACK_TX ack=15 window=1 queue=7 reason=app_read result=sent errno=0
+[34928 ms] [G13-Q3-slow] [AP] DATA_RX seq=16 len=1460 crc=PASS accepted queue=8 window=0
+[34929 ms] [G13-Q3-slow] [AP] ACK_TX ack=16 window=0 queue=8 reason=accepted result=sent errno=0
+[34941 ms] [G13-Q3-slow] [AP] APP_WAIT next=9
+[34941 ms] [G13-Q3-slow] [AP] APP_READ seq=9 len=1460 queue=7 window=1 order=PASS payload=PASS
+[34942 ms] [G13-Q3-slow] [AP] ACK_TX ack=16 window=1 queue=7 reason=app_read result=sent errno=0
+[34969 ms] [G13-Q3-slow] [AP] DATA_RX seq=17 len=1460 crc=PASS accepted queue=8 window=0
+[34969 ms] [G13-Q3-slow] [AP] ACK_TX ack=17 window=0 queue=8 reason=accepted result=sent errno=0
+[35051 ms] [G13-Q3-slow] [AP] APP_WAIT next=10
+[35051 ms] [G13-Q3-slow] [AP] APP_READ seq=10 len=1460 queue=7 window=1 order=PASS payload=PASS
+[35052 ms] [G13-Q3-slow] [AP] ACK_TX ack=17 window=1 queue=7 reason=app_read result=sent errno=0
+[35122 ms] [G13-Q3-slow] [AP] DATA_RX seq=18 len=1460 crc=PASS accepted queue=8 window=0
+[35123 ms] [G13-Q3-slow] [AP] ACK_TX ack=18 window=0 queue=8 reason=accepted result=sent errno=0
+[35161 ms] [G13-Q3-slow] [AP] APP_WAIT next=11
+[35161 ms] [G13-Q3-slow] [AP] APP_READ seq=11 len=1460 queue=7 window=1 order=PASS payload=PASS
+[35162 ms] [G13-Q3-slow] [AP] ACK_TX ack=18 window=1 queue=7 reason=app_read result=sent errno=0
+[35177 ms] [G13-Q3-slow] [AP] DATA_RX seq=19 len=1460 crc=PASS accepted queue=8 window=0
+[35188 ms] [G13-Q3-slow] [AP] ACK_TX ack=19 window=0 queue=8 reason=accepted result=sent errno=0
+[35271 ms] [G13-Q3-slow] [AP] APP_WAIT next=12
+[35271 ms] [G13-Q3-slow] [AP] APP_READ seq=12 len=1460 queue=7 window=1 order=PASS payload=PASS
+[35272 ms] [G13-Q3-slow] [AP] ACK_TX ack=19 window=1 queue=7 reason=app_read result=sent errno=0
+[35324 ms] [G13-Q3-slow] [AP] DATA_RX seq=20 len=1460 crc=PASS accepted queue=8 window=0
+[35324 ms] [G13-Q3-slow] [AP] ACK_TX ack=20 window=0 queue=8 reason=accepted result=sent errno=0
+[35381 ms] [G13-Q3-slow] [AP] APP_WAIT next=13
+[35381 ms] [G13-Q3-slow] [AP] APP_READ seq=13 len=1460 queue=7 window=1 order=PASS payload=PASS
+[35382 ms] [G13-Q3-slow] [AP] ACK_TX ack=20 window=1 queue=7 reason=app_read result=sent errno=0
+[35454 ms] [G13-Q3-slow] [AP] DATA_RX seq=21 len=1460 crc=PASS accepted queue=8 window=0
+[35455 ms] [G13-Q3-slow] [AP] ACK_TX ack=21 window=0 queue=8 reason=accepted result=sent errno=0
+[35491 ms] [G13-Q3-slow] [AP] APP_WAIT next=14
+[35491 ms] [G13-Q3-slow] [AP] APP_READ seq=14 len=1460 queue=7 window=1 order=PASS payload=PASS
+[35492 ms] [G13-Q3-slow] [AP] ACK_TX ack=21 window=1 queue=7 reason=app_read result=sent errno=0
+[35510 ms] [G13-Q3-slow] [AP] DATA_RX seq=22 len=1460 crc=PASS accepted queue=8 window=0
+[35511 ms] [G13-Q3-slow] [AP] ACK_TX ack=22 window=0 queue=8 reason=accepted result=sent errno=0
+[35601 ms] [G13-Q3-slow] [AP] APP_WAIT next=15
+[35601 ms] [G13-Q3-slow] [AP] APP_READ seq=15 len=1460 queue=7 window=1 order=PASS payload=PASS
+[35602 ms] [G13-Q3-slow] [AP] ACK_TX ack=22 window=1 queue=7 reason=app_read result=sent errno=0
+[35633 ms] [G13-Q3-slow] [AP] DATA_RX seq=23 len=1460 crc=PASS accepted queue=8 window=0
+[35634 ms] [G13-Q3-slow] [AP] ACK_TX ack=23 window=0 queue=8 reason=accepted result=sent errno=0
+[35711 ms] [G13-Q3-slow] [AP] APP_WAIT next=16
+[35711 ms] [G13-Q3-slow] [AP] APP_READ seq=16 len=1460 queue=7 window=1 order=PASS payload=PASS
+[35712 ms] [G13-Q3-slow] [AP] ACK_TX ack=23 window=1 queue=7 reason=app_read result=sent errno=0
+[35731 ms] [G13-Q3-slow] [AP] DATA_RX seq=24 len=1460 crc=PASS accepted queue=8 window=0
+[35731 ms] [G13-Q3-slow] [AP] ACK_TX ack=24 window=0 queue=8 reason=accepted result=sent errno=0
+[35821 ms] [G13-Q3-slow] [AP] APP_WAIT next=17
+[35821 ms] [G13-Q3-slow] [AP] APP_READ seq=17 len=1460 queue=7 window=1 order=PASS payload=PASS
+[35822 ms] [G13-Q3-slow] [AP] ACK_TX ack=24 window=1 queue=7 reason=app_read result=sent errno=0
+E (51941) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[35931 ms] [G13-Q3-slow] [AP] APP_WAIT next=18
+[35931 ms] [G13-Q3-slow] [AP] APP_READ seq=18 len=1460 queue=6 window=2 order=PASS pE (51954) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+ayload=PASS
+[35932 ms] [G13-Q3-slow] [AP] ACK_TX ack=24 window=2 queue=6 reason=app_read result=sent errno=0
+[35949 ms] [G13-Q3-slow] [AP] DATA_RX seq=25 len=1460 crc=PASS accepted queue=7 window=1
+[35960 ms] [G13-Q3-slow] [AP] ACK_TX ack=25 window=1 queue=7 reason=accepted result=sent errno=0
+[36048 ms] [G13-Q3-slow] [AP] APP_WAIT next=19
+[36048 ms] [G13-Q3-slow] [AP] APP_READ seq=19 len=1460 queue=6 window=2 order=PASS payload=PASS
+[36049 ms] [G13-Q3-slow] [AP] ACK_TX ack=25 window=2 queue=6 reason=app_read result=sent errno=0
+[36158 ms] [G13-Q3-slow] [AP] APP_WAIT next=20
+[36158 ms] [G13-Q3-slow] [AP] APP_READ seq=20 len=1460 queue=5 window=3 order=PASS payload=PASS
+[36159 ms] [G13-Q3-slow] [AP] ACK_TX ack=25 window=3 queue=5 reason=app_read result=sent errno=0
+[36256 ms] [G13-Q3-slow] [AP] DATA_RX seq=26 len=1460 crc=PASS accepted queue=6 window=2
+[36257 ms] [G13-Q3-slow] [AP] ACK_TX ack=26 window=2 queue=6 reason=accepted result=sent errno=0
+[36268 ms] [G13-Q3-slow] [AP] APP_WAIT next=21
+[36268 ms] [G13-Q3-slow] [AP] APP_READ seq=21 len=1460 queue=5 window=3 order=PASS payload=PASS
+[36269 ms] [G13-Q3-slow] [AP] ACK_TX ack=26 window=3 queue=5 reason=app_read result=sent errno=0
+[36301 ms] [G13-Q3-slow] [AP] DATA_RX seq=27 len=1460 crc=PASS accepted queue=6 window=2
+[36302 ms] [G13-Q3-slow] [AP] ACK_TX ack=27 window=2 queue=6 reason=accepted result=sent errno=0
+[36334 ms] [G13-Q3-slow] [AP] DATA_RX seq=28 len=1460 crc=PASS accepted queue=7 window=1
+[36335 ms] [G13-Q3-slow] [AP] ACK_TX ack=28 window=1 queue=7 reason=accepted result=sent errno=0
+[36369 ms] [G13-Q3-slow] [AP] DATA_RX seq=29 len=1460 crc=PASS accepted queue=8 window=0
+[36370 ms] [G13-Q3-slow] [AP] ACK_TX ack=29 window=0 queue=8 reason=accepted result=sent errno=0
+[36378 ms] [G13-Q3-slow] [AP] APP_WAIT next=22
+[36380 ms] [G13-Q3-slow] [AP] APP_READ seq=22 len=1460 queue=7 window=1 order=PASS payload=PASS
+[36382 ms] [G13-Q3-slow] [AP] ACK_TX ack=29 window=1 queue=7 reason=app_read result=sent errno=0
+[36439 ms] [G13-Q3-slow] [AP] DATA_RX seq=30 len=1460 crc=PASS accepted queue=8 window=0
+[36440 ms] [G13-Q3-slow] [AP] ACK_TX ack=30 window=0 queue=8 reason=accepted result=sent errno=0
+[36490 ms] [G13-Q3-slow] [AP] APP_WAIT next=23
+[36490 ms] [G13-Q3-slow] [AP] APP_READ seq=23 len=1460 queue=7 window=1 order=PASS payload=PASS
+[36491 ms] [G13-Q3-slow] [AP] ACK_TX ack=30 window=1 queue=7 reason=app_read result=sent errno=0
+[36514 ms] [G13-Q3-slow] [AP] DATA_RX seq=31 len=1460 crc=PASS accepted queue=8 window=0
+[36515 ms] [G13-Q3-slow] [AP] ACK_TX ack=31 window=0 queue=8 reason=accepted result=sent errno=0
+[36600 ms] [G13-Q3-slow] [AP] APP_WAIT next=24
+[36600 ms] [G13-Q3-slow] [AP] APP_READ seq=24 len=1460 queue=7 window=1 order=PASS payload=PASS
+[36601 ms] [G13-Q3-slow] [AP] ACK_TX ack=31 window=1 queue=7 reason=app_read result=sent errno=0
+[36655 ms] [G13-Q3-slow] [AP] DATA_RX seq=32 len=17 crc=PASS accepted queue=8 window=0
+[36655 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=0 queue=8 reason=accepted result=sent errno=0
+[36710 ms] [G13-Q3-slow] [AP] APP_WAIT next=25
+[36710 ms] [G13-Q3-slow] [AP] APP_READ seq=25 len=1460 queue=7 window=1 order=PASS payload=PASS
+[36711 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=1 queue=7 reason=app_read result=sent errno=0
+[36820 ms] [G13-Q3-slow] [AP] APP_WAIT next=26
+[36820 ms] [G13-Q3-slow] [AP] APP_READ seq=26 len=1460 queue=6 window=2 order=PASS payload=PASS
+[36821 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=2 queue=6 reason=app_read result=sent errno=0
+[36930 ms] [G13-Q3-slow] [AP] APP_WAIT next=27
+[36930 ms] [G13-Q3-slow] [AP] APP_READ seq=27 len=1460 queue=5 window=3 order=PASS payload=PASS
+[36931 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=3 queue=5 reason=app_read result=sent errno=0
+E (52966) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[37040 ms] [G13-Q3-slow] [AP] APP_WAIT next=28
+[37040 ms] [G13-Q3-slow] [AP] APP_READ seq=28 len=1460 queue=4 window=4 order=PASS payload=PASS
+[37041 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=4 queue=4 reason=app_read result=sent errno=0
+[37150 ms] [G13-Q3-slow] [AP] APP_WAIT next=29
+[37150 ms] [G13-Q3-slow] [AP] APP_READ seq=29 len=1460 queue=3 window=5 order=PASS payload=PASS
+[37151 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=5 queue=3 reason=app_read result=sent errno=0
+[37260 ms] [G13-Q3-slow] [AP] APP_WAIT next=30
+[37260 ms] [G13-Q3-slow] [AP] APP_READ seq=30 len=1460 queue=2 window=6 order=PASS payload=PASS
+[37261 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=6 queue=2 reason=app_read result=sent errno=0
+[37370 ms] [G13-Q3-slow] [AP] APP_WAIT next=31
+[37370 ms] [G13-Q3-slow] [AP] APP_READ seq=31 len=1460 queue=1 window=7 order=PASS payload=PASS
+[37371 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=7 queue=1 reason=app_read result=sent errno=0
+[37480 ms] [G13-Q3-slow] [AP] APP_WAIT next=32
+[37480 ms] [G13-Q3-slow] [AP] APP_READ seq=32 len=17 queue=0 window=8 order=PASS payload=PASS
+[37490 ms] [G13-Q3-slow] [AP] APP_RESULT PASS delivered=32 verified=32 bytes=45277 order=PASS
+[37481 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=8 queue=0 reason=app_read result=sent errno=0
+[37590 ms] [G13-Q3-slow] [AP] APP_WAIT next=33
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x29 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[521 ms] [G13-Q3-slow] [AP] RUN version=lab4-step3-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=off ack_window=available_slots retransmit_ms=500 run_timeout_ms=180000 faults=none
+[532 ms] [G13-Q3-slow] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[592 ms] [G13-Q3-slow] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+[692 ms] [G13-Q3-slow] [AP] APP_WAIT next=1
+E (9178) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (9180) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[4500 ms] [G13-Q3-slow] [AP] READY_SENT client_ip=192.168.4.2 ap_ip=192.168.4.1
+[4511 ms] [G13-Q3-slow] [AP] DATA_RX seq=1 len=1460 crc=PASS accepted queue=1 window=7
+[4522 ms] [G13-Q3-slow] [AP] ACK_TX ack=1 window=7 queue=1 reason=accepted result=sent errno=0
+[4522 ms] [G13-Q3-slow] [AP] APP_READ seq=1 len=1460 queue=0 window=8 order=PASS payload=PASS
+[4524 ms] [G13-Q3-slow] [AP] ACK_TX ack=1 window=8 queue=0 reason=app_read result=sent errno=0
+[4544 ms] [G13-Q3-slow] [AP] DATA_RX seq=2 len=1460 crc=PASS accepted queue=1 window=7
+[4554 ms] [G13-Q3-slow] [AP] ACK_TX ack=2 window=7 queue=1 reason=accepted result=sent errno=0
+[4558 ms] [G13-Q3-slow] [AP] DATA_RX seq=3 len=1460 crc=PASS accepted queue=2 window=6
+[4569 ms] [G13-Q3-slow] [AP] ACK_TX ack=3 window=6 queue=2 reason=accepted result=sent errno=0
+[4581 ms] [G13-Q3-slow] [AP] DATA_RX seq=4 len=1460 crc=PASS accepted queue=3 window=5
+[4582 ms] [G13-Q3-slow] [AP] ACK_TX ack=4 window=5 queue=3 reason=accepted result=sent errno=0
+[4594 ms] [G13-Q3-slow] [AP] DATA_RX seq=5 len=1460 crc=PASS accepted queue=4 window=4
+[4595 ms] [G13-Q3-slow] [AP] ACK_TX ack=5 window=4 queue=4 reason=accepted result=sent errno=0
+[4606 ms] [G13-Q3-slow] [AP] DATA_RX seq=6 len=1460 crc=PASS accepted queue=5 window=3
+[4617 ms] [G13-Q3-slow] [AP] ACK_TX ack=6 window=3 queue=5 reason=accepted result=sent errno=0
+[4629 ms] [G13-Q3-slow] [AP] DATA_RX seq=7 len=1460 crc=PASS accepted queue=6 window=2
+[4629 ms] [G13-Q3-slow] [AP] ACK_TX ack=7 window=2 queue=6 reason=accepted result=sent errno=0
+[4633 ms] [G13-Q3-slow] [AP] APP_WAIT next=2
+[4640 ms] [G13-Q3-slow] [AP] APP_READ seq=2 len=1460 queue=5 window=3 order=PASS payload=PASS
+[4641 ms] [G13-Q3-slow] [AP] ACK_TX ack=7 window=3 queue=5 reason=app_read result=sent errno=0
+[4661 ms] [G13-Q3-slow] [AP] DATA_RX seq=8 len=1460 crc=PASS accepted queue=6 window=2
+[4672 ms] [G13-Q3-slow] [AP] ACK_TX ack=8 window=2 queue=6 reason=accepted result=sent errno=0
+[4674 ms] [G13-Q3-slow] [AP] DATA_RX seq=9 len=1460 crc=PASS accepted queue=7 window=1
+[4685 ms] [G13-Q3-slow] [AP] ACK_TX ack=9 window=1 queue=7 reason=accepted result=sent errno=0
+[4730 ms] [G13-Q3-slow] [AP] DATA_RX seq=10 len=1460 crc=PASS accepted queue=8 window=0
+[4731 ms] [G13-Q3-slow] [AP] ACK_TX ack=10 window=0 queue=8 reason=accepted result=sent errno=0
+[4750 ms] [G13-Q3-slow] [AP] APP_WAIT next=3
+[4750 ms] [G13-Q3-slow] [AP] APP_READ seq=3 len=1460 queue=7 window=1 order=PASS payload=PASS
+[4751 ms] [G13-Q3-slow] [AP] ACK_TX ack=10 window=1 queue=7 reason=app_read result=sent errno=0
+[4786 ms] [G13-Q3-slow] [AP] DATA_RX seq=11 len=1460 crc=PASS accepted queue=8 window=0
+[4786 ms] [G13-Q3-slow] [AP] ACK_TX ack=11 window=0 queue=8 reason=accepted result=sent errno=0
+[4860 ms] [G13-Q3-slow] [AP] APP_WAIT next=4
+[4860 ms] [G13-Q3-slow] [AP] APP_READ seq=4 len=1460 queue=7 window=1 order=PASS payload=PASS
+[4861 ms] [G13-Q3-slow] [AP] ACK_TX ack=11 window=1 queue=7 reason=app_read result=sent errno=0
+[4917 ms] [G13-Q3-slow] [AP] DATA_RX seq=12 len=1460 crc=PASS accepted queue=8 window=0
+[4917 ms] [G13-Q3-slow] [AP] ACK_TX ack=12 window=0 queue=8 reason=accepted result=sent errno=0
+[4970 ms] [G13-Q3-slow] [AP] APP_WAIT next=5
+[4970 ms] [G13-Q3-slow] [AP] APP_READ seq=5 len=1460 queue=7 window=1 order=PASS payload=PASS
+[4971 ms] [G13-Q3-slow] [AP] ACK_TX ack=12 window=1 queue=7 reason=app_read result=sent errno=0
+[5013 ms] [G13-Q3-slow] [AP] DATA_RX seq=13 len=1460 crc=PASS accepted queue=8 window=0
+[5014 ms] [G13-Q3-slow] [AP] ACK_TX ack=13 window=0 queue=8 reason=accepted result=sent errno=0
+[5080 ms] [G13-Q3-slow] [AP] APP_WAIT next=6
+[5080 ms] [G13-Q3-slow] [AP] APP_READ seq=6 len=1460 queue=7 window=1 order=PASS payload=PASS
+[5081 ms] [G13-Q3-slow] [AP] ACK_TX ack=13 window=1 queue=7 reason=app_read result=sent errno=0
+[5114 ms] [G13-Q3-slow] [AP] DATA_RX seq=14 len=1460 crc=PASS accepted queue=8 window=0
+[5115 ms] [G13-Q3-slow] [AP] ACK_TX ack=14 window=0 queue=8 reason=accepted result=sent errno=0
+[5190 ms] [G13-Q3-slow] [AP] APP_WAIT next=7
+[5190 ms] [G13-Q3-slow] [AP] APP_READ seq=7 len=1460 queue=7 window=1 order=PASS payload=PASS
+[5191 ms] [G13-Q3-slow] [AP] ACK_TX ack=14 window=1 queue=7 reason=app_read result=sent errno=0
+[5224 ms] [G13-Q3-slow] [AP] DATA_RX seq=15 len=1460 crc=PASS accepted queue=8 window=0
+[5225 ms] [G13-Q3-slow] [AP] ACK_TX ack=15 window=0 queue=8 reason=accepted result=sent errno=0
+[5300 ms] [G13-Q3-slow] [AP] APP_WAIT next=8
+[5300 ms] [G13-Q3-slow] [AP] APP_READ seq=8 len=1460 queue=7 window=1 order=PASS payload=PASS
+[5301 ms] [G13-Q3-slow] [AP] ACK_TX ack=15 window=1 queue=7 reason=app_read result=sent errno=0
+[5319 ms] [G13-Q3-slow] [AP] DATA_RX seq=16 len=1460 crc=PASS accepted queue=8 window=0
+[5320 ms] [G13-Q3-slow] [AP] ACK_TX ack=16 window=0 queue=8 reason=accepted result=sent errno=0
+[5410 ms] [G13-Q3-slow] [AP] APP_WAIT next=9
+[5410 ms] [G13-Q3-slow] [AP] APP_READ seq=9 len=1460 queue=7 window=1 order=PASS payload=PASS
+[5411 ms] [G13-Q3-slow] [AP] ACK_TX ack=16 window=1 queue=7 reason=app_read result=sent errno=0
+[5520 ms] [G13-Q3-slow] [AP] APP_WAIT next=10
+[5520 ms] [G13-Q3-slow] [AP] APP_READ seq=10 len=1460 queue=6 window=2 order=PASS payE (10205) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (10210) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+load=PASS
+[5521 ms] [G13-Q3-slow] [AP] ACK_TX ack=16 window=2 queue=6 reason=app_read result=sent errno=0
+[5545 ms] [G13-Q3-slow] [AP] DATA_RX seq=17 len=1460 crc=PASS accepted queue=7 window=1
+[5556 ms] [G13-Q3-slow] [AP] ACK_TX ack=17 window=1 queue=7 reason=accepted result=sent errno=0
+[5568 ms] [G13-Q3-slow] [AP] DATA_RX seq=18 len=1460 crc=PASS accepted queue=8 window=0
+[5569 ms] [G13-Q3-slow] [AP] ACK_TX ack=18 window=0 queue=8 reason=accepted result=sent errno=0
+[5644 ms] [G13-Q3-slow] [AP] APP_WAIT next=11
+[5644 ms] [G13-Q3-slow] [AP] APP_READ seq=11 len=1460 queue=7 window=1 order=PASS payload=PASS
+[5645 ms] [G13-Q3-slow] [AP] ACK_TX ack=18 window=1 queue=7 reason=app_read result=sent errno=0
+[5754 ms] [G13-Q3-slow] [AP] APP_WAIT next=12
+[5754 ms] [G13-Q3-slow] [AP] APP_READ seq=12 len=1460 queue=6 window=2 order=PASS payload=PASS
+[5755 ms] [G13-Q3-slow] [AP] ACK_TX ack=18 window=2 queue=6 reason=app_read result=sent errno=0
+[5864 ms] [G13-Q3-slow] [AP] APP_WAIT next=13
+[5864 ms] [G13-Q3-slow] [AP] APP_READ seq=13 len=1460 queue=5 window=3 order=PASS payload=PASS
+[5865 ms] [G13-Q3-slow] [AP] ACK_TX ack=18 window=3 queue=5 reason=app_read result=sent errno=0
+[5903 ms] [G13-Q3-slow] [AP] DATA_RX seq=19 len=1460 crc=PASS accepted queue=6 window=2
+[5904 ms] [G13-Q3-slow] [AP] ACK_TX ack=19 window=2 queue=6 reason=accepted result=sent errno=0
+[5941 ms] [G13-Q3-slow] [AP] DATA_RX seq=20 len=1460 crc=PASS accepted queue=7 window=1
+[5941 ms] [G13-Q3-slow] [AP] ACK_TX ack=20 window=1 queue=7 reason=accepted result=sent errno=0
+[5960 ms] [G13-Q3-slow] [AP] DATA_RX seq=21 len=1460 crc=PASS accepted queue=8 window=0
+[5961 ms] [G13-Q3-slow] [AP] ACK_TX ack=21 window=0 queue=8 reason=accepted result=sent errno=0
+[5974 ms] [G13-Q3-slow] [AP] APP_WAIT next=14
+[5974 ms] [G13-Q3-slow] [AP] APP_READ seq=14 len=1460 queue=7 window=1 order=PASS payload=PASS
+[5975 ms] [G13-Q3-slow] [AP] ACK_TX ack=21 window=1 queue=7 reason=app_read result=sent errno=0
+[6027 ms] [G13-Q3-slow] [AP] DATA_RX seq=22 len=1460 crc=PASS accepted queue=8 window=0
+[6028 ms] [G13-Q3-slow] [AP] ACK_TX ack=22 window=0 queue=8 reason=accepted result=sent errno=0
+[6084 ms] [G13-Q3-slow] [AP] APP_WAIT next=15
+[6084 ms] [G13-Q3-slow] [AP] APP_READ seq=15 len=1460 queue=7 window=1 order=PASS payload=PASS
+[6085 ms] [G13-Q3-slow] [AP] ACK_TX ack=22 window=1 queue=7 reason=app_read result=sent errno=0
+[6102 ms] [G13-Q3-slow] [AP] DATA_RX seq=23 len=1460 crc=PASS accepted queue=8 window=0
+[6102 ms] [G13-Q3-slow] [AP] ACK_TX ack=23 window=0 queue=8 reason=accepted result=sent errno=0
+[6194 ms] [G13-Q3-slow] [AP] APP_WAIT next=16
+[6194 ms] [G13-Q3-slow] [AP] APP_READ seq=16 len=1460 queue=7 window=1 order=PASS payload=PASS
+[6195 ms] [G13-Q3-slow] [AP] ACK_TX ack=23 window=1 queue=7 reason=app_read result=sent errno=0
+[6240 ms] [G13-Q3-slow] [AP] DATA_RX seq=24 len=1460 crc=PASS accepted queue=8 window=0
+[6241 ms] [G13-Q3-slow] [AP] ACK_TX ack=24 window=0 queue=8 reason=accepted result=sent errno=0
+[6304 ms] [G13-Q3-slow] [AP] APP_WAIT next=17
+[6304 ms] [G13-Q3-slow] [AP] APP_READ seq=17 len=1460 queue=7 window=1 order=PASS payload=PASS
+[6305 ms] [G13-Q3-slow] [AP] ACK_TX ack=24 window=1 queue=7 reason=app_read result=sent errno=0
+[6343 ms] [G13-Q3-slow] [AP] DATA_RX seq=25 len=1460 crc=PASS accepted queue=8 window=0
+[6344 ms] [G13-Q3-slow] [AP] ACK_TX ack=25 window=0 queue=8 reason=accepted result=sent errno=0
+[6414 ms] [G13-Q3-slow] [AP] APP_WAIT next=18
+[6414 ms] [G13-Q3-slow] [AP] APP_READ seq=18 len=1460 queue=7 window=1 order=PASS payload=PASS
+[6415 ms] [G13-Q3-slow] [AP] ACK_TX ack=25 window=1 queue=7 reason=app_read result=sent errno=0
+[6445 ms] [G13-Q3-slow] [AP] DATA_RX seq=26 len=1460 crc=PASS accepted queue=8 window=0
+[6446 ms] [G13-Q3-slow] [AP] ACK_TX ack=26 window=0 queue=8 reason=accepted result=sent errno=0
+[6524 ms] [G13-Q3-slow] [AP] APP_WAIT next=19
+[6524 ms] [G13-Q3-slow] [AP] APP_READ seq=19 len=1460 queue=7 window=1 order=PASS payload=PASS
+[6525 ms] [G13-Q3-slow] [AP] ACK_TX ack=26 window=1 queue=7 reason=app_read result=sent errno=0
+E (11221) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (11234) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[6555 ms] [G13-Q3-slow] [AP] DATA_RX seq=27 len=1460 crc=PASS accepted queue=8 window=0
+[6566 ms] [G13-Q3-slow] [AP] ACK_TX ack=27 window=0 queue=8 reason=accepted result=sent errno=0
+[6634 ms] [G13-Q3-slow] [AP] APP_WAIT next=20
+[6634 ms] [G13-Q3-slow] [AP] APP_READ seq=20 len=1460 queue=7 window=1 order=PASS payload=PASS
+[6635 ms] [G13-Q3-slow] [AP] ACK_TX ack=27 window=1 queue=7 reason=app_read result=sent errno=0
+[6744 ms] [G13-Q3-slow] [AP] APP_WAIT next=21
+[6744 ms] [G13-Q3-slow] [AP] APP_READ seq=21 len=1460 queue=6 window=2 order=PASS payload=PASS
+[6745 ms] [G13-Q3-slow] [AP] ACK_TX ack=27 window=2 queue=6 reason=app_read result=sent errno=0
+[6854 ms] [G13-Q3-slow] [AP] APP_WAIT next=22
+[6854 ms] [G13-Q3-slow] [AP] APP_READ seq=22 len=1460 queue=5 window=3 order=PASS payload=PASS
+[6855 ms] [G13-Q3-slow] [AP] ACK_TX ack=27 window=3 queue=5 reason=app_read result=sent errno=0
+[6894 ms] [G13-Q3-slow] [AP] DATA_RX seq=28 len=1460 crc=PASS accepted queue=6 window=2
+[6895 ms] [G13-Q3-slow] [AP] ACK_TX ack=28 window=2 queue=6 reason=accepted result=sent errno=0
+[6928 ms] [G13-Q3-slow] [AP] DATA_RX seq=29 len=1460 crc=PASS accepted queue=7 window=1
+[6929 ms] [G13-Q3-slow] [AP] ACK_TX ack=29 window=1 queue=7 reason=accepted result=sent errno=0
+[6964 ms] [G13-Q3-slow] [AP] APP_WAIT next=23
+[6964 ms] [G13-Q3-slow] [AP] APP_READ seq=23 len=1460 queue=6 window=2 order=PASS payload=PASS
+[6965 ms] [G13-Q3-slow] [AP] ACK_TX ack=29 window=2 queue=6 reason=app_read result=sent errno=0
+[6975 ms] [G13-Q3-slow] [AP] DATA_RX seq=30 len=1460 crc=PASS accepted queue=7 window=1
+[6986 ms] [G13-Q3-slow] [AP] ACK_TX ack=30 window=1 queue=7 reason=accepted result=sent errno=0
+[7008 ms] [G13-Q3-slow] [AP] DATA_RX seq=31 len=1460 crc=PASS accepted queue=8 window=0
+[7009 ms] [G13-Q3-slow] [AP] ACK_TX ack=31 window=0 queue=8 reason=accepted result=sent errno=0
+[7074 ms] [G13-Q3-slow] [AP] APP_WAIT next=24
+[7074 ms] [G13-Q3-slow] [AP] APP_READ seq=24 len=1460 queue=7 window=1 order=PASS payload=PASS
+[7075 ms] [G13-Q3-slow] [AP] ACK_TX ack=31 window=1 queue=7 reason=app_read result=sent errno=0
+[7163 ms] [G13-Q3-slow] [AP] DATA_RX seq=32 len=17 crc=PASS accepted queue=8 window=0
+[7163 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=0 queue=8 reason=accepted result=sent errno=0
+[7184 ms] [G13-Q3-slow] [AP] APP_WAIT next=25
+[7184 ms] [G13-Q3-slow] [AP] APP_READ seq=25 len=1460 queue=7 window=1 order=PASS payload=PASS
+[7185 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=1 queue=7 reason=app_read result=sent errno=0
+[7294 ms] [G13-Q3-slow] [AP] APP_WAIT next=26
+[7294 ms] [G13-Q3-slow] [AP] APP_READ seq=26 len=1460 queue=6 window=2 order=PASS payload=PASS
+[7295 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=2 queue=6 reason=app_read result=sent errno=0
+[7404 ms] [G13-Q3-slow] [AP] APP_WAIT next=27
+[7404 ms] [G13-Q3-slow] [AP] APP_READ seq=27 len=1460 queue=5 window=3 order=PASS payload=PASS
+[7405 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=3 queue=5 reason=app_read result=sent errno=0
+[7514 ms] [G13-Q3-slow] [AP] APP_WAIT next=28
+[7514 ms] [G13-Q3-slow] [AP] APP_READ seq=28 len=1460 queue=4 window=4 order=PASS payload=PASS
+[7515 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=4 queue=4 reason=app_read result=sent errno=0
+[7624 ms] [G13-Q3-slow] [AP] APP_WAIT next=29
+[7624 ms] [G13-Q3-slow] [AP] APP_READ seq=29 len=1460 queue=3 window=5 order=PASS payload=PASS
+[7625 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=5 queue=3 reason=app_read result=sent errno=0
+E (12345) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[7734 ms] [G13-Q3-slow] [AP] APP_WAIT next=30
+[7734 ms] [G13-Q3-slow] [AP] APP_READ seq=30 len=1460 queue=2 window=6 order=PASS payload=PASS
+[7735 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=6 queue=2 reason=app_read result=sent errno=0
+[7844 ms] [G13-Q3-slow] [AP] APP_WAIT next=31
+[7844 ms] [G13-Q3-slow] [AP] APP_READ seq=31 len=1460 queue=1 window=7 order=PASS payload=PASS
+[7845 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=7 queue=1 reason=app_read result=sent errno=0
+[7954 ms] [G13-Q3-slow] [AP] APP_WAIT next=32
+[7954 ms] [G13-Q3-slow] [AP] APP_READ seq=32 len=17 queue=0 window=8 order=PASS payload=PASS
+[7964 ms] [G13-Q3-slow] [AP] APP_RESULT PASS delivered=32 verified=32 bytes=45277 order=PASS
+[7955 ms] [G13-Q3-slow] [AP] ACK_TX ack=32 window=8 queue=0 reason=app_read result=sent errno=0
+[8064 ms] [G13-Q3-slow] [AP] APP_WAIT next=33
