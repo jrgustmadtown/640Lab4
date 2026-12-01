@@ -9,10 +9,16 @@ constexpr uint32_t SENDER_SLOTS = 8;
 constexpr uint32_t RETRANSMIT_MS = 500;
 constexpr uint32_t RUN_TIMEOUT_MS = 180000;
 
+constexpr uint16_t freeReceiveSlots(uint16_t occupancy) {
+  return Step1::RECEIVE_QUEUE_SIZE - occupancy;
+}
+
 enum class AckResult { Invalid, Repeated, Advanced };
 
 class Sender {
 public:
+  explicit Sender(bool useAdvertisedWindow = false) : useAdvertisedWindow_(useAdvertisedWindow) {}
+
   uint32_t acknowledged() const { return acknowledged_; }
   uint32_t highestSent() const { return highestSent_; }
   uint32_t outstanding() const { return highestSent_ - acknowledged_; }
@@ -20,9 +26,15 @@ public:
   uint32_t lastRetry() const { return lastRetry_; }
   uint32_t timerElapsed(uint32_t now) const { return now - timerStarted_; }
 
+  uint32_t sendLimit() const {
+    if (useAdvertisedWindow_) {
+      return sendLimit_;
+    }
+    return acknowledged_ == 0 ? 1 : acknowledged_ + WINDOW;
+  }
+
   bool canSendNext() const {
-    const uint32_t limit = acknowledged_ == 0 ? 1 : acknowledged_ + WINDOW;
-    return nextRetry_ == 0 && highestSent_ < limit;
+    return nextRetry_ == 0 && highestSent_ < sendLimit();
   }
 
   void sentNew(uint32_t now) {
@@ -32,9 +44,12 @@ public:
     ++highestSent_;
   }
 
-  AckResult acknowledge(uint32_t sequence, uint32_t now) {
-    if (sequence > highestSent_) {
+  AckResult acknowledge(uint32_t sequence, uint32_t now, uint16_t window = WINDOW) {
+    if (sequence > highestSent_ || (useAdvertisedWindow_ && window > Step1::RECEIVE_QUEUE_SIZE)) {
       return AckResult::Invalid;
+    }
+    if (useAdvertisedWindow_ && sequence + window > sendLimit_) {
+      sendLimit_ = sequence + window;
     }
     if (sequence <= acknowledged_) {
       return AckResult::Repeated;
@@ -65,6 +80,8 @@ public:
   }
 
 private:
+  bool useAdvertisedWindow_;
+  uint32_t sendLimit_ = 1;
   uint32_t acknowledged_ = 0;
   uint32_t highestSent_ = 0;
   uint32_t timerStarted_ = 0;
@@ -77,6 +94,7 @@ enum class DataResult { WaitingForFirst, WrongPeer, Duplicate, OutOfOrder, InOrd
 class Receiver {
 public:
   uint32_t accepted() const { return accepted_; }
+  uint32_t senderAddress() const { return senderAddress_; }
 
   DataResult inspect(uint32_t sequence, uint32_t source) const {
     if (accepted_ == 0) {

@@ -188,6 +188,137 @@ void simulate(Step2::Fault mode) {
   }
 }
 
+
+void checkAdvertisedWindow() {
+  Step2::Sender sender(true);
+  assert(sender.sendLimit() == 1 && sender.canSendNext());
+  sender.sentNew(0);
+  assert(!sender.canSendNext());
+  assert(sender.acknowledge(1, 1, 9) == Step2::AckResult::Invalid);
+  assert(sender.acknowledge(2, 1, 8) == Step2::AckResult::Invalid);
+  assert(sender.sendLimit() == 1 && sender.acknowledged() == 0);
+
+  assert(sender.acknowledge(1, 2, 7) == Step2::AckResult::Advanced);
+  assert(sender.sendLimit() == 8);
+  for (uint32_t sequence = 2; sequence <= 8; ++sequence) {
+    assert(sender.canSendNext());
+    sender.sentNew(10);
+  }
+  assert(!sender.canSendNext());
+  assert(sender.acknowledge(8, 100, 0) == Step2::AckResult::Advanced);
+  assert(sender.outstanding() == 0 && sender.sendLimit() == 8 && !sender.canSendNext());
+  assert(sender.acknowledge(8, 150, 1) == Step2::AckResult::Repeated);
+  assert(sender.sendLimit() == 9 && sender.canSendNext());
+  assert(sender.acknowledge(5, 151, 3) == Step2::AckResult::Repeated);
+  assert(sender.sendLimit() == 9 && sender.acknowledged() == 8);
+
+  sender.sentNew(200);
+  assert(sender.acknowledge(8, 600, 2) == Step2::AckResult::Repeated);
+  assert(sender.sendLimit() == 10 && sender.outstanding() == 1);
+  assert(sender.acknowledge(8, 650, 0) == Step2::AckResult::Repeated);
+  assert(sender.sendLimit() == 10);
+  assert(!sender.startRetryIfExpired(699));
+  assert(sender.startRetryIfExpired(700));
+  assert(sender.nextRetry() == 9 && sender.lastRetry() == 9);
+  sender.sentRetry();
+  assert(sender.acknowledge(9, 701, 0) == Step2::AckResult::Advanced);
+  assert(sender.sendLimit() == 10);
+}
+
+void simulateFlow(uint32_t applicationDelay, bool initialPause) {
+  constexpr uint32_t total = 32;
+  struct Message {
+    uint32_t sequence;
+    uint16_t length;
+    std::array<uint8_t, Step1::MAX_PAYLOAD_SIZE> payload;
+  };
+
+  Step2::Sender sender(true);
+  Step2::Receiver receiver;
+  std::deque<Message> queue;
+  std::deque<Ack> pendingAcks;
+  uint32_t delivered = 0;
+  uint32_t bytes = 0;
+  uint32_t peakOccupancy = 0;
+  uint32_t dataAcks = 0;
+  uint32_t readAcks = 0;
+  uint32_t nextRead = applicationDelay;
+  uint32_t lastLimit = 0;
+  bool sawZeroWindow = false;
+  bool resumedAfterFull = false;
+  bool paused = initialPause;
+
+  const auto advertise = [&]() {
+    const auto window = Step2::freeReceiveSlots(queue.size());
+    const uint32_t advertisedLimit = receiver.accepted() + window;
+    assert(advertisedLimit >= lastLimit);
+    lastLimit = advertisedLimit;
+    sawZeroWindow |= window == 0;
+    Ack ack{};
+    Step1::encodeAckHeader(ack.data(), receiver.accepted(), window);
+    pendingAcks.push_back(ack);
+  };
+
+  for (uint32_t now = 0; now < 5000; ++now) {
+    if (!pendingAcks.empty()) {
+      Ack ack = pendingAcks.front();
+      pendingAcks.pop_front();
+      const auto header = Step1::decodePacketHeader(ack.data());
+      assert(Step1::validAckHeader(header, ack.size()));
+      assert(Step1::recalculateCrc(ack.data(), ack.size(), header.crc) == header.crc);
+      assert(sender.acknowledge(header.acknowledgment, now, header.window) != Step2::AckResult::Invalid);
+    }
+    assert(!sender.startRetryIfExpired(now));
+
+    if (sender.canSendNext() && sender.highestSent() < total) {
+      const uint32_t sequence = sender.highestSent() + 1;
+      sender.sentNew(now);
+      assert(receiver.inspect(sequence, PEER) == Step2::DataResult::InOrder);
+      assert(queue.size() < Step1::RECEIVE_QUEUE_SIZE);
+      Message message{};
+      message.sequence = sequence;
+      message.length = Step1::payloadLength(sequence, total);
+      Step1::fillPayload(message.payload.data(), sequence, message.length);
+      queue.push_back(message);
+      peakOccupancy = std::max(peakOccupancy, static_cast<uint32_t>(queue.size()));
+      receiver.accept(sequence, PEER);
+      advertise();
+      ++dataAcks;
+      resumedAfterFull |= sawZeroWindow && sequence > Step1::RECEIVE_QUEUE_SIZE;
+      if (paused && queue.size() == Step1::RECEIVE_QUEUE_SIZE) {
+        paused = false;
+        nextRead = now + applicationDelay;
+      }
+    }
+    if (!paused && now >= nextRead && !queue.empty()) {
+      const auto message = queue.front();
+      queue.pop_front();
+      assert(message.sequence == ++delivered);
+      assert(Step1::verifyPayload(message.payload.data(), message.sequence, message.length, total));
+      bytes += message.length;
+      nextRead = now + applicationDelay;
+      advertise();
+      ++readAcks;
+    }
+    if (delivered == total && sender.acknowledged() == total && pendingAcks.empty()) {
+      break;
+    }
+  }
+
+  assert(receiver.accepted() == total && sender.acknowledged() == total && delivered == total);
+  assert(bytes == 31 * 1460 + 17 && queue.empty());
+  assert(dataAcks == total && readAcks == total);
+  if (applicationDelay == 0) {
+    assert(peakOccupancy == 1 && !sawZeroWindow);
+  } else {
+    assert(peakOccupancy == Step1::RECEIVE_QUEUE_SIZE);
+    assert(sawZeroWindow && resumedAfterFull);
+  }
+  std::printf("PASS flow: delay=%u ms pause=%s peak_queue=%u zero_window=%s, 32 delivered\n",
+              static_cast<unsigned>(applicationDelay), initialPause ? "on" : "off",
+              static_cast<unsigned>(peakOccupancy), sawZeroWindow ? "yes" : "no");
+}
+
 }  // namespace
 
 int main() {
@@ -197,4 +328,8 @@ int main() {
   simulate(Step2::Fault::None);
   simulate(Step2::Fault::DropData3);
   simulate(Step2::Fault::CorruptFinalAck);
+  checkAdvertisedWindow();
+  simulateFlow(0, false);
+  simulateFlow(100, false);
+  simulateFlow(100, true);
 }

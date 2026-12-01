@@ -12,6 +12,7 @@ constexpr size_t CRC_OFFSET = 16;
 constexpr uint16_t MAX_PAYLOAD_SIZE = 1460;
 constexpr uint16_t FINAL_PAYLOAD_SIZE = 17;
 constexpr uint32_t MESSAGE_COUNT = 20;
+constexpr uint16_t RECEIVE_QUEUE_SIZE = 8;
 
 struct PacketHeader {
   uint16_t sourcePort;
@@ -100,8 +101,8 @@ inline uint32_t recalculateCrc(uint8_t *buffer, size_t length, uint32_t received
   return computedCrc;
 }
 
-inline uint16_t payloadLength(uint32_t sequence) {
-  return sequence == MESSAGE_COUNT ? FINAL_PAYLOAD_SIZE : MAX_PAYLOAD_SIZE;
+inline uint16_t payloadLength(uint32_t sequence, uint32_t total = MESSAGE_COUNT) {
+  return sequence == total ? FINAL_PAYLOAD_SIZE : MAX_PAYLOAD_SIZE;
 }
 
 inline void fillPayload(uint8_t *payload, uint32_t sequence, uint16_t length) {
@@ -111,8 +112,9 @@ inline void fillPayload(uint8_t *payload, uint32_t sequence, uint16_t length) {
   }
 }
 
-inline bool verifyPayload(const uint8_t *payload, uint32_t sequence, uint16_t length) {
-  if (sequence == 0 || sequence > MESSAGE_COUNT || length != payloadLength(sequence) ||
+inline bool verifyPayload(const uint8_t *payload, uint32_t sequence, uint16_t length,
+                          uint32_t total = MESSAGE_COUNT) {
+  if (sequence == 0 || sequence > total || length != payloadLength(sequence, total) ||
       read32(payload) != sequence) {
     return false;
   }
