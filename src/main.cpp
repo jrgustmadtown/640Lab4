@@ -23,8 +23,8 @@
 #define LAB4_START_PAUSED 0
 #endif
 
-#if LAB4_STEP < 1 || LAB4_STEP > 4
-#error "LAB4_STEP must be between 1 and 4."
+#if LAB4_STEP < 1 || LAB4_STEP > 5
+#error "LAB4_STEP must be between 1 and 5."
 #endif
 
 #if LAB4_STEP != 3 && (LAB4_APP_DELAY_MS != 0 || LAB4_START_PAUSED)
@@ -44,8 +44,12 @@
 #include "go_back_n.h"
 #endif
 
-#if LAB4_STEP == 4
+#if LAB4_STEP >= 4
 #include "window_update.h"
+#endif
+
+#if LAB4_STEP == 5
+#include "step5_measurement.h"
 #endif
 
 #ifndef GROUP_NUMBER
@@ -96,10 +100,22 @@ static constexpr int TRANSPORT_PROTOCOL = 253;
 static constexpr uint32_t INITIAL_SEND_DELAY_MS = LAB4_STEP == 1 ? 2000 : 0;
 static constexpr uint32_t SEND_INTERVAL_MS = LAB4_STEP == 1 ? 100 : 0;
 static constexpr uint32_t RECEIVE_QUEUE_SIZE = Step1::RECEIVE_QUEUE_SIZE;
+#if LAB4_STEP == 5
+static constexpr uint32_t MESSAGE_COUNT = Step5::MESSAGES;
+#else
 static constexpr uint32_t MESSAGE_COUNT = LAB4_STEP >= 3 ? 32 : Step1::MESSAGE_COUNT;
+#endif
 static constexpr uint32_t APPLICATION_STACK_SIZE = 4096;
+#if LAB4_STEP == 5
+static constexpr char READY_REQUEST[] = "Q5_HELLO G" STRINGIFY(GROUP_NUMBER);
+static constexpr char READY_RESPONSE[] = "Q5_READY G" STRINGIFY(GROUP_NUMBER) "-";
+static Step5::Trial trial;
+static char runId[32] = "G" STRINGIFY(GROUP_NUMBER) "-Q5-setup";
+#else
 static constexpr char READY_REQUEST[] = "Q" STRINGIFY(LAB4_STEP) "_HELLO " LAB4_RUN_ID;
 static constexpr char READY_RESPONSE[] = "Q" STRINGIFY(LAB4_STEP) "_READY " LAB4_RUN_ID;
+static constexpr char runId[] = LAB4_RUN_ID;
+#endif
 
 #if ROLE == 1
 static constexpr char ROLE_NAME[] = "AP";
@@ -124,16 +140,41 @@ static Step2::ReceiveFault receiveFault(static_cast<Step2::Fault>(LAB4_FAULT));
 
 template <typename... Args>
 static void logEventAt(uint32_t time, const char *format, Args... args) {
-  char message[240];
+  char message[LAB4_STEP == 5 ? 320 : 240];
   snprintf(message, sizeof(message), format, args...);
   Serial.printf("[%lu ms] [%s] [%s] %s\n",
-                static_cast<unsigned long>(time), LAB4_RUN_ID, ROLE_NAME, message);
+                static_cast<unsigned long>(time), runId, ROLE_NAME, message);
 }
 
 template <typename... Args>
 static void logEvent(const char *format, Args... args) {
   logEventAt(millis(), format, args...);
 }
+
+// Compile the packet traces out of the timed Step 5 modes.
+#define TRACE_EVENT(...) do { if (LAB4_STEP < 5) { logEvent(__VA_ARGS__); } } while (false)
+#define TRACE_EVENT_AT(...) do { if (LAB4_STEP < 5) { logEventAt(__VA_ARGS__); } } while (false)
+
+#if LAB4_STEP == 5
+static void selectTrial(const Step5::Trial &selection) {
+  trial = selection;
+  snprintf(runId, sizeof(runId), "G" STRINGIFY(GROUP_NUMBER) "-Q5-%c%u",
+           trial.condition, static_cast<unsigned>(trial.number));
+}
+
+static void logTrialConfig(const IPAddress &clientIP) {
+  logEvent("RUN version=lab4-step5-v1 condition=%c trial=%u messages=%lu receiver_queue=%lu "
+           "sender_slots=%lu app_delay_ms=%lu initial_pause=off retransmit_ms=%lu window_repeat_ms=%lu "
+           "run_timeout_ms=%lu loss_pct=%u prng=%s seed=%lu",
+           trial.condition, static_cast<unsigned>(trial.number), static_cast<unsigned long>(MESSAGE_COUNT),
+           static_cast<unsigned long>(RECEIVE_QUEUE_SIZE), static_cast<unsigned long>(Step2::SENDER_SLOTS),
+           static_cast<unsigned long>(trial.delayMs()), static_cast<unsigned long>(Step2::RETRANSMIT_MS),
+           static_cast<unsigned long>(Step4::WINDOW_REPEAT_MS), static_cast<unsigned long>(Step2::RUN_TIMEOUT_MS),
+           trial.condition == 'L' ? 5u : 0u, trial.condition == 'L' ? "xorshift32" : "none",
+           static_cast<unsigned long>(trial.lossSeed()));
+  logEvent("PEERS client_ip=%s ap_ip=%s", clientIP.toString().c_str(), AP_IP.toString().c_str());
+}
+#endif
 
 static bool startRawSocket() {
   rawSocket = socket(AF_INET, SOCK_RAW, TRANSPORT_PROTOCOL);
@@ -149,17 +190,17 @@ static uint8_t *readTransport(uint8_t *packet, size_t capacity, size_t &length, 
   const int received = recvfrom(rawSocket, packet, capacity, MSG_DONTWAIT, nullptr, nullptr);
   if (received < 0) {
     if (errno != EAGAIN && errno != EWOULDBLOCK) {
-      logEvent("RAW_RX socket_error=%d", errno);
+      TRACE_EVENT("RAW_RX socket_error=%d", errno);
     }
     return nullptr;
   }
   if (received < 20 || (packet[0] >> 4) != 4) {
-    logEvent("RAW_RX discard=invalid_ipv4_header");
+    TRACE_EVENT("RAW_RX discard=invalid_ipv4_header");
     return nullptr;
   }
   const size_t ipHeaderLength = (packet[0] & 0x0F) * 4;
   if (ipHeaderLength < 20 || static_cast<size_t>(received) < ipHeaderLength + Step1::HEADER_SIZE) {
-    logEvent("RAW_RX discard=truncated_header");
+    TRACE_EVENT("RAW_RX discard=truncated_header");
     return nullptr;
   }
 
@@ -198,10 +239,13 @@ static bool initialPauseReleased = false;
 #endif
 #endif
 
+#if LAB4_STEP >= 4
+static Step4::WindowRepeater windowRepeater;
+#endif
+
 #if LAB4_STEP == 4
 static constexpr uint32_t READ_ONE = 1;
 static constexpr uint32_t READ_CONTINUOUSLY = 2;
-static Step4::WindowRepeater windowRepeater;
 static bool singleReadGranted = false;
 
 static void handleReadCommand() {
@@ -223,6 +267,72 @@ static void handleReadCommand() {
 }
 #endif
 
+#if LAB4_STEP == 5
+static Step5::ReceiverMetrics metrics;
+static Step5::DataLoss dataLoss;
+static bool trialAnnounced = false;
+static bool automaticSummaryPrinted = false;
+static char pendingCondition = '\0';
+
+static Step5::ReceiverMetrics metricsSnapshot() {
+  xSemaphoreTake(receiveQueueMutex, portMAX_DELAY);
+  const Step5::ReceiverMetrics snapshot = metrics;
+  xSemaphoreGive(receiveQueueMutex);
+  return snapshot;
+}
+
+static void logReceiverSummary(const Step5::ReceiverMetrics &snapshot, bool final, uint32_t now) {
+  const uint32_t elapsed = snapshot.elapsedMs(now);
+  const bool timedOut = !snapshot.finished && elapsed >= Step2::RUN_TIMEOUT_MS;
+  logEvent("Q5_AP status=%s snapshot=%s started=%u elapsed_ms=%lu accepted=%lu delivered=%lu verified=%lu "
+           "bytes=%lu order_errors=%lu payload_errors=%lu deliberate_drops=%lu peak_queue=%u full_queue_discards=%lu",
+           snapshot.passed() ? "PASS" : (snapshot.finished || timedOut ? "FAIL" : "INCOMPLETE"),
+           final ? "final" : "auto", snapshot.started ? 1u : 0u,
+           static_cast<unsigned long>(timedOut ? Step2::RUN_TIMEOUT_MS : elapsed),
+           static_cast<unsigned long>(snapshot.accepted), static_cast<unsigned long>(snapshot.delivered),
+           static_cast<unsigned long>(snapshot.verified), static_cast<unsigned long>(snapshot.bytes),
+           static_cast<unsigned long>(snapshot.orderErrors), static_cast<unsigned long>(snapshot.payloadErrors),
+           static_cast<unsigned long>(snapshot.deliberateDrops), static_cast<unsigned>(snapshot.peakQueue),
+           static_cast<unsigned long>(snapshot.fullQueueDiscards));
+}
+
+static void handleTrialCommands() {
+  while (Serial.available() > 0) {
+    const int command = Serial.read();
+    if (trial.valid()) {
+      if (command == 's' || command == 'S') {
+        logReceiverSummary(metricsSnapshot(), true, millis());
+      }
+      continue;
+    }
+    if (command == 'F' || command == 'f' || command == 'S' || command == 's' ||
+        command == 'L' || command == 'l') {
+      pendingCondition = static_cast<char>(command >= 'a' ? command - ('a' - 'A') : command);
+    } else if (command >= '1' && command <= '3' && pendingCondition != '\0') {
+      Step5::Trial selection;
+      selection.condition = pendingCondition;
+      selection.number = static_cast<uint8_t>(command - '0');
+      selectTrial(selection);
+      dataLoss.seed(trial.lossSeed());
+      logEvent("TRIAL_SELECTED condition=%c trial=%u", trial.condition, static_cast<unsigned>(trial.number));
+      xTaskNotifyGive(applicationTask);
+    }
+  }
+}
+
+static void pollReceiverSummary() {
+  if (automaticSummaryPrinted || !trialAnnounced) {
+    return;
+  }
+  const auto snapshot = metricsSnapshot();
+  const uint32_t now = millis();
+  if (snapshot.finished || (snapshot.started && snapshot.elapsedMs(now) >= Step2::RUN_TIMEOUT_MS)) {
+    automaticSummaryPrinted = true;
+    logReceiverSummary(snapshot, false, now);
+  }
+}
+#endif
+
 static void sendAck(uint32_t peer, const char *reason) {
 #if LAB4_STEP >= 3
   // Protect the accepted sequence and occupancy as one advertised snapshot.
@@ -236,9 +346,9 @@ static void sendAck(uint32_t peer, const char *reason) {
   const uint16_t window = Step2::WINDOW;
 #endif
 
-#if LAB4_STEP == 4
+#if LAB4_STEP >= 4
   if (window > 0 && windowRepeater.openWindow(millis())) {
-    logEvent("WINDOW_REOPEN z=%lu ack=%lu window=%u repeat_ms=%lu",
+    TRACE_EVENT("WINDOW_REOPEN z=%lu ack=%lu window=%u repeat_ms=%lu",
              static_cast<unsigned long>(windowRepeater.zeroAck()),
              static_cast<unsigned long>(acknowledged), static_cast<unsigned>(window),
              static_cast<unsigned long>(Step4::WINDOW_REPEAT_MS));
@@ -250,15 +360,17 @@ static void sendAck(uint32_t peer, const char *reason) {
   const bool sent = sendTransport(header, sizeof(header), peer);
   const int socketError = sent ? 0 : errno;
 #if LAB4_STEP >= 3
-  logEvent("ACK_TX ack=%lu window=%u queue=%u reason=%s result=%s errno=%d",
+  TRACE_EVENT("ACK_TX ack=%lu window=%u queue=%u reason=%s result=%s errno=%d",
            static_cast<unsigned long>(acknowledged), static_cast<unsigned>(window),
            static_cast<unsigned>(occupancy), reason, sent ? "sent" : "error", socketError);
-#if LAB4_STEP == 4
+#if LAB4_STEP >= 4
   if (sent && window == 0 && windowRepeater.advertiseZero(acknowledged)) {
-    logEvent("WINDOW_ZERO z=%lu", static_cast<unsigned long>(windowRepeater.zeroAck()));
+    TRACE_EVENT("WINDOW_ZERO z=%lu", static_cast<unsigned long>(windowRepeater.zeroAck()));
+#if LAB4_STEP == 4
     if (acknowledged == Step4::TEST_ZERO_ACK && !singleReadGranted) {
       logEvent("TEST_READY type_r_after_client_ack_8_window_0");
     }
+#endif
   }
 #endif
 #if LAB4_START_PAUSED
@@ -269,7 +381,7 @@ static void sendAck(uint32_t peer, const char *reason) {
   }
 #endif
 #else
-  logEvent("ACK_TX ack=%lu window=%u reason=%s result=%s errno=%d",
+  TRACE_EVENT("ACK_TX ack=%lu window=%u reason=%s result=%s errno=%d",
            static_cast<unsigned long>(acknowledged), static_cast<unsigned>(window),
            reason, sent ? "sent" : "error", socketError);
 #endif
@@ -278,10 +390,15 @@ static void sendAck(uint32_t peer, const char *reason) {
 
 static void receiveApplication(void *) {
   ApplicationMessage message;
+#if LAB4_STEP == 5
+  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  const TickType_t readDelay = pdMS_TO_TICKS(trial.delayMs());
+#else
   uint32_t delivered = 0;
   uint32_t verified = 0;
   uint32_t deliveredBytes = 0;
   bool ordered = true;
+#endif
 #if LAB4_STEP == 4
   bool readContinuously = false;
 #endif
@@ -302,17 +419,29 @@ static void receiveApplication(void *) {
       readContinuously = (permission & READ_CONTINUOUSLY) != 0;
     }
 #endif
+#if LAB4_STEP == 5
+    if (readDelay > 0) {
+      vTaskDelay(readDelay);
+    }
+#else
 #if LAB4_APP_DELAY_MS > 0
     vTaskDelay(pdMS_TO_TICKS(LAB4_APP_DELAY_MS));
 #endif
-    logEvent("APP_WAIT next=%lu", static_cast<unsigned long>(delivered + 1));
+    TRACE_EVENT("APP_WAIT next=%lu", static_cast<unsigned long>(delivered + 1));
+#endif
 #if LAB4_STEP >= 3
     // Wait for an item outside the mutex, then pop and sample the queue under the mutex.
     xSemaphoreTake(queuedMessages, portMAX_DELAY);
     xSemaphoreTake(receiveQueueMutex, portMAX_DELAY);
     const bool read = xQueueReceive(applicationQueue, &message, 0) == pdTRUE;
     const uint16_t occupancy = queueOccupancy();
+#if LAB4_STEP == 5
+    if (read) {
+      metrics.updateQueue(occupancy);
+    }
+#else
     const uint32_t readAt = millis();
+#endif
     xSemaphoreGive(receiveQueueMutex);
     if (!read) {
       logEvent("APP_QUEUE_ERROR expected_item");
@@ -325,22 +454,28 @@ static void receiveApplication(void *) {
     }
 #endif
 
+    const bool payloadOk = Step1::verifyPayload(message.payload, message.sequence, message.length, MESSAGE_COUNT);
+#if LAB4_STEP == 5
+    const uint32_t verifiedAt = millis();
+    xSemaphoreTake(receiveQueueMutex, portMAX_DELAY);
+    metrics.read(message.sequence, message.length, payloadOk, verifiedAt);
+    xSemaphoreGive(receiveQueueMutex);
+#else
     ++delivered;
     deliveredBytes += message.length;
     const bool inOrder = message.sequence == delivered;
-    const bool payloadOk = Step1::verifyPayload(message.payload, message.sequence, message.length, MESSAGE_COUNT);
     ordered = ordered && inOrder;
     if (payloadOk && inOrder) {
       ++verified;
     }
 
 #if LAB4_STEP >= 3
-    logEventAt(readAt, "APP_READ seq=%lu len=%u queue=%u window=%u order=%s payload=%s",
+    TRACE_EVENT_AT(readAt, "APP_READ seq=%lu len=%u queue=%u window=%u order=%s payload=%s",
                static_cast<unsigned long>(message.sequence), static_cast<unsigned>(message.length),
                static_cast<unsigned>(occupancy), static_cast<unsigned>(Step2::freeReceiveSlots(occupancy)),
                inOrder ? "PASS" : "FAIL", payloadOk ? "PASS" : "FAIL");
 #else
-    logEvent("APP_READ seq=%lu len=%u queue=%u order=%s payload=%s",
+    TRACE_EVENT("APP_READ seq=%lu len=%u queue=%u order=%s payload=%s",
              static_cast<unsigned long>(message.sequence), static_cast<unsigned>(message.length),
              static_cast<unsigned>(uxQueueMessagesWaiting(applicationQueue)),
              inOrder ? "PASS" : "FAIL", payloadOk ? "PASS" : "FAIL");
@@ -353,6 +488,7 @@ static void receiveApplication(void *) {
                static_cast<unsigned long>(verified), static_cast<unsigned long>(deliveredBytes),
                ordered ? "PASS" : "FAIL");
     }
+#endif
   }
 }
 
@@ -392,6 +528,9 @@ static bool setupRole() {
   }
 
   logEvent("AP_READY ssid=%s ap_ip=%s", WIFI_SSID, WiFi.softAPIP().toString().c_str());
+#if LAB4_STEP == 5
+  logEvent("TRIAL_READY type_F1_to_F3_S1_to_S3_or_L1_to_L3");
+#endif
   return true;
 }
 
@@ -412,13 +551,31 @@ static void handleReadyRequest() {
   }
 
   const IPAddress clientIP = udp.remoteIP();
+#if LAB4_STEP == 5
+  if (!trial.valid()) {
+    return;
+  }
+  char response[sizeof(READY_RESPONSE) + 2];
+  const int lengthToSend = snprintf(response, sizeof(response), "%s%c%u",
+                                    READY_RESPONSE, trial.condition, static_cast<unsigned>(trial.number));
+#else
+  const char *response = READY_RESPONSE;
+  const size_t lengthToSend = sizeof(READY_RESPONSE) - 1;
+#endif
   if (udp.beginPacket(clientIP, udp.remotePort()) != 1 ||
-      udp.print(READY_RESPONSE) != sizeof(READY_RESPONSE) - 1 || udp.endPacket() != 1) {
+      udp.print(response) != static_cast<size_t>(lengthToSend) || udp.endPacket() != 1) {
     logEvent("READY_SEND_ERROR");
     return;
   }
+#if LAB4_STEP == 5
+  if (!trialAnnounced) {
+    trialAnnounced = true;
+    logTrialConfig(clientIP);
+  }
+#else
   logEvent("READY_SENT client_ip=%s ap_ip=%s",
            clientIP.toString().c_str(), WiFi.softAPIP().toString().c_str());
+#endif
 }
 
 static void receiveData() {
@@ -433,14 +590,14 @@ static void receiveData() {
   const unsigned long sequence = header.sequence;
   const unsigned length = header.length;
   if (!Step1::validDataHeader(header, transportLength)) {
-    logEvent("DATA_RX seq=%lu len=%u discard=invalid_transport_header", sequence, length);
+    TRACE_EVENT("DATA_RX seq=%lu len=%u discard=invalid_transport_header", sequence, length);
     return;
   }
 
 #if LAB4_STEP >= 2
   const auto disposition = receiver.inspect(header.sequence, peer);
   if (disposition == Step2::DataResult::WrongPeer || disposition == Step2::DataResult::WaitingForFirst) {
-    logEvent("DATA_RX seq=%lu len=%u discard=%s", sequence, length,
+    TRACE_EVENT("DATA_RX seq=%lu len=%u discard=%s", sequence, length,
              disposition == Step2::DataResult::WrongPeer ? "wrong_peer" : "waiting_for_data1");
     return;
   }
@@ -454,15 +611,22 @@ static void receiveData() {
 
   const uint32_t computedCrc = Step1::recalculateCrc(headerBytes, transportLength, header.crc);
   if (computedCrc != header.crc) {
-    logEvent("DATA_RX seq=%lu len=%u discard=bad_crc received=%08lX computed=%08lX",
+    TRACE_EVENT("DATA_RX seq=%lu len=%u discard=bad_crc received=%08lX computed=%08lX",
              sequence, length, static_cast<unsigned long>(header.crc), static_cast<unsigned long>(computedCrc));
     return;
   }
 
+#if LAB4_STEP == 5
+  if (dataLoss.drop()) {
+    ++metrics.deliberateDrops;
+    return;
+  }
+#endif
+
 #if LAB4_STEP >= 2
   if (disposition != Step2::DataResult::InOrder) {
     const char *reason = disposition == Step2::DataResult::Duplicate ? "duplicate" : "out_of_order";
-    logEvent("DATA_RX seq=%lu len=%u crc=PASS discard=%s", sequence, length, reason);
+    TRACE_EVENT("DATA_RX seq=%lu len=%u crc=PASS discard=%s", sequence, length, reason);
     sendAck(peer, reason);
     return;
   }
@@ -476,7 +640,7 @@ static void receiveData() {
         hex[3 * i + 2] = ' ';
       }
     }
-    logEvent("DATA_HEADER bytes=%s src=%u dst=%u seq=%lu ack=%lu len=%u window=%u "
+    TRACE_EVENT("DATA_HEADER bytes=%s src=%u dst=%u seq=%lu ack=%lu len=%u window=%u "
              "received_crc=%08lX computed_crc=%08lX crc=PASS",
              hex, static_cast<unsigned>(header.sourcePort), static_cast<unsigned>(header.destinationPort),
              sequence, static_cast<unsigned long>(header.acknowledgment), length,
@@ -498,10 +662,18 @@ static void receiveData() {
   }
   const uint16_t occupancy = queueOccupancy();
   const uint32_t receivedAt = millis();
+#if LAB4_STEP == 5
+  if (queued) {
+    metrics.accept(receivedAt);
+    metrics.updateQueue(occupancy);
+  } else {
+    ++metrics.fullQueueDiscards;
+  }
+#endif
   xSemaphoreGive(receiveQueueMutex);
 #endif
   if (!queued) {
-    logEvent("DATA_RX seq=%lu len=%u crc=PASS discard=queue_full", sequence, length);
+    TRACE_EVENT("DATA_RX seq=%lu len=%u crc=PASS discard=queue_full", sequence, length);
 #if LAB4_STEP >= 2
     sendAck(peer, "queue_full");
 #endif
@@ -509,12 +681,12 @@ static void receiveData() {
   }
 
 #if LAB4_STEP >= 3
-  logEventAt(receivedAt, "DATA_RX seq=%lu len=%u crc=PASS accepted queue=%u window=%u",
+  TRACE_EVENT_AT(receivedAt, "DATA_RX seq=%lu len=%u crc=PASS accepted queue=%u window=%u",
              sequence, length, static_cast<unsigned>(occupancy),
              static_cast<unsigned>(Step2::freeReceiveSlots(occupancy)));
-#if LAB4_STEP == 4
+#if LAB4_STEP >= 4
   if (windowRepeater.accepted(header.sequence)) {
-    logEvent("WINDOW_RECOVERED z=%lu seq=%lu",
+    TRACE_EVENT("WINDOW_RECOVERED z=%lu seq=%lu",
              static_cast<unsigned long>(windowRepeater.zeroAck()), sequence);
   }
 #endif
@@ -527,7 +699,7 @@ static void receiveData() {
   }
 #endif
 #else
-  logEvent("DATA_RX seq=%lu len=%u crc=PASS accepted", sequence, length);
+  TRACE_EVENT("DATA_RX seq=%lu len=%u crc=PASS accepted", sequence, length);
 #if LAB4_STEP == 2
   receiver.accept(header.sequence, peer);
   sendAck(peer, "accepted");
@@ -539,6 +711,11 @@ static void loopRole() {
   handleReadyRequest();
 #if LAB4_STEP == 4
   handleReadCommand();
+#elif LAB4_STEP == 5
+  handleTrialCommands();
+  if (!trialAnnounced) {
+    return;
+  }
 #endif
 #if LAB4_STEP >= 3
   // The transport task owns the socket. Consume one notification for each queue read.
@@ -547,15 +724,18 @@ static void loopRole() {
   }
 #endif
   receiveData();
-#if LAB4_STEP == 4
+#if LAB4_STEP >= 4
   const uint32_t now = millis();
   if (windowRepeater.repeatDue(now)) {
     const uint32_t elapsed = windowRepeater.elapsed(now);
     windowRepeater.repeated(now);
-    logEvent("WINDOW_REPEAT z=%lu elapsed_ms=%lu",
+    TRACE_EVENT("WINDOW_REPEAT z=%lu elapsed_ms=%lu",
              static_cast<unsigned long>(windowRepeater.zeroAck()), static_cast<unsigned long>(elapsed));
     sendAck(receiver.senderAddress(), "window_repeat");
   }
+#endif
+#if LAB4_STEP == 5
+  pollReceiverSummary();
 #endif
 }
 
@@ -582,6 +762,22 @@ static Step2::Sender sender(LAB4_STEP >= 3);
 static uint32_t runStartedMs = 0;
 #if LAB4_STEP == 4
 static Step4::DropFirstWindowUpdate windowUpdateFault;
+#elif LAB4_STEP == 5
+static uint32_t retransmissions = 0;
+static uint32_t localSendErrors = 0;
+
+static void logSenderSummary(bool passed, const char *reason) {
+  const uint32_t elapsed = millis() - runStartedMs;
+  if (passed && elapsed > Step2::RUN_TIMEOUT_MS) {
+    passed = false;
+    reason = "run_timeout";
+  }
+  logEvent("Q5_CLIENT status=%s reason=%s acked=%lu highest_sent=%lu "
+           "retransmissions=%lu local_send_errors=%lu sender_elapsed_ms=%lu",
+           passed ? "PASS" : "FAIL", reason, static_cast<unsigned long>(sender.acknowledged()),
+           static_cast<unsigned long>(sender.highestSent()), static_cast<unsigned long>(retransmissions),
+           static_cast<unsigned long>(localSendErrors), static_cast<unsigned long>(elapsed));
+}
 #endif
 
 static RetainedMessage &slotFor(uint32_t sequence) {
@@ -656,7 +852,9 @@ static bool socketsReady() {
       }
       if (dataStarted) {
         runFinished = true;
-#if LAB4_STEP >= 2
+#if LAB4_STEP == 5
+        logSenderSummary(false, "wifi_disconnected");
+#elif LAB4_STEP >= 2
         logEvent("TX_RESULT FAIL reason=wifi_disconnected acked=%lu highest_sent=%lu",
                  static_cast<unsigned long>(sender.acknowledged()),
                  static_cast<unsigned long>(sender.highestSent()));
@@ -707,22 +905,38 @@ static void waitForAp() {
   if (packetSize <= 0) {
     return;
   }
-  if (packetSize != sizeof(READY_RESPONSE) - 1) {
+  constexpr size_t readyPrefixLength = sizeof(READY_RESPONSE) - 1;
+  constexpr size_t responseLength = readyPrefixLength + (LAB4_STEP == 5 ? 2 : 0);
+  if (packetSize != responseLength) {
     udp.flush();
     return;
   }
 
-  char response[sizeof(READY_RESPONSE) - 1];
-  int length = udp.read(response, sizeof(response));
-  if (udp.remoteIP() == AP_IP && udp.remotePort() == AP_PORT &&
-      length == packetSize && memcmp(response, READY_RESPONSE, sizeof(response)) == 0) {
-    apReceiverReady = true;
-    lastSendMs = millis();
-    logEvent("READY_RECEIVED first_send_delay_ms=%lu", static_cast<unsigned long>(INITIAL_SEND_DELAY_MS));
+  char response[responseLength];
+  const int length = udp.read(response, sizeof(response));
+  if (udp.remoteIP() != AP_IP || udp.remotePort() != AP_PORT || length != packetSize ||
+      memcmp(response, READY_RESPONSE, readyPrefixLength) != 0) {
+    return;
   }
+#if LAB4_STEP == 5
+  Step5::Trial selection;
+  selection.condition = response[readyPrefixLength];
+  selection.number = static_cast<uint8_t>(response[readyPrefixLength + 1] - '0');
+  if (!selection.valid()) {
+    return;
+  }
+  selectTrial(selection);
+  logTrialConfig(WiFi.localIP());
+#endif
+  apReceiverReady = true;
+  lastSendMs = millis();
+  logEvent("READY_RECEIVED first_send_delay_ms=%lu", static_cast<unsigned long>(INITIAL_SEND_DELAY_MS));
 }
 
 static bool sendData(const ApplicationMessage &message, bool retry) {
+#if LAB4_STEP == 5
+  retransmissions += retry;
+#endif
   uint8_t packet[Step1::HEADER_SIZE + Step1::MAX_PAYLOAD_SIZE];
   memcpy(packet + Step1::HEADER_SIZE, message.payload, message.length);
   Step1::encodeDataHeader(packet, message.sequence, message.length);
@@ -730,12 +944,15 @@ static bool sendData(const ApplicationMessage &message, bool retry) {
   const char *attempt = retry ? "retry" : "first";
   const size_t packetLength = Step1::HEADER_SIZE + message.length;
   if (!sendTransport(packet, packetLength, static_cast<uint32_t>(AP_IP))) {
-    logEvent("DATA_TX seq=%lu len=%u attempt=%s result=error errno=%d",
+#if LAB4_STEP == 5
+    ++localSendErrors;
+#endif
+    TRACE_EVENT("DATA_TX seq=%lu len=%u attempt=%s result=error errno=%d",
              static_cast<unsigned long>(message.sequence), static_cast<unsigned>(message.length), attempt, errno);
     return false;
   }
 
-  logEvent("DATA_TX seq=%lu len=%u attempt=%s result=sent crc=%08lX",
+  TRACE_EVENT("DATA_TX seq=%lu len=%u attempt=%s result=sent crc=%08lX",
            static_cast<unsigned long>(message.sequence), static_cast<unsigned>(message.length), attempt,
            static_cast<unsigned long>(Step1::read32(packet + Step1::CRC_OFFSET)));
   return true;
@@ -751,14 +968,14 @@ static void receiveAck() {
     return;
   }
   if (peer != static_cast<uint32_t>(AP_IP)) {
-    logEvent("ACK_RX discard=wrong_peer");
+    TRACE_EVENT("ACK_RX discard=wrong_peer");
     return;
   }
 
   const auto header = Step1::decodePacketHeader(headerBytes);
   const unsigned long acknowledgment = header.acknowledgment;
   if (!Step1::validAckHeader(header, length)) {
-    logEvent("ACK_RX ack=%lu discard=invalid_transport_header", acknowledgment);
+    TRACE_EVENT("ACK_RX ack=%lu discard=invalid_transport_header", acknowledgment);
     return;
   }
 #if LAB4_STEP == 2
@@ -778,7 +995,7 @@ static void receiveAck() {
   const uint32_t computedCrc = Step1::recalculateCrc(headerBytes, length, header.crc);
   const unsigned window = Step1::read16(headerBytes + 14);
   if (computedCrc != header.crc) {
-    logEvent("ACK_RX ack=%lu window=%u discard=bad_crc received=%08lX computed=%08lX As=%lu",
+    TRACE_EVENT("ACK_RX ack=%lu window=%u discard=bad_crc received=%08lX computed=%08lX As=%lu",
              acknowledgment, window, static_cast<unsigned long>(header.crc),
              static_cast<unsigned long>(computedCrc), static_cast<unsigned long>(sender.acknowledged()));
     return;
@@ -788,7 +1005,7 @@ static void receiveAck() {
 #else
   if (window != Step2::WINDOW) {
 #endif
-    logEvent("ACK_RX ack=%lu window=%u discard=invalid_window", acknowledgment, window);
+    TRACE_EVENT("ACK_RX ack=%lu window=%u discard=invalid_window", acknowledgment, window);
     return;
   }
 
@@ -798,7 +1015,7 @@ static void receiveAck() {
 #endif
   const auto result = sender.acknowledge(header.acknowledgment, millis(), window);
   if (result == Step2::AckResult::Invalid) {
-    logEvent("ACK_RX ack=%lu discard=beyond_highest_sent highest_sent=%lu",
+    TRACE_EVENT("ACK_RX ack=%lu discard=beyond_highest_sent highest_sent=%lu",
              acknowledgment, static_cast<unsigned long>(sender.highestSent()));
     return;
   }
@@ -806,14 +1023,14 @@ static void receiveAck() {
   for (uint32_t freed = previous; freed < acknowledged; ++freed) {
     xSemaphoreGive(freeSlots);
   }
-  logEvent("ACK_RX ack=%lu window=%u crc=PASS result=%s As=%lu outstanding=%lu",
+  TRACE_EVENT("ACK_RX ack=%lu window=%u crc=PASS result=%s As=%lu outstanding=%lu",
            acknowledgment, window,
            result == Step2::AckResult::Advanced ? "advanced" : "repeated",
            static_cast<unsigned long>(acknowledged), static_cast<unsigned long>(sender.outstanding()));
 
 #if LAB4_STEP >= 3
   if (sender.sendLimit() > previousLimit) {
-    logEvent("TX_LIMIT a=%lu w=%u previous_R=%lu R=%lu allowed_first=%lu allowed_last=%lu",
+    TRACE_EVENT("TX_LIMIT a=%lu w=%u previous_R=%lu R=%lu allowed_first=%lu allowed_last=%lu",
              acknowledgment, window, static_cast<unsigned long>(previousLimit),
              static_cast<unsigned long>(sender.sendLimit()), static_cast<unsigned long>(previousLimit + 1),
              static_cast<unsigned long>(sender.sendLimit()));
@@ -822,7 +1039,11 @@ static void receiveAck() {
 
   if (acknowledged == MESSAGE_COUNT) {
     runFinished = true;
+#if LAB4_STEP == 5
+    logSenderSummary(true, "complete");
+#else
     logEvent("TX_RESULT PASS acked=%lu", static_cast<unsigned long>(acknowledged));
+#endif
   }
 }
 
@@ -830,7 +1051,7 @@ static void transmitPending() {
   const uint32_t now = millis();
   const uint32_t elapsed = sender.timerElapsed(now);
   if (sender.startRetryIfExpired(now)) {
-    logEvent("TIMEOUT elapsed_ms=%lu first=%lu last=%lu As=%lu",
+    TRACE_EVENT("TIMEOUT elapsed_ms=%lu first=%lu last=%lu As=%lu",
              static_cast<unsigned long>(elapsed), static_cast<unsigned long>(sender.nextRetry()),
              static_cast<unsigned long>(sender.lastRetry()), static_cast<unsigned long>(sender.acknowledged()));
   }
@@ -856,7 +1077,7 @@ static void transmitPending() {
     }
     xQueueReceive(applicationQueue, &sequence, 0);
     sender.sentNew(sendAt);
-    logEvent("FLIGHT As=%lu highest_sent=%lu outstanding=%lu",
+    TRACE_EVENT("FLIGHT As=%lu highest_sent=%lu outstanding=%lu",
              static_cast<unsigned long>(sender.acknowledged()), static_cast<unsigned long>(sender.highestSent()),
              static_cast<unsigned long>(sender.outstanding()));
   }
@@ -867,9 +1088,13 @@ static void loopRole() {
 #if LAB4_STEP >= 2
   if (!runFinished && dataStarted && millis() - runStartedMs >= Step2::RUN_TIMEOUT_MS) {
     runFinished = true;
+#if LAB4_STEP == 5
+    logSenderSummary(false, "run_timeout");
+#else
     logEvent("TX_RESULT FAIL reason=run_timeout acked=%lu highest_sent=%lu",
              static_cast<unsigned long>(sender.acknowledged()),
              static_cast<unsigned long>(sender.highestSent()));
+#endif
   }
 #endif
   if (runFinished || !socketsReady()) {
@@ -915,7 +1140,9 @@ void setup() {
   Serial.begin(115200);
   delay(500);
 
-#if LAB4_STEP == 4
+#if LAB4_STEP == 5
+  logEvent("BOOT version=lab4-step5-v1 waiting_for_trial");
+#elif LAB4_STEP == 4
   logEvent("RUN version=lab4-step4-v1 messages=%lu receiver_queue=%lu sender_slots=%lu app_delay_ms=0 "
            "initial_pause=on retransmit_ms=%lu window_repeat_ms=%lu run_timeout_ms=%lu faults=drop-ack-8-1",
            static_cast<unsigned long>(MESSAGE_COUNT), static_cast<unsigned long>(RECEIVE_QUEUE_SIZE),

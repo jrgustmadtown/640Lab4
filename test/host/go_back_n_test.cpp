@@ -1,5 +1,6 @@
 #include "go_back_n.h"
 #include "window_update.h"
+#include "step5_measurement.h"
 
 #include <algorithm>
 #include <array>
@@ -428,6 +429,126 @@ void simulateLostWindowUpdate() {
   std::puts("PASS lost window update: one read, ACK (8,1) dropped, 500 ms repeat enables DATA 9, 32 delivered");
 }
 
+
+void checkStep5Trial(char condition, uint8_t number) {
+  Step5::Trial trial;
+  trial.condition = condition;
+  trial.number = number;
+  assert(trial.valid());
+
+  Step2::Sender sender(true);
+  Step2::Receiver receiver;
+  Step4::WindowRepeater repeater;
+  Step5::ReceiverMetrics metrics;
+  Step5::DataLoss loss;
+  loss.seed(trial.lossSeed());
+  std::deque<uint32_t> queue;
+  std::deque<Ack> pendingAcks;
+  uint32_t nextRead = trial.delayMs();
+  uint32_t retries = 0;
+
+  const auto advertise = [&](uint32_t now) {
+    const uint32_t acknowledgment = receiver.accepted();
+    const uint16_t window = Step2::freeReceiveSlots(queue.size());
+    if (window == 0) {
+      repeater.advertiseZero(acknowledgment);
+    } else {
+      repeater.openWindow(now);
+    }
+    Ack ack{};
+    Step1::encodeAckHeader(ack.data(), acknowledgment, window);
+    pendingAcks.push_back(ack);
+  };
+
+  const auto arrive = [&](uint32_t sequence, uint32_t now) {
+    if (loss.drop()) {
+      ++metrics.deliberateDrops;
+      return;
+    }
+    if (receiver.inspect(sequence, PEER) == Step2::DataResult::InOrder) {
+      assert(queue.size() < Step1::RECEIVE_QUEUE_SIZE);
+      queue.push_back(sequence);
+      receiver.accept(sequence, PEER);
+      repeater.accepted(sequence);
+      metrics.accept(now);
+      metrics.updateQueue(queue.size());
+    }
+    advertise(now);
+  };
+
+  for (uint32_t now = 0; now < Step2::RUN_TIMEOUT_MS; ++now) {
+    if (!pendingAcks.empty()) {
+      Ack ack = pendingAcks.front();
+      pendingAcks.pop_front();
+      const auto header = Step1::decodePacketHeader(ack.data());
+      assert(Step1::validAckHeader(header, ack.size()));
+      assert(Step1::recalculateCrc(ack.data(), ack.size(), header.crc) == header.crc);
+      assert(sender.acknowledge(header.acknowledgment, now, header.window) != Step2::AckResult::Invalid);
+    }
+
+    sender.startRetryIfExpired(now);
+    if (sender.nextRetry() != 0) {
+      ++retries;
+      arrive(sender.nextRetry(), now);
+      sender.sentRetry();
+    } else if (sender.canSendNext() && sender.highestSent() < Step5::MESSAGES) {
+      sender.sentNew(now);
+      arrive(sender.highestSent(), now);
+    }
+
+    if (now >= nextRead && !queue.empty()) {
+      const uint32_t sequence = queue.front();
+      queue.pop_front();
+      uint8_t payload[Step1::MAX_PAYLOAD_SIZE];
+      const uint16_t length = Step1::payloadLength(sequence, Step5::MESSAGES);
+      Step1::fillPayload(payload, sequence, length);
+      const bool verified = Step1::verifyPayload(payload, sequence, length, Step5::MESSAGES);
+      metrics.updateQueue(queue.size());
+      metrics.read(sequence, length, verified, now);
+      nextRead = now + trial.delayMs();
+      advertise(now);
+    }
+
+    if (repeater.repeatDue(now)) {
+      repeater.repeated(now);
+      advertise(now);
+    }
+    if (metrics.finished && sender.acknowledged() == Step5::MESSAGES) {
+      break;
+    }
+  }
+
+  assert(metrics.passed() && sender.acknowledged() == Step5::MESSAGES);
+  assert(metrics.bytes == 746077 && metrics.elapsedMs(180000) > 0);
+  assert(metrics.deliberateDrops == 0 || condition == 'L');
+  if (condition == 'L') {
+    assert(trial.lossSeed() != 0 && metrics.deliberateDrops > 0 && retries > 0);
+  } else {
+    assert(trial.lossSeed() == 0 && retries == 0);
+  }
+  assert(metrics.peakQueue == (condition == 'S' ? 8 : 1));
+  std::printf("PASS Q5 host %c%u: 512 verified, bytes=%lu\n",
+              condition, static_cast<unsigned>(number), static_cast<unsigned long>(metrics.bytes));
+}
+
+void checkStep5PartialMeasurement() {
+  Step5::ReceiverMetrics metrics;
+  assert(!metrics.passed() && metrics.elapsedMs(1000) == 0);
+  metrics.accept(1000);
+  metrics.updateQueue(1);
+  metrics.updateQueue(0);
+  metrics.read(1, Step1::MAX_PAYLOAD_SIZE, true, 2000);
+  assert(!metrics.passed() && metrics.elapsedMs(3000) == 2000);
+  assert(metrics.delivered == 1 && metrics.verified == 1 && metrics.peakQueue == 1);
+
+  for (uint32_t sequence = 2; sequence <= Step5::MESSAGES; ++sequence) {
+    const uint32_t now = 1000 + Step2::RUN_TIMEOUT_MS + 1;
+    metrics.accept(now);
+    metrics.read(sequence, Step1::payloadLength(sequence, Step5::MESSAGES), true, now);
+  }
+  assert(metrics.finished && metrics.bytes == Step5::EXPECTED_BYTES && !metrics.passed());
+}
+
 }  // namespace
 
 int main() {
@@ -443,4 +564,10 @@ int main() {
   simulateFlow(100, true);
   checkWindowRepeatTimer();
   simulateLostWindowUpdate();
+  checkStep5PartialMeasurement();
+  for (uint8_t number = 1; number <= 3; ++number) {
+    checkStep5Trial('F', number);
+    checkStep5Trial('S', number);
+    checkStep5Trial('L', number);
+  }
 }
