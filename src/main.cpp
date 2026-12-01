@@ -23,8 +23,8 @@
 #define LAB4_START_PAUSED 0
 #endif
 
-#if LAB4_STEP < 1 || LAB4_STEP > 3
-#error "LAB4_STEP must be 1, 2, or 3."
+#if LAB4_STEP < 1 || LAB4_STEP > 4
+#error "LAB4_STEP must be between 1 and 4."
 #endif
 
 #if LAB4_STEP != 3 && (LAB4_APP_DELAY_MS != 0 || LAB4_START_PAUSED)
@@ -42,6 +42,10 @@
 #if LAB4_STEP >= 2
 #include <freertos/semphr.h>
 #include "go_back_n.h"
+#endif
+
+#if LAB4_STEP == 4
+#include "window_update.h"
 #endif
 
 #ifndef GROUP_NUMBER
@@ -72,6 +76,8 @@
 #define LAB4_RUN_ID "G" STRINGIFY(GROUP_NUMBER) "-Q1-01"
 #elif LAB4_STEP == 2
 #define LAB4_RUN_ID "G" STRINGIFY(GROUP_NUMBER) "-Q2-" LAB4_FAULT_NAME
+#elif LAB4_STEP == 4
+#define LAB4_RUN_ID "G" STRINGIFY(GROUP_NUMBER) "-Q4-drop-window-update"
 #elif LAB4_START_PAUSED
 #define LAB4_RUN_ID "G" STRINGIFY(GROUP_NUMBER) "-Q3-slow-fill"
 #elif LAB4_APP_DELAY_MS > 0
@@ -90,7 +96,7 @@ static constexpr int TRANSPORT_PROTOCOL = 253;
 static constexpr uint32_t INITIAL_SEND_DELAY_MS = LAB4_STEP == 1 ? 2000 : 0;
 static constexpr uint32_t SEND_INTERVAL_MS = LAB4_STEP == 1 ? 100 : 0;
 static constexpr uint32_t RECEIVE_QUEUE_SIZE = Step1::RECEIVE_QUEUE_SIZE;
-static constexpr uint32_t MESSAGE_COUNT = LAB4_STEP == 3 ? 32 : Step1::MESSAGE_COUNT;
+static constexpr uint32_t MESSAGE_COUNT = LAB4_STEP >= 3 ? 32 : Step1::MESSAGE_COUNT;
 static constexpr uint32_t APPLICATION_STACK_SIZE = 4096;
 static constexpr char READY_REQUEST[] = "Q" STRINGIFY(LAB4_STEP) "_HELLO " LAB4_RUN_ID;
 static constexpr char READY_RESPONSE[] = "Q" STRINGIFY(LAB4_STEP) "_READY " LAB4_RUN_ID;
@@ -178,7 +184,7 @@ static bool sendTransport(const uint8_t *packet, size_t length, uint32_t peer) {
 #if LAB4_STEP >= 2
 static Step2::Receiver receiver;
 
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
 static SemaphoreHandle_t receiveQueueMutex = nullptr;
 static SemaphoreHandle_t queuedMessages = nullptr;
 static TaskHandle_t transportTask = nullptr;
@@ -192,8 +198,33 @@ static bool initialPauseReleased = false;
 #endif
 #endif
 
+#if LAB4_STEP == 4
+static constexpr uint32_t READ_ONE = 1;
+static constexpr uint32_t READ_CONTINUOUSLY = 2;
+static Step4::WindowRepeater windowRepeater;
+static bool singleReadGranted = false;
+
+static void handleReadCommand() {
+  while (Serial.available() > 0) {
+    const int command = Serial.read();
+    if (command != 'r' && command != 'R') {
+      continue;
+    }
+    if (singleReadGranted || receiver.accepted() != Step4::TEST_ZERO_ACK ||
+        !windowRepeater.reportedFull()) {
+      logEvent("APP_READ_COMMAND ignored reason=%s",
+               singleReadGranted ? "single_read_already_granted" : "wait_for_ack_8_window_0");
+      continue;
+    }
+    singleReadGranted = true;
+    logEvent("APP_READ_COMMAND granted reads=1");
+    xTaskNotify(applicationTask, READ_ONE, eSetBits);
+  }
+}
+#endif
+
 static void sendAck(uint32_t peer, const char *reason) {
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   // Protect the accepted sequence and occupancy as one advertised snapshot.
   xSemaphoreTake(receiveQueueMutex, portMAX_DELAY);
   const uint32_t acknowledged = receiver.accepted();
@@ -205,14 +236,31 @@ static void sendAck(uint32_t peer, const char *reason) {
   const uint16_t window = Step2::WINDOW;
 #endif
 
+#if LAB4_STEP == 4
+  if (window > 0 && windowRepeater.openWindow(millis())) {
+    logEvent("WINDOW_REOPEN z=%lu ack=%lu window=%u repeat_ms=%lu",
+             static_cast<unsigned long>(windowRepeater.zeroAck()),
+             static_cast<unsigned long>(acknowledged), static_cast<unsigned>(window),
+             static_cast<unsigned long>(Step4::WINDOW_REPEAT_MS));
+  }
+#endif
+
   uint8_t header[Step1::HEADER_SIZE];
   Step1::encodeAckHeader(header, acknowledged, window);
   const bool sent = sendTransport(header, sizeof(header), peer);
   const int socketError = sent ? 0 : errno;
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   logEvent("ACK_TX ack=%lu window=%u queue=%u reason=%s result=%s errno=%d",
            static_cast<unsigned long>(acknowledged), static_cast<unsigned>(window),
            static_cast<unsigned>(occupancy), reason, sent ? "sent" : "error", socketError);
+#if LAB4_STEP == 4
+  if (sent && window == 0 && windowRepeater.advertiseZero(acknowledged)) {
+    logEvent("WINDOW_ZERO z=%lu", static_cast<unsigned long>(windowRepeater.zeroAck()));
+    if (acknowledged == Step4::TEST_ZERO_ACK && !singleReadGranted) {
+      logEvent("TEST_READY type_r_after_client_ack_8_window_0");
+    }
+  }
+#endif
 #if LAB4_START_PAUSED
   if (!initialPauseReleased && sent && window == 0) {
     initialPauseReleased = true;
@@ -234,6 +282,9 @@ static void receiveApplication(void *) {
   uint32_t verified = 0;
   uint32_t deliveredBytes = 0;
   bool ordered = true;
+#if LAB4_STEP == 4
+  bool readContinuously = false;
+#endif
 
 #if LAB4_START_PAUSED
   logEvent("APP_INITIAL_PAUSE start until_queue=%lu", static_cast<unsigned long>(RECEIVE_QUEUE_SIZE));
@@ -241,11 +292,21 @@ static void receiveApplication(void *) {
 #endif
 
   for (;;) {
+#if LAB4_STEP == 4
+    if (!readContinuously) {
+      logEvent("APP_PAUSED read_count=%lu", static_cast<unsigned long>(delivered));
+      uint32_t permission = 0;
+      if (xTaskNotifyWait(0, UINT32_MAX, &permission, portMAX_DELAY) != pdTRUE) {
+        continue;
+      }
+      readContinuously = (permission & READ_CONTINUOUSLY) != 0;
+    }
+#endif
 #if LAB4_APP_DELAY_MS > 0
     vTaskDelay(pdMS_TO_TICKS(LAB4_APP_DELAY_MS));
 #endif
     logEvent("APP_WAIT next=%lu", static_cast<unsigned long>(delivered + 1));
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
     // Wait for an item outside the mutex, then pop and sample the queue under the mutex.
     xSemaphoreTake(queuedMessages, portMAX_DELAY);
     xSemaphoreTake(receiveQueueMutex, portMAX_DELAY);
@@ -273,7 +334,7 @@ static void receiveApplication(void *) {
       ++verified;
     }
 
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
     logEventAt(readAt, "APP_READ seq=%lu len=%u queue=%u window=%u order=%s payload=%s",
                static_cast<unsigned long>(message.sequence), static_cast<unsigned>(message.length),
                static_cast<unsigned>(occupancy), static_cast<unsigned>(Step2::freeReceiveSlots(occupancy)),
@@ -315,7 +376,7 @@ static bool setupRole() {
     return false;
   }
   TaskHandle_t *appHandle = nullptr;
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   receiveQueueMutex = xSemaphoreCreateMutex();
   queuedMessages = xSemaphoreCreateCounting(RECEIVE_QUEUE_SIZE, 0);
   if (receiveQueueMutex == nullptr || queuedMessages == nullptr) {
@@ -427,11 +488,11 @@ static void receiveData() {
   message.sequence = header.sequence;
   message.length = header.length;
   memcpy(message.payload, headerBytes + Step1::HEADER_SIZE, header.length);
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   xSemaphoreTake(receiveQueueMutex, portMAX_DELAY);
 #endif
   const bool queued = xQueueSend(applicationQueue, &message, 0) == pdTRUE;
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   if (queued) {
     receiver.accept(header.sequence, peer);
   }
@@ -447,12 +508,24 @@ static void receiveData() {
     return;
   }
 
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   logEventAt(receivedAt, "DATA_RX seq=%lu len=%u crc=PASS accepted queue=%u window=%u",
              sequence, length, static_cast<unsigned>(occupancy),
              static_cast<unsigned>(Step2::freeReceiveSlots(occupancy)));
+#if LAB4_STEP == 4
+  if (windowRepeater.accepted(header.sequence)) {
+    logEvent("WINDOW_RECOVERED z=%lu seq=%lu",
+             static_cast<unsigned long>(windowRepeater.zeroAck()), sequence);
+  }
+#endif
   sendAck(peer, "accepted");
   xSemaphoreGive(queuedMessages);
+#if LAB4_STEP == 4
+  if (singleReadGranted && header.sequence == Step4::TEST_ZERO_ACK + 1) {
+    logEvent("APP_RESUME after_data=%lu", sequence);
+    xTaskNotify(applicationTask, READ_CONTINUOUSLY, eSetBits);
+  }
+#endif
 #else
   logEvent("DATA_RX seq=%lu len=%u crc=PASS accepted", sequence, length);
 #if LAB4_STEP == 2
@@ -464,13 +537,26 @@ static void receiveData() {
 
 static void loopRole() {
   handleReadyRequest();
-#if LAB4_STEP == 3
+#if LAB4_STEP == 4
+  handleReadCommand();
+#endif
+#if LAB4_STEP >= 3
   // The transport task owns the socket. Consume one notification for each queue read.
   while (ulTaskNotifyTake(pdFALSE, 0) != 0) {
     sendAck(receiver.senderAddress(), "app_read");
   }
 #endif
   receiveData();
+#if LAB4_STEP == 4
+  const uint32_t now = millis();
+  if (windowRepeater.repeatDue(now)) {
+    const uint32_t elapsed = windowRepeater.elapsed(now);
+    windowRepeater.repeated(now);
+    logEvent("WINDOW_REPEAT z=%lu elapsed_ms=%lu",
+             static_cast<unsigned long>(windowRepeater.zeroAck()), static_cast<unsigned long>(elapsed));
+    sendAck(receiver.senderAddress(), "window_repeat");
+  }
+#endif
 }
 
 #else
@@ -492,8 +578,11 @@ struct RetainedMessage {
 
 static RetainedMessage senderSlots[Step2::SENDER_SLOTS];
 static SemaphoreHandle_t freeSlots = nullptr;
-static Step2::Sender sender(LAB4_STEP == 3);
+static Step2::Sender sender(LAB4_STEP >= 3);
 static uint32_t runStartedMs = 0;
+#if LAB4_STEP == 4
+static Step4::DropFirstWindowUpdate windowUpdateFault;
+#endif
 
 static RetainedMessage &slotFor(uint32_t sequence) {
   return senderSlots[(sequence - 1) % Step2::SENDER_SLOTS];
@@ -676,6 +765,14 @@ static void receiveAck() {
   if (receiveFault.corruptAck(headerBytes, header.acknowledgment)) {
     logEvent("FAULT corrupt first ACK ack=%lu byte=15 xor=01", acknowledgment);
   }
+#elif LAB4_STEP == 4
+  if (windowUpdateFault.drop(header.acknowledgment, header.window)) {
+    logEvent("FAULT drop first window update ack=%lu window=%u As=%lu R=%lu outstanding=%lu",
+             acknowledgment, static_cast<unsigned>(header.window),
+             static_cast<unsigned long>(sender.acknowledged()), static_cast<unsigned long>(sender.sendLimit()),
+             static_cast<unsigned long>(sender.outstanding()));
+    return;
+  }
 #endif
 
   const uint32_t computedCrc = Step1::recalculateCrc(headerBytes, length, header.crc);
@@ -686,7 +783,7 @@ static void receiveAck() {
              static_cast<unsigned long>(computedCrc), static_cast<unsigned long>(sender.acknowledged()));
     return;
   }
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   if (window > RECEIVE_QUEUE_SIZE) {
 #else
   if (window != Step2::WINDOW) {
@@ -696,7 +793,7 @@ static void receiveAck() {
   }
 
   const uint32_t previous = sender.acknowledged();
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   const uint32_t previousLimit = sender.sendLimit();
 #endif
   const auto result = sender.acknowledge(header.acknowledgment, millis(), window);
@@ -714,7 +811,7 @@ static void receiveAck() {
            result == Step2::AckResult::Advanced ? "advanced" : "repeated",
            static_cast<unsigned long>(acknowledged), static_cast<unsigned long>(sender.outstanding()));
 
-#if LAB4_STEP == 3
+#if LAB4_STEP >= 3
   if (sender.sendLimit() > previousLimit) {
     logEvent("TX_LIMIT a=%lu w=%u previous_R=%lu R=%lu allowed_first=%lu allowed_last=%lu",
              acknowledgment, window, static_cast<unsigned long>(previousLimit),
@@ -818,7 +915,13 @@ void setup() {
   Serial.begin(115200);
   delay(500);
 
-#if LAB4_STEP == 3
+#if LAB4_STEP == 4
+  logEvent("RUN version=lab4-step4-v1 messages=%lu receiver_queue=%lu sender_slots=%lu app_delay_ms=0 "
+           "initial_pause=on retransmit_ms=%lu window_repeat_ms=%lu run_timeout_ms=%lu faults=drop-ack-8-1",
+           static_cast<unsigned long>(MESSAGE_COUNT), static_cast<unsigned long>(RECEIVE_QUEUE_SIZE),
+           static_cast<unsigned long>(Step2::SENDER_SLOTS), static_cast<unsigned long>(Step2::RETRANSMIT_MS),
+           static_cast<unsigned long>(Step4::WINDOW_REPEAT_MS), static_cast<unsigned long>(Step2::RUN_TIMEOUT_MS));
+#elif LAB4_STEP == 3
   logEvent("RUN version=lab4-step3-v1 messages=%lu receiver_queue=%lu sender_slots=%lu app_delay_ms=%u "
            "initial_pause=%s ack_window=available_slots retransmit_ms=%lu run_timeout_ms=%lu faults=none",
            static_cast<unsigned long>(MESSAGE_COUNT), static_cast<unsigned long>(RECEIVE_QUEUE_SIZE),

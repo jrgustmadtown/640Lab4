@@ -1,4 +1,5 @@
 #include "go_back_n.h"
+#include "window_update.h"
 
 #include <algorithm>
 #include <array>
@@ -319,6 +320,114 @@ void simulateFlow(uint32_t applicationDelay, bool initialPause) {
               static_cast<unsigned>(peakOccupancy), sawZeroWindow ? "yes" : "no");
 }
 
+
+void checkWindowRepeatTimer() {
+  Step4::WindowRepeater repeater;
+  assert(!repeater.openWindow(0));
+  assert(repeater.advertiseZero(8));
+  assert(repeater.reportedFull() && repeater.zeroAck() == 8);
+  assert(!repeater.advertiseZero(8));
+  assert(!repeater.repeatDue(1000));  // Remain quiet while the queue is full.
+
+  assert(repeater.openWindow(1100));
+  assert(!repeater.openWindow(1200));  // An additional ACK must leave the deadline alone.
+  assert(!repeater.accepted(8));      // A duplicate does not prove the window is open.
+  assert(!repeater.repeatDue(1599));
+  assert(repeater.repeatDue(1600));
+  repeater.repeated(1600);
+  assert(!repeater.repeatDue(2099) && repeater.repeatDue(2100));
+
+  assert(repeater.accepted(9));
+  assert(!repeater.repeatDue(2200));
+  assert(repeater.advertiseZero(9) && repeater.zeroAck() == 9);
+  assert(repeater.openWindow(UINT32_MAX - 99));
+  assert(!repeater.repeatDue(399));
+  assert(repeater.repeatDue(400));
+}
+
+void simulateLostWindowUpdate() {
+  constexpr uint32_t total = 32;
+  Step2::Sender sender(true);
+  Step2::Receiver receiver;
+  Step4::WindowRepeater repeater;
+  Step4::DropFirstWindowUpdate fault;
+  std::deque<uint32_t> queue;
+  uint32_t delivered = 0;
+  uint32_t faults = 0;
+  uint32_t periodic = 0;
+
+  const auto advertise = [&](uint32_t now) {
+    const uint32_t acknowledgment = receiver.accepted();
+    const uint16_t window = Step2::freeReceiveSlots(queue.size());
+    if (window == 0) {
+      repeater.advertiseZero(acknowledgment);
+    } else {
+      repeater.openWindow(now);
+    }
+    Ack ack{};
+    Step1::encodeAckHeader(ack.data(), acknowledgment, window);
+    const auto header = Step1::decodePacketHeader(ack.data());
+    assert(Step1::validAckHeader(header, ack.size()));
+    if (fault.drop(header.acknowledgment, header.window)) {
+      ++faults;
+      return;
+    }
+    assert(Step1::recalculateCrc(ack.data(), ack.size(), header.crc) == header.crc);
+    assert(sender.acknowledge(header.acknowledgment, now, header.window) != Step2::AckResult::Invalid);
+  };
+
+  const auto sendData = [&](uint32_t now) {
+    assert(sender.canSendNext());
+    const uint32_t sequence = sender.highestSent() + 1;
+    sender.sentNew(now);
+    assert(receiver.inspect(sequence, PEER) == Step2::DataResult::InOrder);
+    assert(queue.size() < Step1::RECEIVE_QUEUE_SIZE);
+    queue.push_back(sequence);
+    receiver.accept(sequence, PEER);
+    const bool recovered = repeater.accepted(sequence);
+    advertise(now);
+    return recovered;
+  };
+
+  const auto readOne = [&](uint32_t now) {
+    assert(!queue.empty() && queue.front() == delivered + 1);
+    queue.pop_front();
+    ++delivered;
+    advertise(now);
+  };
+
+  for (uint32_t sequence = 1; sequence <= Step4::TEST_ZERO_ACK; ++sequence) {
+    assert(!sendData(sequence));
+  }
+  assert(queue.size() == 8 && repeater.reportedFull() && repeater.zeroAck() == 8);
+  assert(sender.acknowledged() == 8 && sender.outstanding() == 0 && sender.sendLimit() == 8);
+  readOne(100);
+  assert(faults == 1 && queue.size() == 7 && delivered == 1);
+  assert(sender.acknowledged() == 8 && sender.outstanding() == 0 && !sender.canSendNext());
+  assert(!repeater.repeatDue(599) && !sender.startRetryIfExpired(599));
+
+  assert(repeater.repeatDue(600));
+  repeater.repeated(600);
+  ++periodic;
+  advertise(600);
+  assert(delivered == 1 && sender.acknowledged() == 8 && sender.sendLimit() == 9);
+  assert(sendData(601));
+  assert(receiver.accepted() == 9 && repeater.zeroAck() == 9 && repeater.reportedFull());
+  assert(delivered == 1);
+
+  uint32_t now = 602;
+  while (sender.highestSent() < total) {
+    readOne(now++);
+    sendData(now++);
+  }
+  while (!queue.empty()) {
+    readOne(now++);
+  }
+  assert(faults == 1 && periodic == 1);
+  assert(sender.acknowledged() == total && receiver.accepted() == total && delivered == total);
+  std::puts("PASS lost window update: one read, ACK (8,1) dropped, 500 ms repeat enables DATA 9, 32 delivered");
+}
+
 }  // namespace
 
 int main() {
@@ -332,4 +441,6 @@ int main() {
   simulateFlow(0, false);
   simulateFlow(100, false);
   simulateFlow(100, true);
+  checkWindowRepeatTimer();
+  simulateLostWindowUpdate();
 }
