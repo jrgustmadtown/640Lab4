@@ -1,0 +1,226 @@
+[677 ms] [G13-Q4-drop-window-update] [Client] RUN version=lab4-step4-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=on retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 faults=drop-ack-8-1
+[687 ms] [G13-Q4-drop-window-update] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[753 ms] [G13-Q4-drop-window-update] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[10473 ms] [G13-Q4-drop-window-update] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[10792 ms] [G13-Q4-drop-window-update] [Client] READY_RECEIVED first_send_delay_ms=0
+[10794 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[10804 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=0 highest_sent=1 outstanding=1
+[10816 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=1 window=7 crc=PASS result=advanced As=1 outstanding=0
+[10816 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=1 w=7 previous_R=1 R=8 allowed_first=2 allowed_last=8
+[10827 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[10838 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=2 outstanding=1
+[10849 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[10860 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=3 outstanding=2
+[10861 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[10871 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=4 outstanding=3
+[10883 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[10893 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=5 outstanding=4
+[10905 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[10905 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=6 outstanding=5
+[10916 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[10927 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=7 outstanding=6
+[10938 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[10938 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=8 outstanding=7
+[10950 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=2 window=6 crc=PASS result=advanced As=2 outstanding=6
+[10962 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=3 window=5 crc=PASS result=advanced As=3 outstanding=5
+[10973 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=4 window=4 crc=PASS result=advanced As=4 outstanding=4
+[10984 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=5 window=3 crc=PASS result=advanced As=5 outstanding=3
+[10995 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=6 window=2 crc=PASS result=advanced As=6 outstanding=2
+[11007 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=7 window=1 crc=PASS result=advanced As=7 outstanding=1
+[11507 ms] [G13-Q4-drop-window-update] [Client] TIMEOUT elapsed_ms=500 first=8 last=8 As=7
+[11508 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=8 len=1460 attempt=retry result=sent crc=8200D6EB
+[11524 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=8 window=0 crc=PASS result=advanced As=8 outstanding=0
+[31522 ms] [G13-Q4-drop-window-update] [Client] WIFI_DISCONNECTED
+[31523 ms] [G13-Q4-drop-window-update] [Client] TX_RESULT FAIL reason=wifi_disconnected acked=8 highest_sent=8
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q4-drop-window-update] [Client] RUN version=lab4-step4-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=on retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 faults=drop-ack-8-1
+[687 ms] [G13-Q4-drop-window-update] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[757 ms] [G13-Q4-drop-window-update] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[809 ms] [G13-Q4-drop-window-update] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[1121 ms] [G13-Q4-drop-window-update] [Client] READY_RECEIVED first_send_delay_ms=0
+[1123 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[1133 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=0 highest_sent=1 outstanding=1
+[1145 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=1 window=7 crc=PASS result=advanced As=1 outstanding=0
+[1145 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=1 w=7 previous_R=1 R=8 allowed_first=2 allowed_last=8
+[1156 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[1167 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=2 outstanding=1
+[1178 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[1188 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=3 outstanding=2
+[1190 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[1200 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=4 outstanding=3
+[1212 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[1222 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=5 outstanding=4
+[1223 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[1234 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=6 outstanding=5
+[1245 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[1256 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=7 outstanding=6
+[1267 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[1267 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=8 outstanding=7
+[1279 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=2 window=6 crc=PASS result=advanced As=2 outstanding=6
+[1291 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=3 window=5 crc=PASS result=advanced As=3 outstanding=5
+[1303 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=4 window=4 crc=PASS result=advanced As=4 outstanding=4
+[1314 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=5 window=3 crc=PASS result=advanced As=5 outstanding=3
+[1315 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=6 window=2 crc=PASS result=advanced As=6 outstanding=2
+[1326 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=7 window=1 crc=PASS result=advanced As=7 outstanding=1
+[1337 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=8 window=0 crc=PASS result=advanced As=8 outstanding=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q4-drop-window-update] [Client] RUN version=lab4-step4-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=on retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 faults=drop-ack-8-1
+[687 ms] [G13-Q4-drop-window-update] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[758 ms] [G13-Q4-drop-window-update] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[815 ms] [G13-Q4-drop-window-update] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[826 ms] [G13-Q4-drop-window-update] [Client] READY_RECEIVED first_send_delay_ms=0
+[828 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[838 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=0 highest_sent=1 outstanding=1
+[863 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=1 window=7 crc=PASS result=advanced As=1 outstanding=0
+[863 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=1 w=7 previous_R=1 R=8 allowed_first=2 allowed_last=8
+[874 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[885 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=2 outstanding=1
+[896 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[907 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=3 outstanding=2
+[908 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[918 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=4 outstanding=3
+[930 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[940 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=5 outstanding=4
+[942 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[952 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=6 outstanding=5
+[964 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[974 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=7 outstanding=6
+[975 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[986 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=1 highest_sent=8 outstanding=7
+[997 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=2 window=6 crc=PASS result=advanced As=2 outstanding=6
+[1009 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=3 window=5 crc=PASS result=advanced As=3 outstanding=5
+[1020 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=4 window=4 crc=PASS result=advanced As=4 outstanding=4
+[1021 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=5 window=3 crc=PASS result=advanced As=5 outstanding=3
+[1032 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=6 window=2 crc=PASS result=advanced As=6 outstanding=2
+[1043 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=7 window=1 crc=PASS result=advanced As=7 outstanding=1
+[1543 ms] [G13-Q4-drop-window-update] [Client] TIMEOUT elapsed_ms=500 first=8 last=8 As=7
+[1544 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=8 len=1460 attempt=retry result=sent crc=8200D6EB
+[1556 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=8 window=0 crc=PASS result=advanced As=8 outstanding=0
+[10215 ms] [G13-Q4-drop-window-update] [Client] FAULT drop first window update ack=8 window=1 As=8 R=8 outstanding=0
+[11027 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=8 window=1 crc=PASS result=repeated As=8 outstanding=0
+[11027 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=8 w=1 previous_R=8 R=9 allowed_first=9 allowed_last=9
+[11039 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[11049 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=8 highest_sent=9 outstanding=1
+[11061 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=0 crc=PASS result=advanced As=9 outstanding=0
+[11238 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=8 crc=PASS result=repeated As=9 outstanding=0
+[11238 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=9 w=8 previous_R=9 R=17 allowed_first=10 allowed_last=17
+[11250 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[11260 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=9 highest_sent=10 outstanding=1
+[11271 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[11282 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=9 highest_sent=11 outstanding=2
+[11283 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[11294 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=9 highest_sent=12 outstanding=3
+[11305 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[11315 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=9 highest_sent=13 outstanding=4
+[11327 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[11327 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=9 highest_sent=14 outstanding=5
+[11338 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[11349 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=9 highest_sent=15 outstanding=6
+[11360 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[11371 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=9 highest_sent=16 outstanding=7
+[11372 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[11382 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=9 highest_sent=17 outstanding=8
+[11394 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=8 crc=PASS result=repeated As=9 outstanding=8
+[11501 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=8 crc=PASS result=repeated As=9 outstanding=8
+[11502 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=8 crc=PASS result=repeated As=9 outstanding=8
+[11513 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=8 crc=PASS result=repeated As=9 outstanding=8
+[11524 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=8 crc=PASS result=repeated As=9 outstanding=8
+[11536 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=8 crc=PASS result=repeated As=9 outstanding=8
+[11547 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=9 window=8 crc=PASS result=repeated As=9 outstanding=8
+[11559 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=10 window=7 crc=PASS result=advanced As=10 outstanding=7
+[11570 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=15 window=7 crc=PASS result=advanced As=15 outstanding=2
+[11570 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=15 w=7 previous_R=17 R=22 allowed_first=18 allowed_last=22
+[11581 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[11592 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=15 highest_sent=18 outstanding=3
+[11603 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[11614 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=15 highest_sent=19 outstanding=4
+[11625 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=20 len=1460 attempt=first result=sent crc=A30D7E2D
+[11625 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=15 highest_sent=20 outstanding=5
+[11637 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=21 len=1460 attempt=first result=sent crc=450B1EF6
+[11647 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=15 highest_sent=21 outstanding=6
+[11658 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=22 len=1460 attempt=first result=sent crc=1C42C3EE
+[11669 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=15 highest_sent=22 outstanding=7
+[11671 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=15 window=8 crc=PASS result=repeated As=15 outstanding=7
+[11681 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=15 w=8 previous_R=22 R=23 allowed_first=23 allowed_last=23
+[11692 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=23 len=1460 attempt=first result=sent crc=C3F87D0F
+[11703 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=15 highest_sent=23 outstanding=8
+[11715 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=16 window=7 crc=PASS result=advanced As=16 outstanding=7
+[11717 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=16 window=8 crc=PASS result=repeated As=16 outstanding=7
+[11727 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=16 w=8 previous_R=23 R=24 allowed_first=24 allowed_last=24
+[11738 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=24 len=1460 attempt=first result=sent crc=6300E471
+[11749 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=16 highest_sent=24 outstanding=8
+[11761 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=17 window=7 crc=PASS result=advanced As=17 outstanding=7
+[11773 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=17 window=8 crc=PASS result=repeated As=17 outstanding=7
+[11783 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=17 w=8 previous_R=24 R=25 allowed_first=25 allowed_last=25
+[11784 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=25 len=1460 attempt=first result=sent crc=D740FC77
+[11795 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=17 highest_sent=25 outstanding=8
+[11807 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=18 window=7 crc=PASS result=advanced As=18 outstanding=7
+[11819 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=18 window=8 crc=PASS result=repeated As=18 outstanding=7
+[11829 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=18 w=8 previous_R=25 R=26 allowed_first=26 allowed_last=26
+[11840 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=26 len=1460 attempt=first result=sent crc=7639C97E
+[11851 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=18 highest_sent=26 outstanding=8
+[11852 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=19 window=8 crc=PASS result=advanced As=19 outstanding=7
+[11862 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=19 w=8 previous_R=26 R=27 allowed_first=27 allowed_last=27
+[11873 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=27 len=1460 attempt=first result=sent crc=C3CB6785
+[11884 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=19 highest_sent=27 outstanding=8
+[11896 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=20 window=7 crc=PASS result=advanced As=20 outstanding=7
+[11908 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=20 window=8 crc=PASS result=repeated As=20 outstanding=7
+[11908 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=20 w=8 previous_R=27 R=28 allowed_first=28 allowed_last=28
+[11919 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=28 len=1460 attempt=first result=sent crc=B4C3719D
+[11930 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=20 highest_sent=28 outstanding=8
+[11941 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=21 window=7 crc=PASS result=advanced As=21 outstanding=7
+[11953 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=22 window=7 crc=PASS result=advanced As=22 outstanding=6
+[11963 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=22 w=7 previous_R=28 R=29 allowed_first=29 allowed_last=29
+[11975 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=29 len=1460 attempt=first result=sent crc=D650BE4B
+[11975 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=22 highest_sent=29 outstanding=7
+[11987 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=22 window=8 crc=PASS result=repeated As=22 outstanding=7
+[11997 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=22 w=8 previous_R=29 R=30 allowed_first=30 allowed_last=30
+[12009 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=30 len=1460 attempt=first result=sent crc=F12C8A41
+[12019 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=22 highest_sent=30 outstanding=8
+[12031 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=23 window=7 crc=PASS result=advanced As=23 outstanding=7
+[12032 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=24 window=7 crc=PASS result=advanced As=24 outstanding=6
+[12042 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=24 w=7 previous_R=30 R=31 allowed_first=31 allowed_last=31
+[12054 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=31 len=1460 attempt=first result=sent crc=DD517001
+[12064 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=24 highest_sent=31 outstanding=7
+[12076 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=24 window=8 crc=PASS result=repeated As=24 outstanding=7
+[12086 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=24 w=8 previous_R=31 R=32 allowed_first=32 allowed_last=32
+[12097 ms] [G13-Q4-drop-window-update] [Client] DATA_TX seq=32 len=17 attempt=first result=sent crc=1FDEEC54
+[12108 ms] [G13-Q4-drop-window-update] [Client] FLIGHT As=24 highest_sent=32 outstanding=8
+[12109 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=25 window=7 crc=PASS result=advanced As=25 outstanding=7
+[12121 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=25 window=8 crc=PASS result=repeated As=25 outstanding=7
+[12131 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=25 w=8 previous_R=32 R=33 allowed_first=33 allowed_last=33
+[12143 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=26 window=7 crc=PASS result=advanced As=26 outstanding=6
+[12153 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=27 window=7 crc=PASS result=advanced As=27 outstanding=5
+[12163 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=27 w=7 previous_R=33 R=34 allowed_first=34 allowed_last=34
+[12175 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=27 window=8 crc=PASS result=repeated As=27 outstanding=5
+[12185 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=27 w=8 previous_R=34 R=35 allowed_first=35 allowed_last=35
+[12197 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=28 window=7 crc=PASS result=advanced As=28 outstanding=4
+[12209 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=28 window=8 crc=PASS result=repeated As=28 outstanding=4
+[12209 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=28 w=8 previous_R=35 R=36 allowed_first=36 allowed_last=36
+[12221 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=29 window=7 crc=PASS result=advanced As=29 outstanding=3
+[12232 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=29 window=8 crc=PASS result=repeated As=29 outstanding=3
+[12242 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=29 w=8 previous_R=36 R=37 allowed_first=37 allowed_last=37
+[12254 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=30 window=7 crc=PASS result=advanced As=30 outstanding=2
+[12266 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=30 window=8 crc=PASS result=repeated As=30 outstanding=2
+[12276 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=30 w=8 previous_R=37 R=38 allowed_first=38 allowed_last=38
+[12288 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=31 window=7 crc=PASS result=advanced As=31 outstanding=1
+[12549 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=31 window=8 crc=PASS result=repeated As=31 outstanding=1
+[12549 ms] [G13-Q4-drop-window-update] [Client] TX_LIMIT a=31 w=8 previous_R=38 R=39 allowed_first=39 allowed_last=39
+[12561 ms] [G13-Q4-drop-window-update] [Client] ACK_RX ack=32 window=7 crc=PASS result=advanced As=32 outstanding=0
+[12571 ms] [G13-Q4-drop-window-update] [Client] TX_RESULT PASS acked=32
