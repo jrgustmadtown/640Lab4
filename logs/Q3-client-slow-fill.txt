@@ -1,0 +1,310 @@
+[676 ms] [G13-Q3-slow-fill] [Client] RUN version=lab4-step3-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=on ack_window=available_slots retransmit_ms=500 run_timeout_ms=180000 faults=none
+[687 ms] [G13-Q3-slow-fill] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[762 ms] [G13-Q3-slow-fill] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[938 ms] [G13-Q3-slow-fill] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[968 ms] [G13-Q3-slow-fill] [Client] READY_RECEIVED first_send_delay_ms=0
+[970 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[980 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=0 highest_sent=1 outstanding=1
+[985 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=1 window=7 crc=PASS result=advanced As=1 outstanding=0
+[995 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=1 w=7 previous_R=1 R=8 allowed_first=2 allowed_last=8
+[1006 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[1007 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=2 outstanding=1
+[1018 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[1029 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=3 outstanding=2
+[1030 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[1040 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=4 outstanding=3
+[1052 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[1052 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=5 outstanding=4
+[1063 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[1074 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=6 outstanding=5
+[1085 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[1085 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=7 outstanding=6
+[1097 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[1107 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=8 outstanding=7
+[1109 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=2 window=6 crc=PASS result=advanced As=2 outstanding=6
+[1121 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=3 window=5 crc=PASS result=advanced As=3 outstanding=5
+[1133 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=4 window=4 crc=PASS result=advanced As=4 outstanding=4
+[1134 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=5 window=3 crc=PASS result=advanced As=5 outstanding=3
+[1145 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=6 window=2 crc=PASS result=advanced As=6 outstanding=2
+[1156 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=7 window=1 crc=PASS result=advanced As=7 outstanding=1
+[1167 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=8 window=0 crc=PASS result=advanced As=8 outstanding=0
+[1264 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=8 window=1 crc=PASS result=repeated As=8 outstanding=0
+[1264 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=8 w=1 previous_R=8 R=9 allowed_first=9 allowed_last=9
+[1275 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[1286 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=8 highest_sent=9 outstanding=1
+[1298 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=9 window=0 crc=PASS result=advanced As=9 outstanding=0
+[1366 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=9 window=1 crc=PASS result=repeated As=9 outstanding=0
+[1366 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=9 w=1 previous_R=9 R=10 allowed_first=10 allowed_last=10
+[1377 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[1388 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=9 highest_sent=10 outstanding=1
+[1400 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=10 window=0 crc=PASS result=advanced As=10 outstanding=0
+[1469 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=10 window=1 crc=PASS result=repeated As=10 outstanding=0
+[1469 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=10 w=1 previous_R=10 R=11 allowed_first=11 allowed_last=11
+[1480 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[1491 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=10 highest_sent=11 outstanding=1
+[1503 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=11 window=0 crc=PASS result=advanced As=11 outstanding=0
+[1571 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=11 window=1 crc=PASS result=repeated As=11 outstanding=0
+[1571 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=11 w=1 previous_R=11 R=12 allowed_first=12 allowed_last=12
+[1582 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[1593 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=11 highest_sent=12 outstanding=1
+[1605 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=12 window=0 crc=PASS result=advanced As=12 outstanding=0
+[1671 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=12 window=1 crc=PASS result=repeated As=12 outstanding=0
+[1671 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=12 w=1 previous_R=12 R=13 allowed_first=13 allowed_last=13
+[1682 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[1693 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=12 highest_sent=13 outstanding=1
+[1705 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=13 window=0 crc=PASS result=advanced As=13 outstanding=0
+[1882 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=13 window=1 crc=PASS result=repeated As=13 outstanding=0
+[1882 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=13 w=1 previous_R=13 R=14 allowed_first=14 allowed_last=14
+[1893 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[1904 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=13 highest_sent=14 outstanding=1
+[1916 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=13 window=2 crc=PASS result=repeated As=13 outstanding=1
+[1916 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=13 w=2 previous_R=14 R=15 allowed_first=15 allowed_last=15
+[1927 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[1938 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=13 highest_sent=15 outstanding=2
+[1950 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=14 window=1 crc=PASS result=advanced As=14 outstanding=1
+[1951 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=15 window=0 crc=PASS result=advanced As=15 outstanding=0
+[2085 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=15 window=1 crc=PASS result=repeated As=15 outstanding=0
+[2085 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=15 w=1 previous_R=15 R=16 allowed_first=16 allowed_last=16
+[2096 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[2107 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=15 highest_sent=16 outstanding=1
+[2412 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=16 window=0 crc=PASS result=advanced As=16 outstanding=0
+[2413 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=16 window=1 crc=PASS result=repeated As=16 outstanding=0
+[2423 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=16 w=1 previous_R=16 R=17 allowed_first=17 allowed_last=17
+[2434 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[2445 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=16 highest_sent=17 outstanding=1
+[2447 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=16 window=2 crc=PASS result=repeated As=16 outstanding=1
+[2457 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=16 w=2 previous_R=17 R=18 allowed_first=18 allowed_last=18
+[2468 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[2479 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=16 highest_sent=18 outstanding=2
+[2481 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=16 window=3 crc=PASS result=repeated As=16 outstanding=2
+[2491 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=16 w=3 previous_R=18 R=19 allowed_first=19 allowed_last=19
+[2503 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[2513 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=16 highest_sent=19 outstanding=3
+[2515 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=16 window=4 crc=PASS result=repeated As=16 outstanding=3
+[2525 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=16 w=4 previous_R=19 R=20 allowed_first=20 allowed_last=20
+[2536 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=20 len=1460 attempt=first result=sent crc=A30D7E2D
+[2547 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=16 highest_sent=20 outstanding=4
+[2559 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=17 window=3 crc=PASS result=advanced As=17 outstanding=3
+[2560 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=18 window=2 crc=PASS result=advanced As=18 outstanding=2
+[2572 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=19 window=1 crc=PASS result=advanced As=19 outstanding=1
+[2583 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=20 window=0 crc=PASS result=advanced As=20 outstanding=0
+[2594 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=20 window=1 crc=PASS result=repeated As=20 outstanding=0
+[2594 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=20 w=1 previous_R=20 R=21 allowed_first=21 allowed_last=21
+[2605 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=21 len=1460 attempt=first result=sent crc=450B1EF6
+[2616 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=20 highest_sent=21 outstanding=1
+[2627 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=21 window=0 crc=PASS result=advanced As=21 outstanding=0
+[2700 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=21 window=1 crc=PASS result=repeated As=21 outstanding=0
+[2700 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=21 w=1 previous_R=21 R=22 allowed_first=22 allowed_last=22
+[2711 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=22 len=1460 attempt=first result=sent crc=1C42C3EE
+[2722 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=21 highest_sent=22 outstanding=1
+[2734 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=22 window=0 crc=PASS result=advanced As=22 outstanding=0
+[2798 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=22 window=1 crc=PASS result=repeated As=22 outstanding=0
+[2798 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=22 w=1 previous_R=22 R=23 allowed_first=23 allowed_last=23
+[2809 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=23 len=1460 attempt=first result=sent crc=C3F87D0F
+[2820 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=22 highest_sent=23 outstanding=1
+[2832 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=23 window=0 crc=PASS result=advanced As=23 outstanding=0
+[2903 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=23 window=1 crc=PASS result=repeated As=23 outstanding=0
+[2903 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=23 w=1 previous_R=23 R=24 allowed_first=24 allowed_last=24
+[2914 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=24 len=1460 attempt=first result=sent crc=6300E471
+[2925 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=23 highest_sent=24 outstanding=1
+[2937 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=24 window=0 crc=PASS result=advanced As=24 outstanding=0
+[3003 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=24 window=1 crc=PASS result=repeated As=24 outstanding=0
+[3003 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=24 w=1 previous_R=24 R=25 allowed_first=25 allowed_last=25
+[3014 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=25 len=1460 attempt=first result=sent crc=D740FC77
+[3025 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=24 highest_sent=25 outstanding=1
+[3329 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=25 window=0 crc=PASS result=advanced As=25 outstanding=0
+[3330 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=25 window=1 crc=PASS result=repeated As=25 outstanding=0
+[3340 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=25 w=1 previous_R=25 R=26 allowed_first=26 allowed_last=26
+[3352 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=26 len=1460 attempt=first result=sent crc=7639C97E
+[3362 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=25 highest_sent=26 outstanding=1
+[3364 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=25 window=2 crc=PASS result=repeated As=25 outstanding=1
+[3374 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=25 w=2 previous_R=26 R=27 allowed_first=27 allowed_last=27
+[3385 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=27 len=1460 attempt=first result=sent crc=C3CB6785
+[3396 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=25 highest_sent=27 outstanding=2
+[3398 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=25 window=3 crc=PASS result=repeated As=25 outstanding=2
+[3408 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=25 w=3 previous_R=27 R=28 allowed_first=28 allowed_last=28
+[3419 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=28 len=1460 attempt=first result=sent crc=B4C3719D
+[3430 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=25 highest_sent=28 outstanding=3
+[3432 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=26 window=2 crc=PASS result=advanced As=26 outstanding=2
+[3444 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=27 window=1 crc=PASS result=advanced As=27 outstanding=1
+[3455 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=28 window=0 crc=PASS result=advanced As=28 outstanding=0
+[3467 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=28 window=1 crc=PASS result=repeated As=28 outstanding=0
+[3477 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=28 w=1 previous_R=28 R=29 allowed_first=29 allowed_last=29
+[3478 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=29 len=1460 attempt=first result=sent crc=D650BE4B
+[3488 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=28 highest_sent=29 outstanding=1
+[3500 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=29 window=0 crc=PASS result=advanced As=29 outstanding=0
+[3617 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=29 window=1 crc=PASS result=repeated As=29 outstanding=0
+[3617 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=29 w=1 previous_R=29 R=30 allowed_first=30 allowed_last=30
+[3628 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=30 len=1460 attempt=first result=sent crc=F12C8A41
+[3639 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=29 highest_sent=30 outstanding=1
+[3651 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=30 window=0 crc=PASS result=advanced As=30 outstanding=0
+[3667 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=30 window=1 crc=PASS result=repeated As=30 outstanding=0
+[3667 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=30 w=1 previous_R=30 R=31 allowed_first=31 allowed_last=31
+[3678 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=31 len=1460 attempt=first result=sent crc=DD517001
+[3689 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=30 highest_sent=31 outstanding=1
+[3701 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=31 window=0 crc=PASS result=advanced As=31 outstanding=0
+[3825 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=31 window=1 crc=PASS result=repeated As=31 outstanding=0
+[3825 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=31 w=1 previous_R=31 R=32 allowed_first=32 allowed_last=32
+[3836 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=32 len=17 attempt=first result=sent crc=1FDEEC54
+[3846 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=31 highest_sent=32 outstanding=1
+[3858 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=32 window=0 crc=PASS result=advanced As=32 outstanding=0
+[3858 ms] [G13-Q3-slow-fill] [Client] TX_RESULT PASS acked=32
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[676 ms] [G13-Q3-slow-fill] [Client] RUN version=lab4-step3-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=100 initial_pause=on ack_window=available_slots retransmit_ms=500 run_timeout_ms=180000 faults=none
+[687 ms] [G13-Q3-slow-fill] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[756 ms] [G13-Q3-slow-fill] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[802 ms] [G13-Q3-slow-fill] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[1118 ms] [G13-Q3-slow-fill] [Client] READY_RECEIVED first_send_delay_ms=0
+[1120 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[1130 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=0 highest_sent=1 outstanding=1
+[1132 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=1 window=7 crc=PASS result=advanced As=1 outstanding=0
+[1142 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=1 w=7 previous_R=1 R=8 allowed_first=2 allowed_last=8
+[1153 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[1164 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=2 outstanding=1
+[1165 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[1176 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=3 outstanding=2
+[1187 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[1187 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=4 outstanding=3
+[1199 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[1209 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=5 outstanding=4
+[1210 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[1221 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=6 outstanding=5
+[1232 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[1243 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=7 outstanding=6
+[1244 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[1254 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=1 highest_sent=8 outstanding=7
+[1266 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=2 window=6 crc=PASS result=advanced As=2 outstanding=6
+[1266 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=3 window=5 crc=PASS result=advanced As=3 outstanding=5
+[1277 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=4 window=4 crc=PASS result=advanced As=4 outstanding=4
+[1288 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=5 window=3 crc=PASS result=advanced As=5 outstanding=3
+[1299 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=6 window=2 crc=PASS result=advanced As=6 outstanding=2
+[1310 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=7 window=1 crc=PASS result=advanced As=7 outstanding=1
+[1471 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=8 window=1 crc=PASS result=advanced As=8 outstanding=0
+[1471 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=8 w=1 previous_R=8 R=9 allowed_first=9 allowed_last=9
+[1482 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[1493 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=8 highest_sent=9 outstanding=1
+[1505 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=8 window=2 crc=PASS result=repeated As=8 outstanding=1
+[1505 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=8 w=2 previous_R=9 R=10 allowed_first=10 allowed_last=10
+[1516 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[1527 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=8 highest_sent=10 outstanding=2
+[1539 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=9 window=1 crc=PASS result=advanced As=9 outstanding=1
+[1539 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=10 window=0 crc=PASS result=advanced As=10 outstanding=0
+[1675 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=10 window=1 crc=PASS result=repeated As=10 outstanding=0
+[1675 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=10 w=1 previous_R=10 R=11 allowed_first=11 allowed_last=11
+[1686 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[1697 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=10 highest_sent=11 outstanding=1
+[1709 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=11 window=0 crc=PASS result=advanced As=11 outstanding=0
+[1709 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=11 window=1 crc=PASS result=repeated As=11 outstanding=0
+[1720 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=11 w=1 previous_R=11 R=12 allowed_first=12 allowed_last=12
+[1731 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[1742 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=11 highest_sent=12 outstanding=1
+[1743 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=12 window=0 crc=PASS result=advanced As=12 outstanding=0
+[1881 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=12 window=1 crc=PASS result=repeated As=12 outstanding=0
+[1881 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=12 w=1 previous_R=12 R=13 allowed_first=13 allowed_last=13
+[1892 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[1903 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=12 highest_sent=13 outstanding=1
+[2201 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=13 window=0 crc=PASS result=advanced As=13 outstanding=0
+[2201 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=13 window=1 crc=PASS result=repeated As=13 outstanding=0
+[2212 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=13 w=1 previous_R=13 R=14 allowed_first=14 allowed_last=14
+[2223 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[2234 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=13 highest_sent=14 outstanding=1
+[2235 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=13 window=2 crc=PASS result=repeated As=13 outstanding=1
+[2245 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=13 w=2 previous_R=14 R=15 allowed_first=15 allowed_last=15
+[2256 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[2267 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=13 highest_sent=15 outstanding=2
+[2279 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=13 window=3 crc=PASS result=repeated As=13 outstanding=2
+[2279 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=13 w=3 previous_R=15 R=16 allowed_first=16 allowed_last=16
+[2290 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[2301 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=13 highest_sent=16 outstanding=3
+[2313 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=14 window=2 crc=PASS result=advanced As=14 outstanding=2
+[2313 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=14 window=3 crc=PASS result=repeated As=14 outstanding=2
+[2324 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=14 w=3 previous_R=16 R=17 allowed_first=17 allowed_last=17
+[2335 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[2346 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=14 highest_sent=17 outstanding=3
+[2347 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=15 window=2 crc=PASS result=advanced As=15 outstanding=2
+[2357 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=16 window=1 crc=PASS result=advanced As=16 outstanding=1
+[2369 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=17 window=0 crc=PASS result=advanced As=17 outstanding=0
+[2380 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=17 window=1 crc=PASS result=repeated As=17 outstanding=0
+[2391 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=17 w=1 previous_R=17 R=18 allowed_first=18 allowed_last=18
+[2402 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[2402 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=17 highest_sent=18 outstanding=1
+[2414 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=18 window=0 crc=PASS result=advanced As=18 outstanding=0
+[2494 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=18 window=1 crc=PASS result=repeated As=18 outstanding=0
+[2494 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=18 w=1 previous_R=18 R=19 allowed_first=19 allowed_last=19
+[2505 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[2516 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=18 highest_sent=19 outstanding=1
+[2528 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=19 window=0 crc=PASS result=advanced As=19 outstanding=0
+[2597 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=19 window=1 crc=PASS result=repeated As=19 outstanding=0
+[2597 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=19 w=1 previous_R=19 R=20 allowed_first=20 allowed_last=20
+[2608 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=20 len=1460 attempt=first result=sent crc=A30D7E2D
+[2619 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=19 highest_sent=20 outstanding=1
+[2631 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=20 window=0 crc=PASS result=advanced As=20 outstanding=0
+[2700 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=20 window=1 crc=PASS result=repeated As=20 outstanding=0
+[2700 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=20 w=1 previous_R=20 R=21 allowed_first=21 allowed_last=21
+[2711 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=21 len=1460 attempt=first result=sent crc=450B1EF6
+[2722 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=20 highest_sent=21 outstanding=1
+[2734 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=21 window=0 crc=PASS result=advanced As=21 outstanding=0
+[2906 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=21 window=1 crc=PASS result=repeated As=21 outstanding=0
+[2906 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=21 w=1 previous_R=21 R=22 allowed_first=22 allowed_last=22
+[2917 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=22 len=1460 attempt=first result=sent crc=1C42C3EE
+[2928 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=21 highest_sent=22 outstanding=1
+[2940 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=21 window=2 crc=PASS result=repeated As=21 outstanding=1
+[2940 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=21 w=2 previous_R=22 R=23 allowed_first=23 allowed_last=23
+[2951 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=23 len=1460 attempt=first result=sent crc=C3F87D0F
+[2962 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=21 highest_sent=23 outstanding=2
+[3250 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=22 window=1 crc=PASS result=advanced As=22 outstanding=1
+[3250 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=23 window=0 crc=PASS result=advanced As=23 outstanding=0
+[3261 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=23 window=1 crc=PASS result=repeated As=23 outstanding=0
+[3272 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=23 w=1 previous_R=23 R=24 allowed_first=24 allowed_last=24
+[3283 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=24 len=1460 attempt=first result=sent crc=6300E471
+[3294 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=23 highest_sent=24 outstanding=1
+[3296 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=23 window=2 crc=PASS result=repeated As=23 outstanding=1
+[3306 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=23 w=2 previous_R=24 R=25 allowed_first=25 allowed_last=25
+[3317 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=25 len=1460 attempt=first result=sent crc=D740FC77
+[3328 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=23 highest_sent=25 outstanding=2
+[3330 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=23 window=3 crc=PASS result=repeated As=23 outstanding=2
+[3340 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=23 w=3 previous_R=25 R=26 allowed_first=26 allowed_last=26
+[3351 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=26 len=1460 attempt=first result=sent crc=7639C97E
+[3362 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=23 highest_sent=26 outstanding=3
+[3364 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=24 window=2 crc=PASS result=advanced As=24 outstanding=2
+[3374 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=25 window=1 crc=PASS result=advanced As=25 outstanding=1
+[3385 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=26 window=0 crc=PASS result=advanced As=26 outstanding=0
+[3396 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=26 window=1 crc=PASS result=repeated As=26 outstanding=0
+[3407 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=26 w=1 previous_R=26 R=27 allowed_first=27 allowed_last=27
+[3408 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=27 len=1460 attempt=first result=sent crc=C3CB6785
+[3418 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=26 highest_sent=27 outstanding=1
+[3430 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=27 window=0 crc=PASS result=advanced As=27 outstanding=0
+[3519 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=27 window=1 crc=PASS result=repeated As=27 outstanding=0
+[3519 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=27 w=1 previous_R=27 R=28 allowed_first=28 allowed_last=28
+[3530 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=28 len=1460 attempt=first result=sent crc=B4C3719D
+[3541 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=27 highest_sent=28 outstanding=1
+[3553 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=28 window=0 crc=PASS result=advanced As=28 outstanding=0
+[3622 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=28 window=1 crc=PASS result=repeated As=28 outstanding=0
+[3622 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=28 w=1 previous_R=28 R=29 allowed_first=29 allowed_last=29
+[3633 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=29 len=1460 attempt=first result=sent crc=D650BE4B
+[3644 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=28 highest_sent=29 outstanding=1
+[3656 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=29 window=0 crc=PASS result=advanced As=29 outstanding=0
+[3724 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=29 window=1 crc=PASS result=repeated As=29 outstanding=0
+[3724 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=29 w=1 previous_R=29 R=30 allowed_first=30 allowed_last=30
+[3735 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=30 len=1460 attempt=first result=sent crc=F12C8A41
+[3746 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=29 highest_sent=30 outstanding=1
+[3758 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=30 window=0 crc=PASS result=advanced As=30 outstanding=0
+[3828 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=30 window=1 crc=PASS result=repeated As=30 outstanding=0
+[3828 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=30 w=1 previous_R=30 R=31 allowed_first=31 allowed_last=31
+[3839 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=31 len=1460 attempt=first result=sent crc=DD517001
+[3850 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=30 highest_sent=31 outstanding=1
+[3862 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=31 window=0 crc=PASS result=advanced As=31 outstanding=0
+[3929 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=31 window=1 crc=PASS result=repeated As=31 outstanding=0
+[3929 ms] [G13-Q3-slow-fill] [Client] TX_LIMIT a=31 w=1 previous_R=31 R=32 allowed_first=32 allowed_last=32
+[3940 ms] [G13-Q3-slow-fill] [Client] DATA_TX seq=32 len=17 attempt=first result=sent crc=1FDEEC54
+[3951 ms] [G13-Q3-slow-fill] [Client] FLIGHT As=31 highest_sent=32 outstanding=1
+[4252 ms] [G13-Q3-slow-fill] [Client] ACK_RX ack=32 window=0 crc=PASS result=advanced As=32 outstanding=0
+[4253 ms] [G13-Q3-slow-fill] [Client] TX_RESULT PASS acked=32
