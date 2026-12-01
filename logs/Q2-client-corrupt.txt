@@ -1,0 +1,151 @@
+[677 ms] [G13-Q2-corrupt-ack20] [Client] RUN version=lab4-step2-v1 messages=20 receiver_queue=8 sender_slots=8 app_delay_ms=0 send_interval_ms=0 ack_window=4 retransmit_ms=500 run_timeout_ms=180000 faults=corrupt-ack20
+[687 ms] [G13-Q2-corrupt-ack20] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[757 ms] [G13-Q2-corrupt-ack20] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[2341 ms] [G13-Q2-corrupt-ack20] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[16578 ms] [G13-Q2-corrupt-ack20] [Client] WIFI_DISCONNECTED
+[64910 ms] [G13-Q2-corrupt-ack20] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[65225 ms] [G13-Q2-corrupt-ack20] [Client] READY_RECEIVED first_send_delay_ms=0
+[65227 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[65237 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=0 highest_sent=1 outstanding=1
+[65239 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=1 window=4 crc=PASS result=advanced As=1 outstanding=0
+[65250 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[65261 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=1 highest_sent=2 outstanding=1
+[65272 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[65272 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=1 highest_sent=3 outstanding=2
+[65284 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[65294 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=1 highest_sent=4 outstanding=3
+[65306 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[65306 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=1 highest_sent=5 outstanding=4
+[65318 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=2 window=4 crc=PASS result=advanced As=2 outstanding=3
+[65329 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[65339 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=2 highest_sent=6 outstanding=4
+[65341 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=3 window=4 crc=PASS result=advanced As=3 outstanding=3
+[65352 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[65363 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=3 highest_sent=7 outstanding=4
+[65374 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=4 window=4 crc=PASS result=advanced As=4 outstanding=3
+[65375 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[65385 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=4 highest_sent=8 outstanding=4
+[65397 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=5 window=4 crc=PASS result=advanced As=5 outstanding=3
+[65408 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[65418 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=5 highest_sent=9 outstanding=4
+[65420 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=6 window=4 crc=PASS result=advanced As=6 outstanding=3
+[65431 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[65441 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=6 highest_sent=10 outstanding=4
+[65453 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=7 window=4 crc=PASS result=advanced As=7 outstanding=3
+[65454 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[65465 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=7 highest_sent=11 outstanding=4
+[65476 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=8 window=4 crc=PASS result=advanced As=8 outstanding=3
+[65487 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[65487 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=8 highest_sent=12 outstanding=4
+[65499 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=9 window=4 crc=PASS result=advanced As=9 outstanding=3
+[65510 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[65521 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=9 highest_sent=13 outstanding=4
+[65522 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=10 window=4 crc=PASS result=advanced As=10 outstanding=3
+[65533 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[65544 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=10 highest_sent=14 outstanding=4
+[65555 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=11 window=4 crc=PASS result=advanced As=11 outstanding=3
+[65566 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[65566 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=11 highest_sent=15 outstanding=4
+[65578 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=12 window=4 crc=PASS result=advanced As=12 outstanding=3
+[65589 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[65600 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=12 highest_sent=16 outstanding=4
+[65601 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=13 window=4 crc=PASS result=advanced As=13 outstanding=3
+[65612 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[65623 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=13 highest_sent=17 outstanding=4
+[65634 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=14 window=4 crc=PASS result=advanced As=14 outstanding=3
+[65645 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[65645 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=14 highest_sent=18 outstanding=4
+[65657 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=15 window=4 crc=PASS result=advanced As=15 outstanding=3
+[65668 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[65679 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=15 highest_sent=19 outstanding=4
+[65680 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=16 window=4 crc=PASS result=advanced As=16 outstanding=3
+[65691 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=20 len=17 attempt=first result=sent crc=908243EE
+[65701 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=16 highest_sent=20 outstanding=4
+[65713 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=17 window=4 crc=PASS result=advanced As=17 outstanding=3
+[65725 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=18 window=4 crc=PASS result=advanced As=18 outstanding=2
+[65748 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=19 window=4 crc=PASS result=advanced As=19 outstanding=1
+[65785 ms] [G13-Q2-corrupt-ack20] [Client] FAULT corrupt first ACK ack=20 byte=15 xor=01
+[65785 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=20 window=5 discard=bad_crc received=1241AC4C computed=2F2185FC As=19
+[66248 ms] [G13-Q2-corrupt-ack20] [Client] TIMEOUT elapsed_ms=500 first=20 last=20 As=19
+[66249 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=20 len=17 attempt=retry result=sent crc=908243EE
+[66269 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=20 window=4 crc=PASS result=advanced As=20 outstanding=0
+[66269 ms] [G13-Q2-corrupt-ack20] [Client] TX_RESULT PASS acked=20
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+[677 ms] [G13-Q2-corrupt-ack20] [Client] RUN version=lab4-step2-v1 messages=20 receiver_queue=8 sender_slots=8 app_delay_ms=0 send_interval_ms=0 ack_window=4 retransmit_ms=500 run_timeout_ms=180000 faults=corrupt-ack20
+[687 ms] [G13-Q2-corrupt-ack20] [Client] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[756 ms] [G13-Q2-corrupt-ack20] [Client] WIFI_CONNECTING ssid=CS640-A4-13
+[812 ms] [G13-Q2-corrupt-ack20] [Client] WIFI_CONNECTED client_ip=192.168.4.2 ap_ip=192.168.4.1
+[825 ms] [G13-Q2-corrupt-ack20] [Client] READY_RECEIVED first_send_delay_ms=0
+[827 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=1 len=1460 attempt=first result=sent crc=A97695AD
+[837 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=0 highest_sent=1 outstanding=1
+[846 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=1 window=4 crc=PASS result=advanced As=1 outstanding=0
+[847 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=2 len=1460 attempt=first result=sent crc=DACDBD88
+[858 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=1 highest_sent=2 outstanding=1
+[869 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=3 len=1460 attempt=first result=sent crc=5D35BD8D
+[880 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=1 highest_sent=3 outstanding=2
+[881 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=4 len=1460 attempt=first result=sent crc=700A7E20
+[891 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=1 highest_sent=4 outstanding=3
+[902 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=5 len=1460 attempt=first result=sent crc=8CF0EBE5
+[913 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=1 highest_sent=5 outstanding=4
+[915 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=2 window=4 crc=PASS result=advanced As=2 outstanding=3
+[926 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=6 len=1460 attempt=first result=sent crc=2FACF76B
+[936 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=2 highest_sent=6 outstanding=4
+[938 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=3 window=4 crc=PASS result=advanced As=3 outstanding=3
+[949 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=7 len=1460 attempt=first result=sent crc=E9806A3A
+[959 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=3 highest_sent=7 outstanding=4
+[971 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=4 window=4 crc=PASS result=advanced As=4 outstanding=3
+[972 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=8 len=1460 attempt=first result=sent crc=8200D6EB
+[982 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=4 highest_sent=8 outstanding=4
+[994 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=5 window=4 crc=PASS result=advanced As=5 outstanding=3
+[1005 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=9 len=1460 attempt=first result=sent crc=70E208B1
+[1005 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=5 highest_sent=9 outstanding=4
+[1017 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=6 window=4 crc=PASS result=advanced As=6 outstanding=3
+[1028 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=10 len=1460 attempt=first result=sent crc=B30082A1
+[1039 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=6 highest_sent=10 outstanding=4
+[1040 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=7 window=4 crc=PASS result=advanced As=7 outstanding=3
+[1051 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=11 len=1460 attempt=first result=sent crc=62FB1F25
+[1062 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=7 highest_sent=11 outstanding=4
+[1074 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=8 window=4 crc=PASS result=advanced As=8 outstanding=3
+[1075 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=12 len=1460 attempt=first result=sent crc=D52D6CA3
+[1085 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=8 highest_sent=12 outstanding=4
+[1097 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=9 window=4 crc=PASS result=advanced As=9 outstanding=3
+[1108 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=13 len=1460 attempt=first result=sent crc=74A1730A
+[1108 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=9 highest_sent=13 outstanding=4
+[1120 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=10 window=4 crc=PASS result=advanced As=10 outstanding=3
+[1131 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=14 len=1460 attempt=first result=sent crc=93A4347D
+[1142 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=10 highest_sent=14 outstanding=4
+[1143 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=11 window=4 crc=PASS result=advanced As=11 outstanding=3
+[1154 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=15 len=1460 attempt=first result=sent crc=91ADBACF
+[1165 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=11 highest_sent=15 outstanding=4
+[1177 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=12 window=4 crc=PASS result=advanced As=12 outstanding=3
+[1178 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=16 len=1460 attempt=first result=sent crc=961AECD7
+[1188 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=12 highest_sent=16 outstanding=4
+[1200 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=13 window=4 crc=PASS result=advanced As=13 outstanding=3
+[1211 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=17 len=1460 attempt=first result=sent crc=95151759
+[1222 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=13 highest_sent=17 outstanding=4
+[1223 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=14 window=4 crc=PASS result=advanced As=14 outstanding=3
+[1234 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=18 len=1460 attempt=first result=sent crc=D7B866A1
+[1245 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=14 highest_sent=18 outstanding=4
+[1256 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=15 window=4 crc=PASS result=advanced As=15 outstanding=3
+[1257 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=19 len=1460 attempt=first result=sent crc=A813DE94
+[1267 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=15 highest_sent=19 outstanding=4
+[1279 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=16 window=4 crc=PASS result=advanced As=16 outstanding=3
+[1290 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=20 len=17 attempt=first result=sent crc=908243EE
+[1290 ms] [G13-Q2-corrupt-ack20] [Client] FLIGHT As=16 highest_sent=20 outstanding=4
+[1302 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=17 window=4 crc=PASS result=advanced As=17 outstanding=3
+[1318 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=18 window=4 crc=PASS result=advanced As=18 outstanding=2
+[1350 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=19 window=4 crc=PASS result=advanced As=19 outstanding=1
+[1381 ms] [G13-Q2-corrupt-ack20] [Client] FAULT corrupt first ACK ack=20 byte=15 xor=01
+[1381 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=20 window=5 discard=bad_crc received=1241AC4C computed=2F2185FC As=19
+[1851 ms] [G13-Q2-corrupt-ack20] [Client] TIMEOUT elapsed_ms=500 first=20 last=20 As=19
+[1852 ms] [G13-Q2-corrupt-ack20] [Client] DATA_TX seq=20 len=17 attempt=retry result=sent crc=908243EE
+[1882 ms] [G13-Q2-corrupt-ack20] [Client] ACK_RX ack=20 window=4 crc=PASS result=advanced As=20 outstanding=0
+[1882 ms] [G13-Q2-corrupt-ack20] [Client] TX_RESULT PASS acked=20
