@@ -1,0 +1,202 @@
+--- Terminal on /dev/ttyUSB0 | 115200 8-N-1
+--- Available filters and text transformations: colorize, debug, default, direct, esp32_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x116c
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x3108
+entry 0x403c88b8
+[521 ms] [G13-Q4-drop-window-update] [AP] RUN version=lab4-step4-v1 messages=32 receiver_queue=8 sender_slots=8 app_delay_ms=0 initial_pause=on retransmit_ms=500 window_repeat_ms=500 run_timeout_ms=180000 faults=drop-ack-8-1
+[532 ms] [G13-Q4-drop-window-update] [AP] CRC_SELF_TEST result=CBF43926 expected=CBF43926 PASS
+[594 ms] [G13-Q4-drop-window-update] [AP] APP_PAUSED read_count=0
+[594 ms] [G13-Q4-drop-window-update] [AP] AP_READY ssid=CS640-A4-13 ap_ip=192.168.4.1
+E (14135) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+E (14136) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[6979 ms] [G13-Q4-drop-window-update] [AP] READY_SENT client_ip=192.168.4.2 ap_ip=192.168.4.1
+[6990 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=1 len=1460 crc=PASS accepted queue=1 window=7
+[7001 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=1 window=7 queue=1 reason=accepted result=sent errno=0
+[7031 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=2 len=1460 crc=PASS accepted queue=2 window=6
+[7032 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=2 window=6 queue=2 reason=accepted result=sent errno=0
+[7053 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=3 len=1460 crc=PASS accepted queue=3 window=5
+[7053 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=3 window=5 queue=3 reason=accepted result=sent errno=0
+[7066 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=4 len=1460 crc=PASS accepted queue=4 window=4
+[7077 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=4 window=4 queue=4 reason=accepted result=sent errno=0
+[7089 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=5 len=1460 crc=PASS accepted queue=5 window=3
+[7090 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=5 window=3 queue=5 reason=accepted result=sent errno=0
+[7102 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=6 len=1460 crc=PASS accepted queue=6 window=2
+[7113 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=6 window=2 queue=6 reason=accepted result=sent errno=0
+[7125 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=7 len=1460 crc=PASS accepted queue=7 window=1
+[7126 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=7 window=1 queue=7 reason=accepted result=sent errno=0
+[7138 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=8 len=1460 crc=PASS accepted queue=8 window=0
+[7149 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=8 window=0 queue=8 reason=accepted result=sent errno=0
+[7159 ms] [G13-Q4-drop-window-update] [AP] WINDOW_ZERO z=8
+[7159 ms] [G13-Q4-drop-window-update] [AP] TEST_READY type_r_after_client_ack_8_window_0
+[7701 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=8 len=1460 crc=PASS discard=duplicate
+[7701 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=8 window=0 queue=8 reason=duplicate result=sent errno=0
+[16323 ms] [G13-Q4-drop-window-update] [AP] APP_READ_COMMAND granted reads=1
+[16323 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=1
+[16333 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=1 len=1460 queue=7 window=1 order=PASS payload=PASS
+[16333 ms] [G13-Q4-drop-window-update] [AP] APP_PAUSED read_count=1
+[16344 ms] [G13-Q4-drop-window-update] [AP] WINDOW_REOPEN z=8 ack=8 window=1 repeat_ms=500
+[16354 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=8 window=1 queue=7 reason=app_read result=sent errno=0
+E (23530) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[16844 ms] [G13-Q4-drop-window-update] [AP] WINDOW_REPEAT z=8 elapsed_ms=500
+[16844 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=8 window=1 queue=7 reason=window_repeat result=sent errno=0
+E (24355) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+[17196 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=9 len=1460 crc=PASS accepted queue=8 window=0
+[17206 ms] [G13-Q4-drop-window-update] [AP] WINDOW_RECOVERED z=8 seq=9
+[17207 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=0 queue=8 reason=accepted result=sent errno=0
+[17217 ms] [G13-Q4-drop-window-update] [AP] WINDOW_ZERO z=9
+[17228 ms] [G13-Q4-drop-window-update] [AP] APP_RESUME after_data=9
+[17228 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=2
+[17238 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=2 len=1460 queue=7 window=1 order=PASS payload=PASS
+[17248 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=3
+[17248 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=3 len=1460 queue=6 window=2 order=PASS payload=PASS
+[17259 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=4
+[17269 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=4 len=1460 queue=5 window=3 order=PASS payload=PASS
+[17279 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=5
+[17279 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=5 len=1460 queue=4 window=4 order=PASS payload=PASS
+[17290 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=6
+[17290 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=6 len=1460 queue=3 window=5 order=PASS payload=PASS
+[17300 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=7
+[17311 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=7 len=1460 queue=2 window=6 order=PASS payload=PASS
+[17321 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=8
+[17321 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=8 len=1460 queue=1 window=7 order=PASS payload=PASS
+[17331 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=9
+[17342 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=9 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17352 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=10
+[17352 ms] [G13-Q4-drop-window-update] [AP] WINDOW_REOPEN z=9 ack=9 window=8 repeat_ms=500
+[17363 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=8 queue=0 reason=app_read result=sent errno=0
+[17374 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=8 queue=0 reason=app_read result=sent errno=0
+[17385 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=8 queue=0 reason=app_read result=sent errE (24553) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+no=0
+[17402 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=8 queue=0 reason=app_read result=sent errno=0
+[17403 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=8 queue=0 reason=app_read result=sent errno=0
+[17414 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=8 queue=0 reason=app_read result=sent errno=0
+[17425 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=8 queue=0 reason=app_read result=sent errno=0
+[17436 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=9 window=8 queue=0 reason=app_read result=sent errno=0
+[17447 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=10 len=1460 crc=PASS accepted queue=1 window=7
+[17457 ms] [G13-Q4-drop-window-update] [AP] WINDOW_RECOVERED z=9 seq=10
+[17458 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=10 window=7 queue=1 reason=accepted result=sent errno=0
+[17468 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=10 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17479 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=11
+[17489 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=10 window=8 queue=0 reason=app_read result=sent errno=0
+[17490 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=11 len=1460 crc=PASS accepted queue=1 window=7
+[17501 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=11 window=7 queue=1 reason=accepted result=sent errno=0
+[17512 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=11 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17522 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=12
+[17533 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=11 window=8 queue=0 reason=app_read result=sent errno=0
+[17534 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=12 len=1460 crc=PASS accepted queue=1 window=7
+[17545 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=12 window=7 queue=1 reason=accepted result=sent errno=0
+[17555 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=12 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17566 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=13
+[17576 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=12 window=8 queue=0 reason=app_read result=sent errno=0
+[17577 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=13 len=1460 crc=PASS accepted queue=1 window=7
+[17588 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=13 window=7 queue=1 reason=accepted result=sent errno=0
+[17598 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=13 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17609 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=14
+[17609 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=13 window=8 queue=0 reason=app_read result=sent errno=0
+[17620 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=14 len=1460 crc=PASS accepted queue=1 window=7
+[17631 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=14 window=7 queue=1 reason=accepted result=sent errno=0
+[17642 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=14 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17652 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=15
+[17652 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=14 window=8 queue=0 reason=app_read result=sent errno=0
+[17663 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=15 len=1460 crc=PASS accepted queue=1 window=7
+[17674 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=15 window=7 queue=1 reason=accepted result=sent errno=0
+[17685 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=15 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17695 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=16
+[17696 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=15 window=8 queue=0 reason=app_read result=sent errno=0
+[17707 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=16 len=1460 crc=PASS accepted queue=1 window=7
+[17717 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=16 window=7 queue=1 reason=accepted result=sent errno=0
+[17728 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=16 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17738 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=17
+[17739 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=16 window=8 queue=0 reason=app_read result=sent errno=0
+[17750 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=17 len=1460 crc=PASS accepted queue=1 window=7
+[17760 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=17 window=7 queue=1 reason=accepted result=sent errno=0
+[17771 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=17 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17782 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=18
+[17782 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=17 window=8 queue=0 reason=app_read result=sent errno=0
+[17793 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=18 len=1460 crc=PASS accepted queue=1 window=7
+[17804 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=18 window=7 queue=1 reason=accepted result=sent errno=0
+[17814 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=18 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17825 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=19
+[17825 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=18 window=8 queue=0 reason=app_read result=sent errno=0
+[17837 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=19 len=1460 crc=PASS accepted queue=1 window=7
+[17847 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=19 window=7 queue=1 reason=accepted result=sent errno=0
+[17858 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=19 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17868 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=20
+[17869 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=19 window=8 queue=0 reason=app_read result=sent errno=0
+[17880 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=20 len=1460 crc=PASS accepted queue=1 window=7
+[17890 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=20 window=7 queue=1 reason=accepted result=sent errno=0
+[17901 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=20 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17911 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=21
+[17912 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=20 window=8 queue=0 reason=app_read result=sent errno=0
+[17923 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=21 len=1460 crc=PASS accepted queue=1 window=7
+[17934 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=21 window=7 queue=1 reason=accepted result=sent errno=0
+[17944 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=21 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17955 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=22
+[17955 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=21 window=8 queue=0 reason=app_read result=sent errno=0
+[17966 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=22 len=1460 crc=PASS accepted queue=1 window=7
+[17977 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=22 window=7 queue=1 reason=accepted result=sent errno=0
+[17987 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=22 len=1460 queue=0 window=8 order=PASS payload=PASS
+[17998 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=23
+[17998 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=22 window=8 queue=0 reason=app_read result=sent errno=0
+[18009 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=23 len=1460 crc=PASS accepted queue=1 window=7
+[18020 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=23 window=7 queue=1 reason=accepted result=sent errno=0
+[18030 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=23 len=1460 queue=0 window=8 order=PASS payload=PASS
+[18041 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=24
+[18042 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=23 window=8 queue=0 reason=app_read result=sent errno=0
+[18053 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=24 len=1460 crc=PASS accepted queue=1 window=7
+[18063 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=24 window=7 queue=1 reason=accepted result=sent errno=0
+[18074 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=24 len=1460 queue=0 window=8 order=PASS payload=PASS
+[18084 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=25
+[18085 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=24 window=8 queue=0 reason=app_read result=sent errno=0
+[18096 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=25 len=1460 crc=PASS accepted queue=1 window=7
+[18106 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=25 window=7 queue=1 reason=accepted result=sent errno=0
+[18117 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=25 len=1460 queue=0 window=8 order=PASS payload=PASS
+[18128 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=26
+[18128 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=25 window=8 queue=0 reason=app_read result=sent errno=0
+[18139 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=26 len=1460 crc=PASS accepted queue=1 window=7
+[18150 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=26 window=7 queue=1 reason=accepted result=sent errno=0
+[18160 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=26 len=1460 queue=0 window=8 order=PASS payload=PASS
+[18171 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=27
+[18171 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=26 window=8 queue=0 reason=app_read result=sent errno=0
+[18182 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=27 len=1460 crc=PASS accepted queue=1 window=7
+[18193 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=27 window=7 queue=1 reason=accepted result=sent errno=0
+[18203 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=27 len=1460 queue=0 winE (25370) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+dow=8 order=PASS payload=PASS
+[18221 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=28
+[18221 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=27 window=8 queue=0 reason=app_read result=sent errno=0
+[18232 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=28 len=1460 crc=PASS accepted queue=1 window=7
+[18243 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=28 window=7 queue=1 reason=accepted result=sent errno=0
+[18254 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=28 len=1460 queue=0 window=8 order=PASS payload=PASS
+[18264 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=29
+[18265 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=28 window=8 queue=0 reason=app_read result=sent errno=0
+[18276 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=29 len=1460 crc=PASS accepted queue=1 window=7
+[18286 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=29 window=7 queue=1 reason=accepted result=sent errno=0
+[18297 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=29 len=1460 queue=0 window=8 order=PASS payload=PASS
+[18307 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=30
+[18308 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=29 window=8 queue=0 reason=app_read result=sent errno=0
+[18319 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=30 len=1460 crc=PASS accepted queue=1 window=7
+[18329 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=30 window=7 queue=1 reason=accepted result=sent errno=0
+[18340 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=30 len=1460 queue=0 window=8 order=PASS payload=PASS
+[18350 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=31
+[18351 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=30 window=8 queue=0 reason=app_read result=sent errno=0
+[18362 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=31 len=1460 crc=PASS accepted queue=1 window=7
+[18373 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=31 window=7 queue=1 reason=accepted result=sent errno=0
+[18383 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=31 len=1460 queue=0 window=8E (25550) wifi:CCMP mgmt frame from ac:a7:04:3a:7a:8c used non-zero reserved bit
+ order=PASS payload=PASS
+[18401 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=32
+[18401 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=31 window=8 queue=0 reason=app_read result=sent errno=0
+[18412 ms] [G13-Q4-drop-window-update] [AP] DATA_RX seq=32 len=17 crc=PASS accepted queue=1 window=7
+[18423 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=32 window=7 queue=1 reason=accepted result=sent errno=0
+[18433 ms] [G13-Q4-drop-window-update] [AP] APP_READ seq=32 len=17 queue=0 window=8 order=PASS payload=PASS
+[18444 ms] [G13-Q4-drop-window-update] [AP] APP_RESULT PASS delivered=32 verified=32 bytes=45277 order=PASS
+[18454 ms] [G13-Q4-drop-window-update] [AP] APP_WAIT next=33
+[18454 ms] [G13-Q4-drop-window-update] [AP] ACK_TX ack=32 window=8 queue=0 reason=app_read result=sent errno=0
+[22552 ms] [G13-Q4-drop-window-update] [AP] APP_READ_COMMAND ignored reason=single_read_already_granted
